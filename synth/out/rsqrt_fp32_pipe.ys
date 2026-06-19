@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v /home/PointAcc/LUT-LLM/rtl/common/fp32_mul_pipe3.v /home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32_pipe.v
+hierarchy -check -top rsqrt_fp32_pipe
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top rsqrt_fp32_pipe
+techmap; opt
+clean
+stat -top rsqrt_fp32_pipe

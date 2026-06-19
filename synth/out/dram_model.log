@@ -1,0 +1,413 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Executing script file `/home/PointAcc/LUT-LLM/synth/out/dram_model.ys' --
+
+1. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/mem/dram_model.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v' to AST representation.
+Generating RTLIL representation for module `\dram_model'.
+Warning: Replacing memory \apipe with list of registers. See /home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:25
+Successfully finished Verilog frontend.
+
+2. Executing AST frontend in derive mode using pre-parsed AST for module `\dram_model'.
+Parameter \MEM_BYTES = 64
+Generating RTLIL representation for module `$paramod\dram_model\MEM_BYTES=64'.
+Warning: Replacing memory \apipe with list of registers. See /home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:25
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \dram_model
+
+3.2. Analyzing design hierarchy..
+Top module:  \dram_model
+Removed 0 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_INIT pass (extract init attributes).
+
+4.4. Executing PROC_ARST pass (detect async resets in processes).
+
+4.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\dram_model.$proc$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:23$26'.
+     1/11: $0\i[31:0]
+     2/11: $0\apipe[4][31:0]
+     3/11: $0\vpipe[4:0] [4]
+     4/11: $0\apipe[3][31:0]
+     5/11: $0\vpipe[4:0] [3]
+     6/11: $0\apipe[2][31:0]
+     7/11: $0\vpipe[4:0] [2]
+     8/11: $0\apipe[1][31:0]
+     9/11: $0\vpipe[4:0] [1]
+    10/11: $0\apipe[0][31:0]
+    11/11: $0\vpipe[4:0] [0]
+
+4.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\dram_model.\vpipe' using process `\dram_model.$proc$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:23$26'.
+  created $dff cell `$procdff$43' with positive edge clock.
+Creating register for signal `\dram_model.\i' using process `\dram_model.$proc$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:23$26'.
+  created $dff cell `$procdff$44' with positive edge clock.
+Creating register for signal `\dram_model.\apipe[0]' using process `\dram_model.$proc$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:23$26'.
+  created $dff cell `$procdff$45' with positive edge clock.
+Creating register for signal `\dram_model.\apipe[1]' using process `\dram_model.$proc$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:23$26'.
+  created $dff cell `$procdff$46' with positive edge clock.
+Creating register for signal `\dram_model.\apipe[2]' using process `\dram_model.$proc$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:23$26'.
+  created $dff cell `$procdff$47' with positive edge clock.
+Creating register for signal `\dram_model.\apipe[3]' using process `\dram_model.$proc$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:23$26'.
+  created $dff cell `$procdff$48' with positive edge clock.
+Creating register for signal `\dram_model.\apipe[4]' using process `\dram_model.$proc$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:23$26'.
+  created $dff cell `$procdff$49' with positive edge clock.
+
+4.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `dram_model.$proc$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:23$26'.
+Cleaned up 0 empty switches.
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+<suppressed ~1 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+Removed a total of 0 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dram_model..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dram_model.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_RMDFF pass (remove dff with constant values).
+Removing $procdff$44 ($dff) from module dram_model.
+Replaced 1 DFF cells.
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dram_model..
+Removed 0 unused cells and 16 unused wires.
+<suppressed ~2 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dram_model..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dram_model.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dram_model..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+
+5.16. Finished OPT passes. (There is nothing left to do.)
+
+6. Executing FSM pass (extract and optimize FSM).
+
+6.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+6.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+6.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dram_model..
+
+6.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+6.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+6.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+6.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+Removed a total of 0 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dram_model..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dram_model.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dram_model..
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+
+7.9. Finished OPT passes. (There is nothing left to do.)
+
+8. Executing MEMORY pass.
+
+8.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+Checking cell `$memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$27' in module `\dram_model': merged address $dff to cell.
+Checking cell `$memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$29' in module `\dram_model': no (compatible) $dff found.
+Checking cell `$memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$31' in module `\dram_model': no (compatible) $dff found.
+Checking cell `$memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$33' in module `\dram_model': no (compatible) $dff found.
+Checking cell `$memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$35' in module `\dram_model': no (compatible) $dff found.
+Checking cell `$memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$37' in module `\dram_model': no (compatible) $dff found.
+Checking cell `$memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$39' in module `\dram_model': no (compatible) $dff found.
+Checking cell `$memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$41' in module `\dram_model': no (compatible) $dff found.
+
+8.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dram_model..
+
+8.3. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dram_model..
+
+8.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+Collecting $memrd, $memwr and $meminit for memory `\mem' in module `\dram_model':
+  $memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$27 ($memrd)
+  $memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$29 ($memrd)
+  $memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$31 ($memrd)
+  $memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$33 ($memrd)
+  $memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$35 ($memrd)
+  $memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$37 ($memrd)
+  $memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$39 ($memrd)
+  $memrd$\mem$/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:37$41 ($memrd)
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+Removed a total of 0 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dram_model..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dram_model.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dram_model..
+
+9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+
+9.9. Finished OPT passes. (There is nothing left to do.)
+
+10. Printing statistics.
+
+=== dram_model ===
+
+   Number of wires:                 20
+   Number of wire bits:            552
+   Number of public wires:          13
+   Number of public wire bits:     328
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 14
+     $add                            7
+     $dff                            6
+     $mem                            1
+
+11. Executing TECHMAP pass (map to technology primitives).
+
+11.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+11.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $dff.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=32\B_WIDTH=32\Y_WIDTH=32 for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32 for cells of type $lcu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~1281 debug messages>
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+<suppressed ~1490 debug messages>
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+<suppressed ~519 debug messages>
+Removed a total of 173 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dram_model..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dram_model.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dram_model..
+Removed 526 unused cells and 965 unused wires.
+<suppressed ~527 debug messages>
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+
+12.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dram_model..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+12.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dram_model.
+Performed a total of 0 changes.
+
+12.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dram_model'.
+Removed a total of 0 cells.
+
+12.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+12.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dram_model..
+
+12.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dram_model.
+
+12.16. Finished OPT passes. (There is nothing left to do.)
+
+13. Printing statistics.
+
+=== dram_model ===
+
+   Number of wires:                 35
+   Number of wire bits:            784
+   Number of public wires:          13
+   Number of public wire bits:     328
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 98
+     $_AND_                         23
+     $_DFF_P_                       35
+     $_OR_                           7
+     $_XOR_                         32
+     $mem                            1
+
+Warnings: 1 unique messages, 2 total
+End of script. Logfile hash: 80ecaec759
+CPU: user 0.36s system 0.01s, MEM: 25.58 MB total, 19.12 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 29% 1x techmap (0 sec), 23% 11x opt_merge (0 sec), ...

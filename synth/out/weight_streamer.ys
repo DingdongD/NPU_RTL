@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v
+hierarchy -check -top weight_streamer
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top weight_streamer
+techmap; opt
+clean
+stat -top weight_streamer

@@ -1,0 +1,1008 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Executing script file `/home/PointAcc/LUT-LLM/synth/out/oasis_dequant_unit_pipe.ys' --
+
+1. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v' to AST representation.
+Generating RTLIL representation for module `\fp16_adder'.
+Generating RTLIL representation for module `\fp16_adder_pipe4_ftz'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_minmax_cmp.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_minmax_cmp.v' to AST representation.
+Generating RTLIL representation for module `\fp16_minmax_cmp'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v' to AST representation.
+Generating RTLIL representation for module `\fp16_mul_pipe3_ftz'.
+Generating RTLIL representation for module `\fp16_mul'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/oasis/int_to_fp16.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/oasis/int_to_fp16.v' to AST representation.
+Generating RTLIL representation for module `\int_to_fp16'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v' to AST representation.
+Generating RTLIL representation for module `\dequant_unit'.
+Generating RTLIL representation for module `\dequant_unit_pipe'.
+Successfully finished Verilog frontend.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \dequant_unit_pipe
+Used module:     \fp16_mul_pipe3_ftz
+
+6.2. Analyzing design hierarchy..
+Top module:  \dequant_unit_pipe
+Used module:     \fp16_mul_pipe3_ftz
+Removing unused module `\dequant_unit'.
+Removing unused module `\int_to_fp16'.
+Removing unused module `\fp16_mul'.
+Removing unused module `\fp16_minmax_cmp'.
+Removing unused module `\fp16_adder_pipe4_ftz'.
+Removing unused module `\fp16_adder'.
+Removed 6 unused modules.
+
+7. Executing PROC pass (convert processes to netlists).
+
+7.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:160$216 in module fp16_mul_pipe3_ftz.
+Marked 5 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193 in module fp16_mul_pipe3_ftz.
+Marked 1 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191 in module fp16_mul_pipe3_ftz.
+Marked 1 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187 in module fp16_mul_pipe3_ftz.
+Removed 8 dead cases from process $proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358 in module dequant_unit_pipe.
+Marked 11 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358 in module dequant_unit_pipe.
+Removed a total of 8 dead cases.
+
+7.3. Executing PROC_INIT pass (extract init attributes).
+
+7.4. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:160$216'.
+Found async reset \rst_n in `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+Found async reset \rst_n in `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+Found async reset \rst_n in `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+
+7.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:160$216'.
+     1/2: $0\s2_p[15:0]
+     2/2: $0\s2_valid[0:0]
+Creating decoders for process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+     1/16: $5\result_w[15:0]
+     2/16: $4\result_w[15:0]
+     3/16: $3\result_w[15:0]
+     4/16: $2\result_w[15:0]
+     5/16: $1\result_w[15:0]
+     6/16: $0\result_w[15:0]
+     7/16: $0\final_frac[9:0]
+     8/16: $0\final_exp[8:0]
+     9/16: $0\norm_exp[8:0]
+    10/16: $0\frac_carry[0:0]
+    11/16: $0\frac_rounded[10:0]
+    12/16: $0\round_inc[0:0]
+    13/16: $0\sticky_bit[0:0]
+    14/16: $0\guard_bit[0:0]
+    15/16: $0\norm_frac[9:0]
+    16/16: $0\prod_msb[0:0]
+Creating decoders for process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+     1/10: $0\s1_exp_sum[8:0]
+     2/10: $0\s1_sign[0:0]
+     3/10: $0\s1_prod[21:0]
+     4/10: $0\s1_b_zero[0:0]
+     5/10: $0\s1_a_zero[0:0]
+     6/10: $0\s1_b_inf[0:0]
+     7/10: $0\s1_a_inf[0:0]
+     8/10: $0\s1_b_nan[0:0]
+     9/10: $0\s1_a_nan[0:0]
+    10/10: $0\s1_valid[0:0]
+Creating decoders for process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+     1/11: $0\s0_a_mant[10:0]
+     2/11: $0\s0_exp_sum[8:0]
+     3/11: $0\s0_b_mant[10:0]
+     4/11: $0\s0_sign[0:0]
+     5/11: $0\s0_b_zero[0:0]
+     6/11: $0\s0_a_zero[0:0]
+     7/11: $0\s0_b_inf[0:0]
+     8/11: $0\s0_a_inf[0:0]
+     9/11: $0\s0_b_nan[0:0]
+    10/11: $0\s0_a_nan[0:0]
+    11/11: $0\s0_valid[0:0]
+Creating decoders for process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+     1/16: $0\codebook[15][15:0]
+     2/16: $0\codebook[14][15:0]
+     3/16: $0\codebook[13][15:0]
+     4/16: $0\codebook[12][15:0]
+     5/16: $0\codebook[11][15:0]
+     6/16: $0\codebook[10][15:0]
+     7/16: $0\codebook[9][15:0]
+     8/16: $0\codebook[8][15:0]
+     9/16: $0\codebook[7][15:0]
+    10/16: $0\codebook[6][15:0]
+    11/16: $0\codebook[5][15:0]
+    12/16: $0\codebook[4][15:0]
+    13/16: $0\codebook[3][15:0]
+    14/16: $0\codebook[2][15:0]
+    15/16: $0\codebook[1][15:0]
+    16/16: $0\codebook[0][15:0]
+Creating decoders for process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+     1/93: $4$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_DATA[15:0]$433
+     2/93: $4$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_DATA[15:0]$432
+     3/93: $4$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_DATA[15:0]$431
+     4/93: $4$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_DATA[15:0]$430
+     5/93: $4$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_DATA[15:0]$429
+     6/93: $4$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_DATA[15:0]$428
+     7/93: $4$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_DATA[15:0]$427
+     8/93: $4$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_DATA[15:0]$426
+     9/93: $3\gen_scaled.li[31:0]
+    10/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_DATA[15:0]$425
+    11/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_ADDR[3:0]$424
+    12/93: $0\gen_scaled.l0_scale[127:0] [127:112]
+    13/93: $0\gen_scaled.l0_scale[127:0] [111:96]
+    14/93: $0\gen_scaled.l0_centroid[127:0] [111:96]
+    15/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_ADDR[3:0]$422
+    16/93: $0\gen_scaled.l0_centroid[127:0] [127:112]
+    17/93: $0\gen_scaled.l0_scale[127:0] [95:80]
+    18/93: $0\gen_scaled.l0_centroid[127:0] [95:80]
+    19/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_ADDR[3:0]$420
+    20/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_DATA[15:0]$423
+    21/93: $0\gen_scaled.l0_scale[127:0] [79:64]
+    22/93: $0\gen_scaled.l0_centroid[127:0] [79:64]
+    23/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_ADDR[3:0]$418
+    24/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_DATA[15:0]$421
+    25/93: $0\gen_scaled.l0_scale[127:0] [63:48]
+    26/93: $0\gen_scaled.l0_centroid[127:0] [63:48]
+    27/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_ADDR[3:0]$416
+    28/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_DATA[15:0]$419
+    29/93: $0\gen_scaled.l0_scale[127:0] [47:32]
+    30/93: $0\gen_scaled.l0_centroid[127:0] [47:32]
+    31/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_ADDR[3:0]$414
+    32/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_DATA[15:0]$417
+    33/93: $0\gen_scaled.l0_scale[127:0] [31:16]
+    34/93: $0\gen_scaled.l0_centroid[127:0] [31:16]
+    35/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_ADDR[3:0]$412
+    36/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_DATA[15:0]$415
+    37/93: $0\gen_scaled.l0_scale[127:0] [15:0]
+    38/93: $0\gen_scaled.l0_centroid[127:0] [15:0]
+    39/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_ADDR[3:0]$411
+    40/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_DATA[15:0]$409
+    41/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_ADDR[3:0]$408
+    42/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_DATA[15:0]$407
+    43/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_ADDR[3:0]$406
+    44/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_DATA[15:0]$405
+    45/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_ADDR[3:0]$404
+    46/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_DATA[15:0]$403
+    47/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_ADDR[3:0]$402
+    48/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_DATA[15:0]$401
+    49/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_ADDR[3:0]$400
+    50/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_DATA[15:0]$399
+    51/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_ADDR[3:0]$398
+    52/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_DATA[15:0]$397
+    53/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_ADDR[3:0]$396
+    54/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_ADDR[3:0]$395
+    55/93: $2\gen_scaled.li[31:0]
+    56/93: $2$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_DATA[15:0]$394
+    57/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_DATA[15:0]$391
+    58/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_ADDR[3:0]$390
+    59/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_DATA[15:0]$389
+    60/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_ADDR[3:0]$388
+    61/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_DATA[15:0]$387
+    62/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_ADDR[3:0]$386
+    63/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_DATA[15:0]$385
+    64/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_ADDR[3:0]$384
+    65/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_DATA[15:0]$383
+    66/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_ADDR[3:0]$382
+    67/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_DATA[15:0]$381
+    68/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_ADDR[3:0]$380
+    69/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_DATA[15:0]$379
+    70/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_ADDR[3:0]$378
+    71/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_ADDR[3:0]$377
+    72/93: $1\gen_scaled.li[31:0]
+    73/93: $1$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_DATA[15:0]$376
+    74/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_DATA[15:0]$374
+    75/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_ADDR[3:0]$373
+    76/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_DATA[15:0]$372
+    77/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_ADDR[3:0]$371
+    78/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_DATA[15:0]$370
+    79/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_ADDR[3:0]$369
+    80/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_DATA[15:0]$368
+    81/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_ADDR[3:0]$367
+    82/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_DATA[15:0]$366
+    83/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_ADDR[3:0]$365
+    84/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_DATA[15:0]$364
+    85/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_ADDR[3:0]$363
+    86/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_DATA[15:0]$362
+    87/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_ADDR[3:0]$361
+    88/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_ADDR[3:0]$360
+    89/93: $0\gen_scaled.li[31:0]
+    90/93: $0$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_DATA[15:0]$359
+    91/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_DATA[15:0]$410
+    92/93: $0\gen_scaled.l0_valid[0:0]
+    93/93: $3$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_DATA[15:0]$413
+
+7.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\norm_exp' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\norm_frac' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\result_w' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\prod_msb' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\guard_bit' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\sticky_bit' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\round_inc' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\frac_rounded' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\frac_carry' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\final_exp' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\fp16_mul_pipe3_ftz.\final_frac' from process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[0]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[1]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[2]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[3]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[4]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[5]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[6]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[7]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[8]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[9]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[10]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[11]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[12]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[13]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[14]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+No latch inferred for signal `\dequant_unit_pipe.\codebook[15]' from process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+
+7.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fp16_mul_pipe3_ftz.\s2_valid' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:160$216'.
+  created $adff cell `$procdff$1002' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s2_p' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:160$216'.
+  created $adff cell `$procdff$1003' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_valid' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $adff cell `$procdff$1004' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_a_nan' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $dff cell `$procdff$1005' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_b_nan' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $dff cell `$procdff$1006' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_a_inf' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $dff cell `$procdff$1007' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_b_inf' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $dff cell `$procdff$1008' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_a_zero' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $dff cell `$procdff$1009' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_b_zero' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $dff cell `$procdff$1010' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_prod' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $dff cell `$procdff$1011' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_sign' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $dff cell `$procdff$1012' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s1_exp_sum' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+  created $dff cell `$procdff$1013' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_valid' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $adff cell `$procdff$1014' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_a_nan' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1015' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_b_nan' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1016' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_a_inf' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1017' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_b_inf' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1018' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_a_zero' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1019' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_b_zero' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1020' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_sign' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1021' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_b_mant' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1022' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_exp_sum' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1023' with positive edge clock.
+Creating register for signal `\fp16_mul_pipe3_ftz.\s0_a_mant' using process `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+  created $dff cell `$procdff$1024' with positive edge clock.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_DATA' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1025' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.\gen_scaled.li' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $dff cell `$procdff$1026' with positive edge clock.
+Creating register for signal `\dequant_unit_pipe.\gen_scaled.l0_scale' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1027' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$348_ADDR' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1028' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.\gen_scaled.l0_valid' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1029' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.\gen_scaled.l0_centroid' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1030' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_ADDR' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1031' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$349_DATA' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1032' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_ADDR' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1033' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$350_DATA' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1034' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_ADDR' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1035' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$351_DATA' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1036' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_ADDR' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1037' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$352_DATA' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1038' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_ADDR' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1039' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$353_DATA' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1040' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_ADDR' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1041' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$354_DATA' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1042' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_ADDR' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1043' with positive edge clock and negative level reset.
+Creating register for signal `\dequant_unit_pipe.$mem2reg_rd$\codebook$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:134$355_DATA' using process `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+  created $adff cell `$procdff$1044' with positive edge clock and negative level reset.
+
+7.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:160$216'.
+Removing empty process `fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:160$216'.
+Found and cleaned up 5 empty switches in `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+Removing empty process `fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:129$193'.
+Found and cleaned up 2 empty switches in `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+Removing empty process `fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:97$191'.
+Found and cleaned up 2 empty switches in `\fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+Removing empty process `fp16_mul_pipe3_ftz.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:67$187'.
+Removing empty process `dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:81$434'.
+Found and cleaned up 10 empty switches in `\dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+Removing empty process `dequant_unit_pipe.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v:124$358'.
+Cleaned up 21 empty switches.
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp16_mul_pipe3_ftz.
+<suppressed ~4 debug messages>
+Optimizing module dequant_unit_pipe.
+<suppressed ~8 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\dequant_unit_pipe'.
+<suppressed ~48 debug messages>
+Removed a total of 18 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp16_mul_pipe3_ftz..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$481.
+    dead port 1/2 on $mux $procmux$475.
+    dead port 1/2 on $mux $procmux$472.
+    dead port 1/2 on $mux $procmux$466.
+    dead port 1/2 on $mux $procmux$463.
+    dead port 1/2 on $mux $procmux$460.
+    dead port 1/2 on $mux $procmux$454.
+    dead port 1/2 on $mux $procmux$451.
+    dead port 1/2 on $mux $procmux$448.
+    dead port 1/2 on $mux $procmux$445.
+Running muxtree optimizer on module \dequant_unit_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1000.
+    dead port 2/2 on $mux $procmux$1000.
+    dead port 1/2 on $mux $procmux$998.
+    dead port 2/2 on $mux $procmux$998.
+    dead port 1/2 on $mux $procmux$991.
+    dead port 2/2 on $mux $procmux$991.
+    dead port 1/2 on $mux $procmux$989.
+    dead port 2/2 on $mux $procmux$989.
+    dead port 1/2 on $mux $procmux$985.
+    dead port 2/2 on $mux $procmux$985.
+    dead port 1/2 on $mux $procmux$979.
+    dead port 2/2 on $mux $procmux$979.
+    dead port 1/2 on $mux $procmux$976.
+    dead port 2/2 on $mux $procmux$976.
+    dead port 1/2 on $mux $procmux$973.
+    dead port 2/2 on $mux $procmux$973.
+    dead port 1/2 on $mux $procmux$970.
+    dead port 2/2 on $mux $procmux$970.
+    dead port 1/2 on $mux $procmux$967.
+    dead port 2/2 on $mux $procmux$967.
+    dead port 1/2 on $mux $procmux$964.
+    dead port 2/2 on $mux $procmux$964.
+    dead port 1/2 on $mux $procmux$961.
+    dead port 2/2 on $mux $procmux$961.
+    dead port 1/2 on $mux $procmux$958.
+    dead port 2/2 on $mux $procmux$958.
+    dead port 1/2 on $mux $procmux$955.
+    dead port 2/2 on $mux $procmux$955.
+    dead port 1/2 on $mux $procmux$952.
+    dead port 2/2 on $mux $procmux$952.
+    dead port 1/2 on $mux $procmux$949.
+    dead port 2/2 on $mux $procmux$949.
+    dead port 1/2 on $mux $procmux$946.
+    dead port 2/2 on $mux $procmux$946.
+    dead port 1/2 on $mux $procmux$943.
+    dead port 2/2 on $mux $procmux$943.
+    dead port 1/2 on $mux $procmux$940.
+    dead port 2/2 on $mux $procmux$940.
+    dead port 1/2 on $mux $procmux$937.
+    dead port 2/2 on $mux $procmux$937.
+    dead port 1/2 on $mux $procmux$934.
+    dead port 2/2 on $mux $procmux$934.
+    dead port 1/2 on $mux $procmux$932.
+    dead port 2/2 on $mux $procmux$932.
+    dead port 1/2 on $mux $procmux$916.
+    dead port 2/2 on $mux $procmux$916.
+    dead port 1/2 on $mux $procmux$914.
+    dead port 2/2 on $mux $procmux$914.
+    dead port 1/2 on $mux $procmux$910.
+    dead port 2/2 on $mux $procmux$910.
+    dead port 1/2 on $mux $procmux$908.
+    dead port 2/2 on $mux $procmux$908.
+    dead port 1/2 on $mux $procmux$892.
+    dead port 2/2 on $mux $procmux$892.
+    dead port 1/2 on $mux $procmux$890.
+    dead port 2/2 on $mux $procmux$890.
+    dead port 1/2 on $mux $procmux$886.
+    dead port 2/2 on $mux $procmux$886.
+    dead port 1/2 on $mux $procmux$884.
+    dead port 2/2 on $mux $procmux$884.
+    dead port 1/2 on $mux $procmux$868.
+    dead port 2/2 on $mux $procmux$868.
+    dead port 1/2 on $mux $procmux$866.
+    dead port 2/2 on $mux $procmux$866.
+    dead port 1/2 on $mux $procmux$862.
+    dead port 2/2 on $mux $procmux$862.
+    dead port 1/2 on $mux $procmux$860.
+    dead port 2/2 on $mux $procmux$860.
+    dead port 1/2 on $mux $procmux$844.
+    dead port 2/2 on $mux $procmux$844.
+    dead port 1/2 on $mux $procmux$842.
+    dead port 2/2 on $mux $procmux$842.
+    dead port 1/2 on $mux $procmux$838.
+    dead port 2/2 on $mux $procmux$838.
+    dead port 1/2 on $mux $procmux$836.
+    dead port 2/2 on $mux $procmux$836.
+    dead port 1/2 on $mux $procmux$820.
+    dead port 2/2 on $mux $procmux$820.
+    dead port 1/2 on $mux $procmux$818.
+    dead port 2/2 on $mux $procmux$818.
+    dead port 1/2 on $mux $procmux$814.
+    dead port 2/2 on $mux $procmux$814.
+    dead port 1/2 on $mux $procmux$812.
+    dead port 2/2 on $mux $procmux$812.
+    dead port 1/2 on $mux $procmux$790.
+    dead port 2/2 on $mux $procmux$790.
+    dead port 1/2 on $mux $procmux$788.
+    dead port 2/2 on $mux $procmux$788.
+    dead port 1/2 on $mux $procmux$766.
+    dead port 2/2 on $mux $procmux$766.
+    dead port 1/2 on $mux $procmux$764.
+    dead port 2/2 on $mux $procmux$764.
+    dead port 1/2 on $mux $procmux$760.
+    dead port 2/2 on $mux $procmux$760.
+    dead port 1/2 on $mux $procmux$758.
+    dead port 2/2 on $mux $procmux$758.
+    dead port 2/2 on $mux $procmux$754.
+    dead port 2/2 on $mux $procmux$748.
+    dead port 2/2 on $mux $procmux$746.
+    dead port 2/2 on $mux $procmux$725.
+    dead port 2/2 on $mux $procmux$723.
+    dead port 2/2 on $mux $procmux$702.
+    dead port 2/2 on $mux $procmux$700.
+    dead port 2/2 on $mux $procmux$679.
+    dead port 2/2 on $mux $procmux$677.
+    dead port 2/2 on $mux $procmux$656.
+    dead port 2/2 on $mux $procmux$654.
+    dead port 2/2 on $mux $procmux$633.
+    dead port 2/2 on $mux $procmux$631.
+    dead port 2/2 on $mux $procmux$610.
+    dead port 2/2 on $mux $procmux$608.
+    dead port 2/2 on $mux $procmux$587.
+    dead port 2/2 on $mux $procmux$585.
+Removed 123 multiplexer ports.
+<suppressed ~54 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp16_mul_pipe3_ftz.
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:45$171: { \a [0] \a [1] \a [2] \a [3] \a [4] \a [5] \a [6] \a [7] \a [8] \a [9] }
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:46$173: { \b [0] \b [1] \b [2] \b [3] \b [4] \b [5] \b [6] \b [7] \b [8] \b [9] }
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:134$196: { \s1_prod [0] \s1_prod [1] \s1_prod [2] \s1_prod [3] \s1_prod [4] \s1_prod [5] \s1_prod [6] \s1_prod [7] \s1_prod [8] \s1_prod [9] }
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:134$197: { \s1_prod [0] \s1_prod [1] \s1_prod [2] \s1_prod [3] \s1_prod [4] \s1_prod [5] \s1_prod [6] \s1_prod [7] \s1_prod [8] }
+    New input vector for $reduce_and cell $reduce_and$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:43$169: { \a [10] \a [11] \a [12] \a [13] \a [14] }
+    New input vector for $reduce_and cell $reduce_and$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v:44$170: { \b [10] \b [11] \b [12] \b [13] \b [14] }
+  Optimizing cells in module \fp16_mul_pipe3_ftz.
+  Optimizing cells in module \dequant_unit_pipe.
+Performed a total of 6 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+Finding identical cells in module `\dequant_unit_pipe'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_RMDFF pass (remove dff with constant values).
+Removing $procdff$1043 ($adff) from module dequant_unit_pipe.
+Removing $procdff$1044 ($adff) from module dequant_unit_pipe.
+Replaced 2 DFF cells.
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp16_mul_pipe3_ftz..
+Finding unused cells or wires in module \dequant_unit_pipe..
+Removed 5 unused cells and 435 unused wires.
+<suppressed ~8 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dequant_unit_pipe.
+Optimizing module fp16_mul_pipe3_ftz.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dequant_unit_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_mul_pipe3_ftz..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dequant_unit_pipe.
+  Optimizing cells in module \fp16_mul_pipe3_ftz.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dequant_unit_pipe'.
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dequant_unit_pipe..
+Finding unused cells or wires in module \fp16_mul_pipe3_ftz..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dequant_unit_pipe.
+Optimizing module fp16_mul_pipe3_ftz.
+
+8.16. Finished OPT passes. (There is nothing left to do.)
+
+9. Executing FSM pass (extract and optimize FSM).
+
+9.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dequant_unit_pipe..
+Finding unused cells or wires in module \fp16_mul_pipe3_ftz..
+
+9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dequant_unit_pipe.
+Optimizing module fp16_mul_pipe3_ftz.
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dequant_unit_pipe'.
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+Removed a total of 0 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dequant_unit_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_mul_pipe3_ftz..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dequant_unit_pipe.
+  Optimizing cells in module \fp16_mul_pipe3_ftz.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dequant_unit_pipe'.
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dequant_unit_pipe..
+Finding unused cells or wires in module \fp16_mul_pipe3_ftz..
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dequant_unit_pipe.
+Optimizing module fp16_mul_pipe3_ftz.
+
+10.9. Finished OPT passes. (There is nothing left to do.)
+
+11. Executing MEMORY pass.
+
+11.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+
+11.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dequant_unit_pipe..
+Finding unused cells or wires in module \fp16_mul_pipe3_ftz..
+
+11.3. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dequant_unit_pipe..
+Finding unused cells or wires in module \fp16_mul_pipe3_ftz..
+
+11.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dequant_unit_pipe.
+Optimizing module fp16_mul_pipe3_ftz.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dequant_unit_pipe'.
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+Removed a total of 0 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dequant_unit_pipe..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_mul_pipe3_ftz..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~45 debug messages>
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dequant_unit_pipe.
+  Optimizing cells in module \fp16_mul_pipe3_ftz.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dequant_unit_pipe'.
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dequant_unit_pipe..
+Finding unused cells or wires in module \fp16_mul_pipe3_ftz..
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dequant_unit_pipe.
+Optimizing module fp16_mul_pipe3_ftz.
+
+12.9. Finished OPT passes. (There is nothing left to do.)
+
+13. Printing statistics.
+
+=== dequant_unit_pipe ===
+
+   Number of wires:                188
+   Number of wire bits:           1850
+   Number of public wires:          32
+   Number of public wire bits:    1080
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                182
+     $adff                           3
+     $eq                           120
+     $logic_not                      9
+     $logic_or                       1
+     $mux                           33
+     $pmux                           8
+     fp16_mul_pipe3_ftz              8
+
+=== fp16_mul_pipe3_ftz ===
+
+   Number of wires:                134
+   Number of wire bits:            613
+   Number of public wires:          66
+   Number of public wire bits:     317
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                117
+     $add                            4
+     $adff                           4
+     $and                            7
+     $dff                           19
+     $ge                             1
+     $le                             1
+     $logic_not                      7
+     $logic_or                       3
+     $mul                            1
+     $mux                           56
+     $or                             6
+     $reduce_and                     2
+     $reduce_or                      4
+     $sub                            1
+     $xor                            1
+
+=== design hierarchy ===
+
+   dequant_unit_pipe                 1
+     fp16_mul_pipe3_ftz              8
+
+   Number of wires:               1260
+   Number of wire bits:           6754
+   Number of public wires:         560
+   Number of public wire bits:    3616
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1110
+     $add                           32
+     $adff                          35
+     $and                           56
+     $dff                          152
+     $eq                           120
+     $ge                             8
+     $le                             8
+     $logic_not                     65
+     $logic_or                      25
+     $mul                            8
+     $mux                          481
+     $or                            48
+     $pmux                           8
+     $reduce_and                    16
+     $reduce_or                     32
+     $sub                            8
+     $xor                            8
+
+14. Executing TECHMAP pass (map to technology primitives).
+
+14.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+14.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=9:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=9:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=9:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=9:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=9:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=9:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=11:Y_WIDTH=22:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=11:Y_WIDTH=22:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=11:Y_WIDTH=22:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $or.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$le:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$le:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$le:A_SIGNED=1:A_WIDTH=9:B_SIGNED=1:B_WIDTH=9:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper maccmap for cells of type $macc.
+  add \s0_a_mant * \s0_b_mant (11x11 bits, unsigned)
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_alu\A_SIGNED=1\B_SIGNED=1\A_WIDTH=9\B_WIDTH=9\Y_WIDTH=9 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=11\B_WIDTH=11\Y_WIDTH=11 for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=22 for cells of type $fa.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=22\B_WIDTH=22\Y_WIDTH=22 for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=9 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=11 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=22 for cells of type $lcu.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod\_90_pmux\WIDTH=16\S_WIDTH=16 for cells of type $pmux.
+No more expansions possible.
+<suppressed ~1551 debug messages>
+
+15. Executing OPT pass (performing simple optimizations).
+
+15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dequant_unit_pipe.
+<suppressed ~224 debug messages>
+Optimizing module fp16_mul_pipe3_ftz.
+<suppressed ~1095 debug messages>
+
+15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dequant_unit_pipe'.
+<suppressed ~1248 debug messages>
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+<suppressed ~72 debug messages>
+Removed a total of 440 cells.
+
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dequant_unit_pipe..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp16_mul_pipe3_ftz..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dequant_unit_pipe.
+  Optimizing cells in module \fp16_mul_pipe3_ftz.
+Performed a total of 0 changes.
+
+15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dequant_unit_pipe'.
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+Removed a total of 0 cells.
+
+15.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dequant_unit_pipe..
+Finding unused cells or wires in module \fp16_mul_pipe3_ftz..
+Removed 63 unused cells and 1320 unused wires.
+<suppressed ~65 debug messages>
+
+15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dequant_unit_pipe.
+Optimizing module fp16_mul_pipe3_ftz.
+
+15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \dequant_unit_pipe..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp16_mul_pipe3_ftz..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \dequant_unit_pipe.
+  Optimizing cells in module \fp16_mul_pipe3_ftz.
+Performed a total of 0 changes.
+
+15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\dequant_unit_pipe'.
+Finding identical cells in module `\fp16_mul_pipe3_ftz'.
+Removed a total of 0 cells.
+
+15.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \dequant_unit_pipe..
+Finding unused cells or wires in module \fp16_mul_pipe3_ftz..
+
+15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module dequant_unit_pipe.
+Optimizing module fp16_mul_pipe3_ftz.
+
+15.16. Finished OPT passes. (There is nothing left to do.)
+
+16. Printing statistics.
+
+=== dequant_unit_pipe ===
+
+   Number of wires:                823
+   Number of wire bits:           6268
+   Number of public wires:          32
+   Number of public wire bits:    1080
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5348
+     $_AND_                       2048
+     $_DFF_PN0_                    257
+     $_MUX_                        641
+     $_NOT_                        129
+     $_OR_                        2233
+     $_XOR_                         32
+     fp16_mul_pipe3_ftz              8
+
+=== fp16_mul_pipe3_ftz ===
+
+   Number of wires:                323
+   Number of wire bits:           2170
+   Number of public wires:          66
+   Number of public wire bits:     317
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1344
+     $_AND_                        464
+     $_DFF_PN0_                     19
+     $_DFF_P_                       76
+     $_MUX_                        305
+     $_NOT_                          8
+     $_OR_                         183
+     $_XOR_                        289
+
+=== design hierarchy ===
+
+   dequant_unit_pipe                 1
+     fp16_mul_pipe3_ftz              8
+
+   Number of wires:               3407
+   Number of wire bits:          23628
+   Number of public wires:         560
+   Number of public wire bits:    3616
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              16092
+     $_AND_                       5760
+     $_DFF_PN0_                    409
+     $_DFF_P_                      608
+     $_MUX_                       3081
+     $_NOT_                        193
+     $_OR_                        3697
+     $_XOR_                       2344
+
+End of script. Logfile hash: fea530a623
+CPU: user 2.91s system 0.01s, MEM: 38.71 MB total, 32.07 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 25% 13x opt_merge (0 sec), 21% 13x opt_expr (0 sec), ...

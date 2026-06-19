@@ -1,0 +1,991 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "C:\SPINAL~1\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\SPINAL~1\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\SPINAL~1\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\SPINAL~1\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\SPINAL~1\iverilog\lib\ivl\va_math.vpi";
+S_0000026326ed70b0 .scope module, "tb_fp16_arith" "tb_fp16_arith" 2 3;
+ .timescale -9 -12;
+v0000026327273040_0 .var "a", 15 0;
+v0000026327273180_0 .var "b", 15 0;
+v0000026327272320_0 .var "clk", 0 0;
+v0000026327273540_0 .var "en", 0 0;
+v0000026327272460_0 .var/i "errors", 31 0;
+v0000026327273a40_0 .net "prod_comb", 15 0, L_00000263272d73e0;  1 drivers
+v00000263272732c0_0 .var "rst_n", 0 0;
+v0000026327272960_0 .var "sub", 0 0;
+v0000026327273400_0 .net "sum_comb", 15 0, L_0000026326ec9310;  1 drivers
+S_0000026326e9b1e0 .scope task, "check_add" "check_add" 2 24, 2 24 0, S_0000026326ed70b0;
+ .timescale -9 -12;
+v0000026326ed1660_0 .var "expected", 15 0;
+v0000026326ed2380_0 .var "ta", 15 0;
+v0000026326ed2920_0 .var "tb", 15 0;
+v0000026326ed27e0_0 .var "tsub", 0 0;
+TD_tb_fp16_arith.check_add ;
+    %load/vec4 v0000026326ed2380_0;
+    %store/vec4 v0000026327273040_0, 0, 16;
+    %load/vec4 v0000026326ed2920_0;
+    %store/vec4 v0000026327273180_0, 0, 16;
+    %load/vec4 v0000026326ed27e0_0;
+    %store/vec4 v0000026327272960_0, 0, 1;
+    %delay 1000, 0;
+    %load/vec4 v0000026327273400_0;
+    %load/vec4 v0000026326ed1660_0;
+    %cmp/ne;
+    %jmp/0xz  T_0.0, 6;
+    %load/vec4 v0000026326ed27e0_0;
+    %flag_set/vec4 8;
+    %jmp/0 T_0.2, 8;
+    %pushi/vec4 45, 0, 8; draw_string_vec4
+    %jmp/1 T_0.3, 8;
+T_0.2 ; End of true expr.
+    %pushi/vec4 43, 0, 8; draw_string_vec4
+    %jmp/0 T_0.3, 8;
+ ; End of false expr.
+    %blend;
+T_0.3;
+    %vpi_call 2 28 "$display", "ADD ERROR: %h %s %h = %h (expected %h)", v0000026326ed2380_0, S<0,vec4,u8>, v0000026326ed2920_0, v0000026327273400_0, v0000026326ed1660_0 {1 0 0};
+    %load/vec4 v0000026327272460_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0000026327272460_0, 0, 32;
+T_0.0 ;
+    %end;
+S_0000026326e9b370 .scope task, "check_mul" "check_mul" 2 35, 2 35 0, S_0000026326ed70b0;
+ .timescale -9 -12;
+v0000026326ed0f80_0 .var "expected", 15 0;
+v0000026326ed2b00_0 .var "ta", 15 0;
+v0000026326ed18e0_0 .var "tb", 15 0;
+TD_tb_fp16_arith.check_mul ;
+    %load/vec4 v0000026326ed2b00_0;
+    %store/vec4 v0000026327273040_0, 0, 16;
+    %load/vec4 v0000026326ed18e0_0;
+    %store/vec4 v0000026327273180_0, 0, 16;
+    %delay 1000, 0;
+    %load/vec4 v0000026327273a40_0;
+    %load/vec4 v0000026326ed0f80_0;
+    %cmp/ne;
+    %jmp/0xz  T_1.4, 6;
+    %vpi_call 2 39 "$display", "MUL ERROR: %h * %h = %h (expected %h)", v0000026326ed2b00_0, v0000026326ed18e0_0, v0000026327273a40_0, v0000026326ed0f80_0 {0 0 0};
+    %load/vec4 v0000026327272460_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0000026327272460_0, 0, 32;
+T_1.4 ;
+    %end;
+S_0000026326e83330 .scope module, "u_add" "fp16_adder" 2 11, 3 4 0, S_0000026326ed70b0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "en";
+    .port_info 3 /INPUT 16 "a";
+    .port_info 4 /INPUT 16 "b";
+    .port_info 5 /INPUT 1 "sub";
+    .port_info 6 /OUTPUT 16 "s_comb";
+    .port_info 7 /OUTPUT 16 "s";
+    .port_info 8 /OUTPUT 1 "valid";
+L_0000026326ec9fc0 .functor XOR 1, L_00000263272725a0, v0000026327272960_0, C4<0>, C4<0>;
+L_0000026326ec9690 .functor AND 1, L_0000026327272b40, L_0000026327275f00, C4<1>, C4<1>;
+L_0000026326ec97e0 .functor AND 1, L_0000026327275fa0, L_0000026327274b00, C4<1>, C4<1>;
+L_0000026326ec9ee0 .functor AND 1, L_0000026327276040, L_0000026327275500, C4<1>, C4<1>;
+L_0000026326eca030 .functor AND 1, L_0000026327275820, L_0000026327275e60, C4<1>, C4<1>;
+L_0000026326ec9bd0 .functor AND 1, L_00000263272751e0, L_0000026327276220, C4<1>, C4<1>;
+L_0000026326ec9150 .functor AND 1, L_00000263272750a0, L_0000026327275a00, C4<1>, C4<1>;
+L_0000026326ec9930 .functor AND 1, L_0000026327276180, L_0000026327276360, C4<1>, C4<1>;
+L_0000026326ec9460 .functor XOR 1, L_0000026327275280, L_0000026327276400, C4<0>, C4<0>;
+L_0000026326ec91c0 .functor AND 1, L_0000026327275c80, L_0000026326ec9460, C4<1>, C4<1>;
+L_0000026326ec9540 .functor BUFZ 1, L_0000026327275280, C4<0>, C4<0>, C4<0>;
+L_0000026326ec9310 .functor BUFZ 16, v0000026326f1ea10_0, C4<0000000000000000>, C4<0000000000000000>, C4<0000000000000000>;
+v0000026326ed1520_0 .net *"_ivl_1", 0 0, L_00000263272725a0;  1 drivers
+v0000026326ed1ca0_0 .net *"_ivl_100", 24 0, L_00000263272755a0;  1 drivers
+v0000026326ed1d40_0 .net *"_ivl_107", 11 0, L_0000026327275be0;  1 drivers
+L_0000026327278760 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v0000026326ed2740_0 .net/2u *"_ivl_110", 1 0, L_0000026327278760;  1 drivers
+L_00000263272787a8 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000026326ed22e0_0 .net/2u *"_ivl_114", 0 0, L_00000263272787a8;  1 drivers
+v0000026326ed1200_0 .net *"_ivl_116", 13 0, L_0000026327275d20;  1 drivers
+L_00000263272787f0 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000026326ed2240_0 .net/2u *"_ivl_118", 0 0, L_00000263272787f0;  1 drivers
+v0000026326ed29c0_0 .net *"_ivl_120", 13 0, L_00000263272749c0;  1 drivers
+v0000026326ed1de0_0 .net *"_ivl_122", 13 0, L_0000026327274ba0;  1 drivers
+L_0000026327278838 .functor BUFT 1, C4<0000000000000>, C4<0>, C4<0>, C4<0>;
+v0000026326ed1980_0 .net/2u *"_ivl_124", 12 0, L_0000026327278838;  1 drivers
+v0000026326ed1b60_0 .net *"_ivl_126", 0 0, L_0000026326ec91c0;  1 drivers
+v0000026326ed0ee0_0 .net *"_ivl_128", 13 0, L_0000026327274c40;  1 drivers
+v0000026326ed2100_0 .net *"_ivl_130", 13 0, L_0000026327275780;  1 drivers
+L_0000026327278880 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000026326ed1160_0 .net/2u *"_ivl_132", 0 0, L_0000026327278880;  1 drivers
+v0000026326ed1840_0 .net *"_ivl_134", 13 0, L_0000026327275dc0;  1 drivers
+L_00000263272788c8 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0000026326ed1a20_0 .net/2u *"_ivl_136", 0 0, L_00000263272788c8;  1 drivers
+v0000026326ed2c40_0 .net *"_ivl_138", 13 0, L_0000026327274ec0;  1 drivers
+v0000026326ed2060_0 .net *"_ivl_140", 13 0, L_0000026327275320;  1 drivers
+v0000026326ed12a0_0 .net *"_ivl_2", 0 0, L_0000026326ec9fc0;  1 drivers
+v0000026326ed1f20_0 .net *"_ivl_21", 0 0, L_0000026327272b40;  1 drivers
+v0000026326ed2560_0 .net *"_ivl_23", 0 0, L_0000026327275f00;  1 drivers
+v0000026326ed0da0_0 .net *"_ivl_27", 0 0, L_0000026327275fa0;  1 drivers
+v0000026326ed1ac0_0 .net *"_ivl_29", 0 0, L_0000026327274b00;  1 drivers
+v0000026326ed2420_0 .net *"_ivl_33", 0 0, L_0000026327276040;  1 drivers
+v0000026326ed26a0_0 .net *"_ivl_35", 0 0, L_0000026327275500;  1 drivers
+v0000026326ed1020_0 .net *"_ivl_39", 0 0, L_0000026327275820;  1 drivers
+v0000026326ed24c0_0 .net *"_ivl_41", 0 0, L_0000026327275e60;  1 drivers
+v0000026326ed2a60_0 .net *"_ivl_45", 0 0, L_00000263272751e0;  1 drivers
+v0000026326ed1c00_0 .net *"_ivl_47", 0 0, L_0000026327276220;  1 drivers
+v0000026326ed15c0_0 .net *"_ivl_5", 14 0, L_00000263272734a0;  1 drivers
+v0000026326ed1e80_0 .net *"_ivl_51", 0 0, L_00000263272750a0;  1 drivers
+v0000026326ed2600_0 .net *"_ivl_53", 0 0, L_0000026327275a00;  1 drivers
+v0000026326ed2880_0 .net *"_ivl_57", 0 0, L_0000026327275960;  1 drivers
+v0000026326ed13e0_0 .net *"_ivl_61", 0 0, L_00000263272758c0;  1 drivers
+v0000026326ed2ba0_0 .net *"_ivl_64", 14 0, L_00000263272760e0;  1 drivers
+v0000026326ed1fc0_0 .net *"_ivl_66", 14 0, L_0000026327275b40;  1 drivers
+v0000026326ed0e40_0 .net *"_ivl_70", 14 0, L_00000263272756e0;  1 drivers
+v0000026326ed10c0_0 .net *"_ivl_72", 14 0, L_00000263272762c0;  1 drivers
+v0000026326ed1340_0 .net *"_ivl_77", 0 0, L_0000026327276180;  1 drivers
+v0000026326ed1700_0 .net *"_ivl_79", 0 0, L_0000026327276360;  1 drivers
+L_0000026327278718 .functor BUFT 1, C4<00000000000000>, C4<0>, C4<0>, C4<0>;
+v0000026326ed17a0_0 .net/2u *"_ivl_98", 13 0, L_0000026327278718;  1 drivers
+v0000026326f1df70_0 .net "a", 15 0, v0000026327273040_0;  1 drivers
+v0000026326f1de30_0 .net "a_exp", 4 0, L_00000263272735e0;  1 drivers
+v0000026326f1e510_0 .net "a_frac", 9 0, L_0000026327272640;  1 drivers
+v0000026326f1e8d0_0 .net "a_is_inf", 0 0, L_0000026326ec9ee0;  1 drivers
+v0000026326f1e470_0 .net "a_is_nan", 0 0, L_0000026326ec9bd0;  1 drivers
+v0000026326f1ded0_0 .net "a_is_zero", 0 0, L_0000026326ec9690;  1 drivers
+v0000026326f1e150_0 .net "a_mag_eq", 0 0, L_00000263272747e0;  1 drivers
+v0000026326f1d7f0_0 .net "a_mag_gt", 0 0, L_00000263272764a0;  1 drivers
+v0000026326f1e650_0 .net "a_mant", 10 0, L_0000026327275140;  1 drivers
+v0000026326f1d610_0 .net "a_sign", 0 0, L_0000026327272500;  1 drivers
+v0000026326f1e330_0 .net "b", 15 0, v0000026327273180_0;  1 drivers
+v0000026326f1d110_0 .net "b_eff", 15 0, L_00000263272737c0;  1 drivers
+v0000026326f1d890_0 .net "b_exp", 4 0, L_00000263272728c0;  1 drivers
+v0000026326f1e290_0 .net "b_frac", 9 0, L_0000026327272aa0;  1 drivers
+v0000026326f1cf30_0 .net "b_is_inf", 0 0, L_0000026326eca030;  1 drivers
+v0000026326f1cfd0_0 .net "b_is_nan", 0 0, L_0000026326ec9150;  1 drivers
+v0000026326f1e3d0_0 .net "b_is_zero", 0 0, L_0000026326ec97e0;  1 drivers
+v0000026326f1e010_0 .net "b_mant", 10 0, L_0000026327275aa0;  1 drivers
+v0000026326f1e0b0_0 .net "b_sign", 0 0, L_00000263272726e0;  1 drivers
+v0000026326f1e1f0_0 .net "clk", 0 0, v0000026327272320_0;  1 drivers
+v0000026326f1d930_0 .net "eff_sub", 0 0, L_0000026326ec9460;  1 drivers
+v0000026326f1e6f0_0 .net "en", 0 0, v0000026327273540_0;  1 drivers
+v0000026326f1d4d0_0 .net "exp_diff", 4 0, L_0000026327274a60;  1 drivers
+v0000026326f1e5b0_0 .net "lg_aligned", 12 0, L_0000026327274ce0;  1 drivers
+v0000026326f1d390_0 .net "lg_exp", 4 0, L_0000026327276540;  1 drivers
+v0000026326f1d750_0 .net "lg_mant", 10 0, L_00000263272753c0;  1 drivers
+v0000026326f1e790_0 .net "lg_sign", 0 0, L_0000026327275280;  1 drivers
+v0000026326f1cdf0_0 .var "lz_in", 12 0;
+v0000026326f1d1b0_0 .var "lzc", 3 0;
+v0000026326f1e830_0 .var "norm_exp", 4 0;
+v0000026326f1e970_0 .var "norm_frac", 9 0;
+v0000026326f1d9d0_0 .net "res_sign", 0 0, L_0000026326ec9540;  1 drivers
+v0000026326f1ea10_0 .var "result", 15 0;
+v0000026326f1d6b0_0 .net "rst_n", 0 0, v00000263272732c0_0;  1 drivers
+v0000026326f1cb70_0 .var "s", 15 0;
+v0000026326f1cc10_0 .net "s_comb", 15 0, L_0000026326ec9310;  alias, 1 drivers
+v0000026326f1ccb0_0 .net "sm_aligned", 12 0, L_00000263272765e0;  1 drivers
+v0000026326f1da70_0 .net "sm_exp", 4 0, L_0000026327274740;  1 drivers
+v0000026326f1cd50_0 .net "sm_mant", 10 0, L_0000026327274880;  1 drivers
+v0000026326f1ce90_0 .net "sm_shifted_full", 24 0, L_0000026327274920;  1 drivers
+v0000026326f1db10_0 .net "sm_sign", 0 0, L_0000026327276400;  1 drivers
+v0000026326f1d430_0 .net "sticky", 0 0, L_0000026327275c80;  1 drivers
+v0000026326f1d070_0 .net "sub", 0 0, v0000026327272960_0;  1 drivers
+v0000026326f1d250_0 .net "sum_raw", 13 0, L_0000026327274d80;  1 drivers
+v0000026326f1d2f0_0 .net "swap", 0 0, L_0000026326ec9930;  1 drivers
+v0000026326f1d570_0 .var "valid", 0 0;
+E_0000026326ec4880/0 .event negedge, v0000026326f1d6b0_0;
+E_0000026326ec4880/1 .event posedge, v0000026326f1e1f0_0;
+E_0000026326ec4880 .event/or E_0000026326ec4880/0, E_0000026326ec4880/1;
+E_0000026326ec4240/0 .event anyedge, v0000026326f1e470_0, v0000026326f1cfd0_0, v0000026326f1e8d0_0, v0000026326f1cf30_0;
+E_0000026326ec4240/1 .event anyedge, v0000026326f1d610_0, v0000026326f1e0b0_0, v0000026326f1df70_0, v0000026326f1d110_0;
+E_0000026326ec4240/2 .event anyedge, v0000026326f1e830_0, v0000026326f1d9d0_0, v0000026326f1e970_0;
+E_0000026326ec4240 .event/or E_0000026326ec4240/0, E_0000026326ec4240/1, E_0000026326ec4240/2;
+E_0000026326ec45c0 .event anyedge, v0000026326f1d250_0, v0000026326f1d390_0, v0000026326f1d1b0_0;
+E_0000026326ec3c40 .event anyedge, v0000026326f1d250_0, v0000026326f1cdf0_0;
+L_00000263272725a0 .part v0000026327273180_0, 15, 1;
+L_00000263272734a0 .part v0000026327273180_0, 0, 15;
+L_00000263272737c0 .concat [ 15 1 0 0], L_00000263272734a0, L_0000026326ec9fc0;
+L_0000026327272500 .part v0000026327273040_0, 15, 1;
+L_00000263272735e0 .part v0000026327273040_0, 10, 5;
+L_0000026327272640 .part v0000026327273040_0, 0, 10;
+L_00000263272726e0 .part L_00000263272737c0, 15, 1;
+L_00000263272728c0 .part L_00000263272737c0, 10, 5;
+L_0000026327272aa0 .part L_00000263272737c0, 0, 10;
+L_0000026327272b40 .reduce/nor L_00000263272735e0;
+L_0000026327275f00 .reduce/nor L_0000026327272640;
+L_0000026327275fa0 .reduce/nor L_00000263272728c0;
+L_0000026327274b00 .reduce/nor L_0000026327272aa0;
+L_0000026327276040 .reduce/and L_00000263272735e0;
+L_0000026327275500 .reduce/nor L_0000026327272640;
+L_0000026327275820 .reduce/and L_00000263272728c0;
+L_0000026327275e60 .reduce/nor L_0000026327272aa0;
+L_00000263272751e0 .reduce/and L_00000263272735e0;
+L_0000026327276220 .reduce/or L_0000026327272640;
+L_00000263272750a0 .reduce/and L_00000263272728c0;
+L_0000026327275a00 .reduce/or L_0000026327272aa0;
+L_0000026327275960 .reduce/or L_00000263272735e0;
+L_0000026327275140 .concat [ 10 1 0 0], L_0000026327272640, L_0000026327275960;
+L_00000263272758c0 .reduce/or L_00000263272728c0;
+L_0000026327275aa0 .concat [ 10 1 0 0], L_0000026327272aa0, L_00000263272758c0;
+L_00000263272760e0 .concat [ 10 5 0 0], L_0000026327272640, L_00000263272735e0;
+L_0000026327275b40 .concat [ 10 5 0 0], L_0000026327272aa0, L_00000263272728c0;
+L_00000263272764a0 .cmp/gt 15, L_00000263272760e0, L_0000026327275b40;
+L_00000263272756e0 .concat [ 10 5 0 0], L_0000026327272640, L_00000263272735e0;
+L_00000263272762c0 .concat [ 10 5 0 0], L_0000026327272aa0, L_00000263272728c0;
+L_00000263272747e0 .cmp/eq 15, L_00000263272756e0, L_00000263272762c0;
+L_0000026327276180 .reduce/nor L_00000263272764a0;
+L_0000026327276360 .reduce/nor L_00000263272747e0;
+L_0000026327276540 .functor MUXZ 5, L_00000263272735e0, L_00000263272728c0, L_0000026326ec9930, C4<>;
+L_0000026327274740 .functor MUXZ 5, L_00000263272728c0, L_00000263272735e0, L_0000026326ec9930, C4<>;
+L_00000263272753c0 .functor MUXZ 11, L_0000026327275140, L_0000026327275aa0, L_0000026326ec9930, C4<>;
+L_0000026327274880 .functor MUXZ 11, L_0000026327275aa0, L_0000026327275140, L_0000026326ec9930, C4<>;
+L_0000026327275280 .functor MUXZ 1, L_0000026327272500, L_00000263272726e0, L_0000026326ec9930, C4<>;
+L_0000026327276400 .functor MUXZ 1, L_00000263272726e0, L_0000026327272500, L_0000026326ec9930, C4<>;
+L_0000026327274a60 .arith/sub 5, L_0000026327276540, L_0000026327274740;
+L_00000263272755a0 .concat [ 14 11 0 0], L_0000026327278718, L_0000026327274880;
+L_0000026327274920 .shift/r 25, L_00000263272755a0, L_0000026327274a60;
+L_00000263272765e0 .part L_0000026327274920, 12, 13;
+L_0000026327275be0 .part L_0000026327274920, 0, 12;
+L_0000026327275c80 .reduce/or L_0000026327275be0;
+L_0000026327274ce0 .concat [ 2 11 0 0], L_0000026327278760, L_00000263272753c0;
+L_0000026327275d20 .concat [ 13 1 0 0], L_0000026327274ce0, L_00000263272787a8;
+L_00000263272749c0 .concat [ 13 1 0 0], L_00000263272765e0, L_00000263272787f0;
+L_0000026327274ba0 .arith/sub 14, L_0000026327275d20, L_00000263272749c0;
+L_0000026327274c40 .concat [ 1 13 0 0], L_0000026326ec91c0, L_0000026327278838;
+L_0000026327275780 .arith/sub 14, L_0000026327274ba0, L_0000026327274c40;
+L_0000026327275dc0 .concat [ 13 1 0 0], L_0000026327274ce0, L_0000026327278880;
+L_0000026327274ec0 .concat [ 13 1 0 0], L_00000263272765e0, L_00000263272788c8;
+L_0000026327275320 .arith/sum 14, L_0000026327275dc0, L_0000026327274ec0;
+L_0000026327274d80 .functor MUXZ 14, L_0000026327275320, L_0000026327275780, L_0000026326ec9460, C4<>;
+S_0000026326e834c0 .scope module, "u_mul" "fp16_mul" 2 16, 4 4 0, S_0000026326ed70b0;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "en";
+    .port_info 3 /INPUT 16 "a";
+    .port_info 4 /INPUT 16 "b";
+    .port_info 5 /OUTPUT 16 "p_comb";
+    .port_info 6 /OUTPUT 16 "p";
+    .port_info 7 /OUTPUT 1 "valid";
+L_0000026326ec95b0 .functor AND 1, L_00000263272d5af0, L_00000263272d5870, C4<1>, C4<1>;
+L_00000263272d68f0 .functor AND 1, L_00000263272d52d0, L_00000263272d59b0, C4<1>, C4<1>;
+L_00000263272d6f10 .functor AND 1, L_00000263272d5eb0, L_00000263272d5870, C4<1>, C4<1>;
+L_00000263272d7610 .functor AND 1, L_00000263272d5ff0, L_00000263272d59b0, C4<1>, C4<1>;
+L_00000263272d7680 .functor NOT 1, L_00000263272d5870, C4<0>, C4<0>, C4<0>;
+L_00000263272d74c0 .functor AND 1, L_00000263272d5eb0, L_00000263272d7680, C4<1>, C4<1>;
+L_00000263272d7370 .functor NOT 1, L_00000263272d59b0, C4<0>, C4<0>, C4<0>;
+L_00000263272d7140 .functor AND 1, L_00000263272d5ff0, L_00000263272d7370, C4<1>, C4<1>;
+L_00000263272d6810 .functor OR 1, L_00000263272d74c0, L_00000263272d7140, C4<0>, C4<0>;
+L_00000263272d7300 .functor AND 1, L_00000263272d6f10, L_00000263272d68f0, C4<1>, C4<1>;
+L_00000263272d6ea0 .functor OR 1, L_00000263272d6810, L_00000263272d7300, C4<0>, C4<0>;
+L_00000263272d6ce0 .functor AND 1, L_00000263272d7610, L_0000026326ec95b0, C4<1>, C4<1>;
+L_00000263272d6e30 .functor OR 1, L_00000263272d6ea0, L_00000263272d6ce0, C4<0>, C4<0>;
+L_00000263272d7450 .functor OR 1, L_00000263272d6f10, L_00000263272d7610, C4<0>, C4<0>;
+L_00000263272d6880 .functor NOT 1, L_00000263272d6e30, C4<0>, C4<0>, C4<0>;
+L_00000263272d6960 .functor AND 1, L_00000263272d7450, L_00000263272d6880, C4<1>, C4<1>;
+L_00000263272d7290 .functor XOR 1, L_0000026327274e20, L_0000026327275460, C4<0>, C4<0>;
+L_00000263272d73e0 .functor BUFZ 16, v0000026327273360_0, C4<0000000000000000>, C4<0000000000000000>, C4<0000000000000000>;
+v0000026326f1dd90_0 .net *"_ivl_101", 0 0, L_00000263272d6310;  1 drivers
+v0000026326f1dbb0_0 .net *"_ivl_102", 6 0, L_00000263272d4f10;  1 drivers
+v0000026326f1dc50_0 .net *"_ivl_109", 9 0, L_00000263272d5910;  1 drivers
+v0000026326f1dcf0_0 .net *"_ivl_111", 9 0, L_00000263272d5e10;  1 drivers
+v00000263272711e0_0 .net *"_ivl_115", 0 0, L_00000263272d64f0;  1 drivers
+v0000026327271500_0 .net *"_ivl_117", 0 0, L_00000263272d5230;  1 drivers
+L_0000026327278b08 .functor BUFT 1, C4<0000001>, C4<0>, C4<0>, C4<0>;
+v0000026327271280_0 .net/2u *"_ivl_120", 6 0, L_0000026327278b08;  1 drivers
+v0000026327270b00_0 .net *"_ivl_122", 6 0, L_00000263272d6090;  1 drivers
+L_0000026327278b50 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v00000263272710a0_0 .net/2u *"_ivl_126", 0 0, L_0000026327278b50;  1 drivers
+v0000026327271fa0_0 .net *"_ivl_128", 10 0, L_00000263272d61d0;  1 drivers
+L_0000026327278b98 .functor BUFT 1, C4<0000000000>, C4<0>, C4<0>, C4<0>;
+v0000026327270380_0 .net/2u *"_ivl_130", 9 0, L_0000026327278b98;  1 drivers
+v0000026327271320_0 .net *"_ivl_132", 10 0, L_00000263272d5550;  1 drivers
+v00000263272718c0_0 .net *"_ivl_137", 0 0, L_00000263272d6630;  1 drivers
+L_0000026327278be0 .functor BUFT 1, C4<0000001>, C4<0>, C4<0>, C4<0>;
+v00000263272713c0_0 .net/2u *"_ivl_138", 6 0, L_0000026327278be0;  1 drivers
+v0000026327271460_0 .net *"_ivl_140", 6 0, L_00000263272d48d0;  1 drivers
+v0000026327271b40_0 .net *"_ivl_145", 0 0, L_00000263272d5050;  1 drivers
+v0000026327271c80_0 .net *"_ivl_147", 9 0, L_00000263272d4dd0;  1 drivers
+v0000026327271000_0 .net *"_ivl_149", 9 0, L_00000263272d4ab0;  1 drivers
+v0000026327270740_0 .net *"_ivl_21", 0 0, L_00000263272d5af0;  1 drivers
+v00000263272702e0_0 .net *"_ivl_25", 0 0, L_00000263272d52d0;  1 drivers
+v0000026327270ce0_0 .net *"_ivl_32", 0 0, L_00000263272d7680;  1 drivers
+v0000026327270100_0 .net *"_ivl_36", 0 0, L_00000263272d7370;  1 drivers
+v0000026327270d80_0 .net *"_ivl_40", 0 0, L_00000263272d6810;  1 drivers
+v0000026327271140_0 .net *"_ivl_42", 0 0, L_00000263272d7300;  1 drivers
+v00000263272701a0_0 .net *"_ivl_44", 0 0, L_00000263272d6ea0;  1 drivers
+v00000263272709c0_0 .net *"_ivl_46", 0 0, L_00000263272d6ce0;  1 drivers
+v0000026327270c40_0 .net *"_ivl_50", 0 0, L_00000263272d7450;  1 drivers
+v0000026327270e20_0 .net *"_ivl_52", 0 0, L_00000263272d6880;  1 drivers
+v00000263272715a0_0 .net *"_ivl_59", 0 0, L_00000263272d6590;  1 drivers
+v00000263272704c0_0 .net *"_ivl_63", 0 0, L_00000263272d4d30;  1 drivers
+v0000026327270ba0_0 .net *"_ivl_66", 21 0, L_00000263272d5b90;  1 drivers
+L_0000026327278910 .functor BUFT 1, C4<00000000000>, C4<0>, C4<0>, C4<0>;
+v0000026327271be0_0 .net *"_ivl_69", 10 0, L_0000026327278910;  1 drivers
+v0000026327271aa0_0 .net *"_ivl_70", 21 0, L_00000263272d5c30;  1 drivers
+L_0000026327278958 .functor BUFT 1, C4<00000000000>, C4<0>, C4<0>, C4<0>;
+v0000026327270ec0_0 .net *"_ivl_73", 10 0, L_0000026327278958;  1 drivers
+L_00000263272789a0 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v0000026327271640_0 .net/2u *"_ivl_76", 1 0, L_00000263272789a0;  1 drivers
+v00000263272706a0_0 .net *"_ivl_78", 6 0, L_00000263272d50f0;  1 drivers
+L_00000263272789e8 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v00000263272716e0_0 .net/2u *"_ivl_80", 1 0, L_00000263272789e8;  1 drivers
+v0000026327271780_0 .net *"_ivl_82", 6 0, L_00000263272d57d0;  1 drivers
+v0000026327271960_0 .net *"_ivl_84", 6 0, L_00000263272d4830;  1 drivers
+L_0000026327278a30 .functor BUFT 1, C4<0001111>, C4<0>, C4<0>, C4<0>;
+v0000026327270240_0 .net/2u *"_ivl_86", 6 0, L_0000026327278a30;  1 drivers
+v00000263272707e0_0 .net *"_ivl_88", 6 0, L_00000263272d5cd0;  1 drivers
+L_0000026327278a78 .functor BUFT 1, C4<000000>, C4<0>, C4<0>, C4<0>;
+v0000026327271d20_0 .net/2u *"_ivl_90", 5 0, L_0000026327278a78;  1 drivers
+v0000026327271dc0_0 .net *"_ivl_93", 0 0, L_00000263272d5d70;  1 drivers
+v0000026327271820_0 .net *"_ivl_94", 6 0, L_00000263272d4970;  1 drivers
+v0000026327271a00_0 .net *"_ivl_96", 6 0, L_00000263272d5410;  1 drivers
+L_0000026327278ac0 .functor BUFT 1, C4<000000>, C4<0>, C4<0>, C4<0>;
+v0000026327270f60_0 .net/2u *"_ivl_98", 5 0, L_0000026327278ac0;  1 drivers
+v0000026327271e60_0 .net "a", 15 0, v0000026327273040_0;  alias, 1 drivers
+v0000026327271f00_0 .net "a_exp", 4 0, L_0000026327274f60;  1 drivers
+v0000026327270420_0 .net "a_exp_ff", 0 0, L_00000263272d5eb0;  1 drivers
+v0000026327270560_0 .net "a_frac", 9 0, L_0000026327275000;  1 drivers
+v0000026327270600_0 .net "a_frac_z", 0 0, L_00000263272d5870;  1 drivers
+v0000026327270880_0 .net "a_is_inf", 0 0, L_00000263272d6f10;  1 drivers
+v0000026327270920_0 .net "a_is_nan", 0 0, L_00000263272d74c0;  1 drivers
+v0000026327270a60_0 .net "a_is_zero", 0 0, L_0000026326ec95b0;  1 drivers
+v0000026327274080_0 .net "a_mant", 10 0, L_00000263272d4790;  1 drivers
+v0000026327272a00_0 .net "a_sign", 0 0, L_0000026327274e20;  1 drivers
+v0000026327274120_0 .net "b", 15 0, v0000026327273180_0;  alias, 1 drivers
+v0000026327273e00_0 .net "b_exp", 4 0, L_0000026327275640;  1 drivers
+v0000026327273220_0 .net "b_exp_ff", 0 0, L_00000263272d5ff0;  1 drivers
+v0000026327273cc0_0 .net "b_frac", 9 0, L_00000263272d6450;  1 drivers
+v00000263272741c0_0 .net "b_frac_z", 0 0, L_00000263272d59b0;  1 drivers
+v0000026327273c20_0 .net "b_is_inf", 0 0, L_00000263272d7610;  1 drivers
+v0000026327273680_0 .net "b_is_nan", 0 0, L_00000263272d7140;  1 drivers
+v0000026327273900_0 .net "b_is_zero", 0 0, L_00000263272d68f0;  1 drivers
+v0000026327272fa0_0 .net "b_mant", 10 0, L_00000263272d6270;  1 drivers
+v0000026327273d60_0 .net "b_sign", 0 0, L_0000026327275460;  1 drivers
+v0000026327272dc0_0 .net "clk", 0 0, v0000026327272320_0;  alias, 1 drivers
+v0000026327273ae0_0 .net "en", 0 0, v0000026327273540_0;  alias, 1 drivers
+v0000026327272be0_0 .net "exp_sum", 6 0, L_00000263272d63b0;  1 drivers
+v0000026327273720_0 .net "final_exp", 6 0, L_00000263272d4a10;  1 drivers
+v00000263272723c0_0 .net "final_frac", 9 0, L_00000263272d5690;  1 drivers
+v0000026327273f40_0 .net "frac_rounded", 10 0, L_00000263272d4b50;  1 drivers
+v0000026327272780_0 .net "norm_exp", 6 0, L_00000263272d6130;  1 drivers
+v0000026327272820_0 .net "norm_frac", 9 0, L_00000263272d5f50;  1 drivers
+v0000026327272c80_0 .var "p", 15 0;
+v0000026327273860_0 .net "p_comb", 15 0, L_00000263272d73e0;  alias, 1 drivers
+v0000026327273b80_0 .net "prod", 21 0, L_00000263272d5a50;  1 drivers
+v0000026327272d20_0 .net "prod_msb", 0 0, L_00000263272d54b0;  1 drivers
+v0000026327272e60_0 .net "res_sign", 0 0, L_00000263272d7290;  1 drivers
+v0000026327273360_0 .var "result", 15 0;
+v0000026327273ea0_0 .net "round_bit", 0 0, L_00000263272d55f0;  1 drivers
+v0000026327272f00_0 .net "rst_n", 0 0, v00000263272732c0_0;  alias, 1 drivers
+v0000026327273fe0_0 .net "s_is_inf", 0 0, L_00000263272d6960;  1 drivers
+v00000263272730e0_0 .net "s_is_nan", 0 0, L_00000263272d6e30;  1 drivers
+v00000263272739a0_0 .var "valid", 0 0;
+E_0000026326ec39c0/0 .event anyedge, v00000263272730e0_0, v0000026327273fe0_0, v0000026327272e60_0, v0000026327270a60_0;
+E_0000026326ec39c0/1 .event anyedge, v0000026327273900_0, v0000026327273720_0, v0000026327273b80_0, v00000263272723c0_0;
+E_0000026326ec39c0 .event/or E_0000026326ec39c0/0, E_0000026326ec39c0/1;
+L_0000026327274e20 .part v0000026327273040_0, 15, 1;
+L_0000026327274f60 .part v0000026327273040_0, 10, 5;
+L_0000026327275000 .part v0000026327273040_0, 0, 10;
+L_0000026327275460 .part v0000026327273180_0, 15, 1;
+L_0000026327275640 .part v0000026327273180_0, 10, 5;
+L_00000263272d6450 .part v0000026327273180_0, 0, 10;
+L_00000263272d5eb0 .reduce/and L_0000026327274f60;
+L_00000263272d5ff0 .reduce/and L_0000026327275640;
+L_00000263272d5870 .reduce/nor L_0000026327275000;
+L_00000263272d59b0 .reduce/nor L_00000263272d6450;
+L_00000263272d5af0 .reduce/nor L_0000026327274f60;
+L_00000263272d52d0 .reduce/nor L_0000026327275640;
+L_00000263272d6590 .reduce/or L_0000026327274f60;
+L_00000263272d4790 .concat [ 10 1 0 0], L_0000026327275000, L_00000263272d6590;
+L_00000263272d4d30 .reduce/or L_0000026327275640;
+L_00000263272d6270 .concat [ 10 1 0 0], L_00000263272d6450, L_00000263272d4d30;
+L_00000263272d5b90 .concat [ 11 11 0 0], L_00000263272d4790, L_0000026327278910;
+L_00000263272d5c30 .concat [ 11 11 0 0], L_00000263272d6270, L_0000026327278958;
+L_00000263272d5a50 .arith/mult 22, L_00000263272d5b90, L_00000263272d5c30;
+L_00000263272d50f0 .concat [ 5 2 0 0], L_0000026327274f60, L_00000263272789a0;
+L_00000263272d57d0 .concat [ 5 2 0 0], L_0000026327275640, L_00000263272789e8;
+L_00000263272d4830 .arith/sum 7, L_00000263272d50f0, L_00000263272d57d0;
+L_00000263272d5cd0 .arith/sub 7, L_00000263272d4830, L_0000026327278a30;
+L_00000263272d5d70 .reduce/nor L_0000026327274f60;
+L_00000263272d4970 .concat [ 1 6 0 0], L_00000263272d5d70, L_0000026327278a78;
+L_00000263272d5410 .arith/sum 7, L_00000263272d5cd0, L_00000263272d4970;
+L_00000263272d6310 .reduce/nor L_0000026327275640;
+L_00000263272d4f10 .concat [ 1 6 0 0], L_00000263272d6310, L_0000026327278ac0;
+L_00000263272d63b0 .arith/sum 7, L_00000263272d5410, L_00000263272d4f10;
+L_00000263272d54b0 .part L_00000263272d5a50, 21, 1;
+L_00000263272d5910 .part L_00000263272d5a50, 11, 10;
+L_00000263272d5e10 .part L_00000263272d5a50, 10, 10;
+L_00000263272d5f50 .functor MUXZ 10, L_00000263272d5e10, L_00000263272d5910, L_00000263272d54b0, C4<>;
+L_00000263272d64f0 .part L_00000263272d5a50, 10, 1;
+L_00000263272d5230 .part L_00000263272d5a50, 9, 1;
+L_00000263272d55f0 .functor MUXZ 1, L_00000263272d5230, L_00000263272d64f0, L_00000263272d54b0, C4<>;
+L_00000263272d6090 .arith/sum 7, L_00000263272d63b0, L_0000026327278b08;
+L_00000263272d6130 .functor MUXZ 7, L_00000263272d63b0, L_00000263272d6090, L_00000263272d54b0, C4<>;
+L_00000263272d61d0 .concat [ 10 1 0 0], L_00000263272d5f50, L_0000026327278b50;
+L_00000263272d5550 .concat [ 1 10 0 0], L_00000263272d55f0, L_0000026327278b98;
+L_00000263272d4b50 .arith/sum 11, L_00000263272d61d0, L_00000263272d5550;
+L_00000263272d6630 .part L_00000263272d4b50, 10, 1;
+L_00000263272d48d0 .arith/sum 7, L_00000263272d6130, L_0000026327278be0;
+L_00000263272d4a10 .functor MUXZ 7, L_00000263272d6130, L_00000263272d48d0, L_00000263272d6630, C4<>;
+L_00000263272d5050 .part L_00000263272d4b50, 10, 1;
+L_00000263272d4dd0 .part L_00000263272d4b50, 1, 10;
+L_00000263272d4ab0 .part L_00000263272d4b50, 0, 10;
+L_00000263272d5690 .functor MUXZ 10, L_00000263272d4ab0, L_00000263272d4dd0, L_00000263272d5050, C4<>;
+    .scope S_0000026326e83330;
+T_2 ;
+    %wait E_0000026326ec3c40;
+    %load/vec4 v0000026326f1d250_0;
+    %parti/s 13, 0, 2;
+    %store/vec4 v0000026326f1cdf0_0, 0, 13;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 12, 5;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.0, 8;
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.1;
+T_2.0 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 11, 5;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.2, 8;
+    %pushi/vec4 1, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.3;
+T_2.2 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 10, 5;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.4, 8;
+    %pushi/vec4 2, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.5;
+T_2.4 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 9, 5;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.6, 8;
+    %pushi/vec4 3, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.7;
+T_2.6 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 8, 5;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.8, 8;
+    %pushi/vec4 4, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.9;
+T_2.8 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 7, 4;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.10, 8;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.11;
+T_2.10 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 6, 4;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.12, 8;
+    %pushi/vec4 6, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.13;
+T_2.12 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 5, 4;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.14, 8;
+    %pushi/vec4 7, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.15;
+T_2.14 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 4, 4;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.16, 8;
+    %pushi/vec4 8, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.17;
+T_2.16 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 3, 3;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.18, 8;
+    %pushi/vec4 9, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.19;
+T_2.18 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 2, 3;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.20, 8;
+    %pushi/vec4 10, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.21;
+T_2.20 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 1, 2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.22, 8;
+    %pushi/vec4 11, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.23;
+T_2.22 ;
+    %load/vec4 v0000026326f1cdf0_0;
+    %parti/s 1, 0, 2;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_2.24, 8;
+    %pushi/vec4 12, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+    %jmp T_2.25;
+T_2.24 ;
+    %pushi/vec4 13, 0, 4;
+    %store/vec4 v0000026326f1d1b0_0, 0, 4;
+T_2.25 ;
+T_2.23 ;
+T_2.21 ;
+T_2.19 ;
+T_2.17 ;
+T_2.15 ;
+T_2.13 ;
+T_2.11 ;
+T_2.9 ;
+T_2.7 ;
+T_2.5 ;
+T_2.3 ;
+T_2.1 ;
+    %jmp T_2;
+    .thread T_2, $push;
+    .scope S_0000026326e83330;
+T_3 ;
+    %wait E_0000026326ec45c0;
+    %load/vec4 v0000026326f1d250_0;
+    %cmpi/e 0, 0, 14;
+    %jmp/0xz  T_3.0, 4;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0000026326f1e830_0, 0, 5;
+    %pushi/vec4 0, 0, 10;
+    %store/vec4 v0000026326f1e970_0, 0, 10;
+    %jmp T_3.1;
+T_3.0 ;
+    %load/vec4 v0000026326f1d250_0;
+    %parti/s 1, 13, 5;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_3.2, 8;
+    %load/vec4 v0000026326f1d390_0;
+    %addi 1, 0, 5;
+    %store/vec4 v0000026326f1e830_0, 0, 5;
+    %load/vec4 v0000026326f1d250_0;
+    %parti/s 10, 3, 3;
+    %store/vec4 v0000026326f1e970_0, 0, 10;
+    %jmp T_3.3;
+T_3.2 ;
+    %load/vec4 v0000026326f1d1b0_0;
+    %pad/u 32;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_3.4, 4;
+    %load/vec4 v0000026326f1d390_0;
+    %store/vec4 v0000026326f1e830_0, 0, 5;
+    %load/vec4 v0000026326f1d250_0;
+    %parti/s 10, 2, 3;
+    %store/vec4 v0000026326f1e970_0, 0, 10;
+    %jmp T_3.5;
+T_3.4 ;
+    %pushi/vec4 0, 0, 1;
+    %load/vec4 v0000026326f1d1b0_0;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0000026326f1d390_0;
+    %cmp/u;
+    %jmp/0xz  T_3.6, 5;
+    %load/vec4 v0000026326f1d390_0;
+    %pushi/vec4 0, 0, 1;
+    %load/vec4 v0000026326f1d1b0_0;
+    %concat/vec4; draw_concat_vec4
+    %sub;
+    %store/vec4 v0000026326f1e830_0, 0, 5;
+    %load/vec4 v0000026326f1d250_0;
+    %parti/s 13, 0, 2;
+    %ix/getv 4, v0000026326f1d1b0_0;
+    %shiftl 4;
+    %ix/load 4, 2, 0;
+    %flag_set/imm 4, 0;
+    %shiftr 4;
+    %pad/u 10;
+    %store/vec4 v0000026326f1e970_0, 0, 10;
+    %jmp T_3.7;
+T_3.6 ;
+    %pushi/vec4 0, 0, 5;
+    %store/vec4 v0000026326f1e830_0, 0, 5;
+    %load/vec4 v0000026326f1d390_0;
+    %pad/u 32;
+    %cmpi/u 0, 0, 32;
+    %flag_or 5, 4; GT is !LE
+    %flag_inv 5;
+    %jmp/0xz  T_3.8, 5;
+    %load/vec4 v0000026326f1d250_0;
+    %parti/s 13, 0, 2;
+    %load/vec4 v0000026326f1d390_0;
+    %subi 1, 0, 5;
+    %ix/vec4 4;
+    %shiftl 4;
+    %ix/load 4, 2, 0;
+    %flag_set/imm 4, 0;
+    %shiftr 4;
+    %pad/u 10;
+    %store/vec4 v0000026326f1e970_0, 0, 10;
+    %jmp T_3.9;
+T_3.8 ;
+    %load/vec4 v0000026326f1d250_0;
+    %parti/s 10, 2, 3;
+    %store/vec4 v0000026326f1e970_0, 0, 10;
+T_3.9 ;
+T_3.7 ;
+T_3.5 ;
+T_3.3 ;
+T_3.1 ;
+    %jmp T_3;
+    .thread T_3, $push;
+    .scope S_0000026326e83330;
+T_4 ;
+    %wait E_0000026326ec4240;
+    %load/vec4 v0000026326f1e470_0;
+    %load/vec4 v0000026326f1cfd0_0;
+    %or;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_4.0, 8;
+    %pushi/vec4 32256, 0, 16;
+    %store/vec4 v0000026326f1ea10_0, 0, 16;
+    %jmp T_4.1;
+T_4.0 ;
+    %load/vec4 v0000026326f1e8d0_0;
+    %load/vec4 v0000026326f1cf30_0;
+    %and;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_4.2, 8;
+    %load/vec4 v0000026326f1d610_0;
+    %load/vec4 v0000026326f1e0b0_0;
+    %cmp/e;
+    %jmp/0xz  T_4.4, 4;
+    %load/vec4 v0000026326f1d610_0;
+    %concati/vec4 31, 0, 5;
+    %concati/vec4 0, 0, 10;
+    %store/vec4 v0000026326f1ea10_0, 0, 16;
+    %jmp T_4.5;
+T_4.4 ;
+    %pushi/vec4 32256, 0, 16;
+    %store/vec4 v0000026326f1ea10_0, 0, 16;
+T_4.5 ;
+    %jmp T_4.3;
+T_4.2 ;
+    %load/vec4 v0000026326f1e8d0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_4.6, 8;
+    %load/vec4 v0000026326f1df70_0;
+    %store/vec4 v0000026326f1ea10_0, 0, 16;
+    %jmp T_4.7;
+T_4.6 ;
+    %load/vec4 v0000026326f1cf30_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_4.8, 8;
+    %load/vec4 v0000026326f1d110_0;
+    %store/vec4 v0000026326f1ea10_0, 0, 16;
+    %jmp T_4.9;
+T_4.8 ;
+    %load/vec4 v0000026326f1e830_0;
+    %cmpi/u 31, 0, 5;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_4.10, 5;
+    %load/vec4 v0000026326f1d9d0_0;
+    %concati/vec4 31, 0, 5;
+    %concati/vec4 0, 0, 10;
+    %store/vec4 v0000026326f1ea10_0, 0, 16;
+    %jmp T_4.11;
+T_4.10 ;
+    %load/vec4 v0000026326f1d9d0_0;
+    %load/vec4 v0000026326f1e830_0;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0000026326f1e970_0;
+    %concat/vec4; draw_concat_vec4
+    %store/vec4 v0000026326f1ea10_0, 0, 16;
+T_4.11 ;
+T_4.9 ;
+T_4.7 ;
+T_4.3 ;
+T_4.1 ;
+    %jmp T_4;
+    .thread T_4, $push;
+    .scope S_0000026326e83330;
+T_5 ;
+    %wait E_0000026326ec4880;
+    %load/vec4 v0000026326f1d6b0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_5.0, 8;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0000026326f1cb70_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0000026326f1d570_0, 0;
+    %jmp T_5.1;
+T_5.0 ;
+    %load/vec4 v0000026326f1e6f0_0;
+    %assign/vec4 v0000026326f1d570_0, 0;
+    %load/vec4 v0000026326f1e6f0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_5.2, 8;
+    %load/vec4 v0000026326f1ea10_0;
+    %assign/vec4 v0000026326f1cb70_0, 0;
+T_5.2 ;
+T_5.1 ;
+    %jmp T_5;
+    .thread T_5;
+    .scope S_0000026326e834c0;
+T_6 ;
+    %wait E_0000026326ec39c0;
+    %load/vec4 v00000263272730e0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_6.0, 8;
+    %pushi/vec4 32256, 0, 16;
+    %store/vec4 v0000026327273360_0, 0, 16;
+    %jmp T_6.1;
+T_6.0 ;
+    %load/vec4 v0000026327273fe0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_6.2, 8;
+    %load/vec4 v0000026327272e60_0;
+    %concati/vec4 31, 0, 5;
+    %concati/vec4 0, 0, 10;
+    %store/vec4 v0000026327273360_0, 0, 16;
+    %jmp T_6.3;
+T_6.2 ;
+    %load/vec4 v0000026327270a60_0;
+    %load/vec4 v0000026327273900_0;
+    %or;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_6.4, 8;
+    %load/vec4 v0000026327272e60_0;
+    %concati/vec4 0, 0, 15;
+    %store/vec4 v0000026327273360_0, 0, 16;
+    %jmp T_6.5;
+T_6.4 ;
+    %load/vec4 v0000026327273720_0;
+    %parti/s 1, 6, 4;
+    %flag_set/vec4 8;
+    %jmp/1 T_6.8, 8;
+    %load/vec4 v0000026327273720_0;
+    %nor/r;
+    %flag_set/vec4 10;
+    %flag_get/vec4 10;
+    %jmp/0 T_6.9, 10;
+    %load/vec4 v0000026327273b80_0;
+    %nor/r;
+    %and;
+T_6.9;
+    %flag_set/vec4 9;
+    %flag_or 8, 9;
+T_6.8;
+    %jmp/0xz  T_6.6, 8;
+    %load/vec4 v0000026327272e60_0;
+    %concati/vec4 0, 0, 15;
+    %store/vec4 v0000026327273360_0, 0, 16;
+    %jmp T_6.7;
+T_6.6 ;
+    %load/vec4 v0000026327273720_0;
+    %cmpi/u 31, 0, 7;
+    %flag_inv 5; GE is !LT
+    %jmp/0xz  T_6.10, 5;
+    %load/vec4 v0000026327272e60_0;
+    %concati/vec4 31, 0, 5;
+    %concati/vec4 0, 0, 10;
+    %store/vec4 v0000026327273360_0, 0, 16;
+    %jmp T_6.11;
+T_6.10 ;
+    %load/vec4 v0000026327272e60_0;
+    %load/vec4 v0000026327273720_0;
+    %parti/s 5, 0, 2;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v00000263272723c0_0;
+    %concat/vec4; draw_concat_vec4
+    %store/vec4 v0000026327273360_0, 0, 16;
+T_6.11 ;
+T_6.7 ;
+T_6.5 ;
+T_6.3 ;
+T_6.1 ;
+    %jmp T_6;
+    .thread T_6, $push;
+    .scope S_0000026326e834c0;
+T_7 ;
+    %wait E_0000026326ec4880;
+    %load/vec4 v0000026327272f00_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_7.0, 8;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0000026327272c80_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v00000263272739a0_0, 0;
+    %jmp T_7.1;
+T_7.0 ;
+    %load/vec4 v0000026327273ae0_0;
+    %assign/vec4 v00000263272739a0_0, 0;
+    %load/vec4 v0000026327273ae0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_7.2, 8;
+    %load/vec4 v0000026327273360_0;
+    %assign/vec4 v0000026327272c80_0, 0;
+T_7.2 ;
+T_7.1 ;
+    %jmp T_7;
+    .thread T_7;
+    .scope S_0000026326ed70b0;
+T_8 ;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0000026327272460_0, 0, 32;
+    %end;
+    .thread T_8;
+    .scope S_0000026326ed70b0;
+T_9 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026327272320_0, 0, 1;
+    %end;
+    .thread T_9;
+    .scope S_0000026326ed70b0;
+T_10 ;
+    %delay 1000, 0;
+    %load/vec4 v0000026327272320_0;
+    %inv;
+    %store/vec4 v0000026327272320_0, 0, 1;
+    %jmp T_10;
+    .thread T_10;
+    .scope S_0000026326ed70b0;
+T_11 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v00000263272732c0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026327273540_0, 0, 1;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0000026327273040_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0000026327273180_0, 0, 16;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026327272960_0, 0, 1;
+    %delay 4000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v00000263272732c0_0, 0, 1;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed2380_0, 0, 16;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed2920_0, 0, 16;
+    %pushi/vec4 16384, 0, 16;
+    %store/vec4 v0000026326ed1660_0, 0, 16;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026326ed27e0_0, 0, 1;
+    %fork TD_tb_fp16_arith.check_add, S_0000026326e9b1e0;
+    %join;
+    %pushi/vec4 16384, 0, 16;
+    %store/vec4 v0000026326ed2380_0, 0, 16;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed2920_0, 0, 16;
+    %pushi/vec4 16896, 0, 16;
+    %store/vec4 v0000026326ed1660_0, 0, 16;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026326ed27e0_0, 0, 1;
+    %fork TD_tb_fp16_arith.check_add, S_0000026326e9b1e0;
+    %join;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed2380_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0000026326ed2920_0, 0, 16;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed1660_0, 0, 16;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026326ed27e0_0, 0, 1;
+    %fork TD_tb_fp16_arith.check_add, S_0000026326e9b1e0;
+    %join;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed2380_0, 0, 16;
+    %pushi/vec4 48128, 0, 16;
+    %store/vec4 v0000026326ed2920_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0000026326ed1660_0, 0, 16;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000026326ed27e0_0, 0, 1;
+    %fork TD_tb_fp16_arith.check_add, S_0000026326e9b1e0;
+    %join;
+    %pushi/vec4 16384, 0, 16;
+    %store/vec4 v0000026326ed2380_0, 0, 16;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed2920_0, 0, 16;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed1660_0, 0, 16;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000026326ed27e0_0, 0, 1;
+    %fork TD_tb_fp16_arith.check_add, S_0000026326e9b1e0;
+    %join;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed2b00_0, 0, 16;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed18e0_0, 0, 16;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed0f80_0, 0, 16;
+    %fork TD_tb_fp16_arith.check_mul, S_0000026326e9b370;
+    %join;
+    %pushi/vec4 16384, 0, 16;
+    %store/vec4 v0000026326ed2b00_0, 0, 16;
+    %pushi/vec4 16384, 0, 16;
+    %store/vec4 v0000026326ed18e0_0, 0, 16;
+    %pushi/vec4 17408, 0, 16;
+    %store/vec4 v0000026326ed0f80_0, 0, 16;
+    %fork TD_tb_fp16_arith.check_mul, S_0000026326e9b370;
+    %join;
+    %pushi/vec4 16384, 0, 16;
+    %store/vec4 v0000026326ed2b00_0, 0, 16;
+    %pushi/vec4 14336, 0, 16;
+    %store/vec4 v0000026326ed18e0_0, 0, 16;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed0f80_0, 0, 16;
+    %fork TD_tb_fp16_arith.check_mul, S_0000026326e9b370;
+    %join;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed2b00_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0000026326ed18e0_0, 0, 16;
+    %pushi/vec4 0, 0, 16;
+    %store/vec4 v0000026326ed0f80_0, 0, 16;
+    %fork TD_tb_fp16_arith.check_mul, S_0000026326e9b370;
+    %join;
+    %pushi/vec4 15360, 0, 16;
+    %store/vec4 v0000026326ed2b00_0, 0, 16;
+    %pushi/vec4 48128, 0, 16;
+    %store/vec4 v0000026326ed18e0_0, 0, 16;
+    %pushi/vec4 48128, 0, 16;
+    %store/vec4 v0000026326ed0f80_0, 0, 16;
+    %fork TD_tb_fp16_arith.check_mul, S_0000026326e9b370;
+    %join;
+    %pushi/vec4 16384, 0, 16;
+    %store/vec4 v0000026326ed2b00_0, 0, 16;
+    %pushi/vec4 48128, 0, 16;
+    %store/vec4 v0000026326ed18e0_0, 0, 16;
+    %pushi/vec4 49152, 0, 16;
+    %store/vec4 v0000026326ed0f80_0, 0, 16;
+    %fork TD_tb_fp16_arith.check_mul, S_0000026326e9b370;
+    %join;
+    %load/vec4 v0000026327272460_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_11.0, 4;
+    %vpi_call 2 68 "$display", "PASS: All FP16 arithmetic tests passed." {0 0 0};
+    %jmp T_11.1;
+T_11.0 ;
+    %vpi_call 2 70 "$display", "FAIL: %0d errors.", v0000026327272460_0 {0 0 0};
+T_11.1 ;
+    %vpi_call 2 72 "$finish" {0 0 0};
+    %end;
+    .thread T_11;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "C:\Digital_Projects\VerilogProjs\HelloVerilog\PointAcc\LUT-LLM\tb\sv\tb_fp16_arith.v";
+    "C:\Digital_Projects\VerilogProjs\HelloVerilog\PointAcc\LUT-LLM\rtl\fp16_adder.v";
+    "C:\Digital_Projects\VerilogProjs\HelloVerilog\PointAcc\LUT-LLM\rtl\fp16_mul.v";

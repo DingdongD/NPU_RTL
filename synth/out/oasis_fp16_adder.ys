@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v
+hierarchy -check -top fp16_adder
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top fp16_adder
+techmap; opt
+clean
+stat -top fp16_adder

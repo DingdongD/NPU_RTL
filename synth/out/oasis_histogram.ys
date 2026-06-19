@@ -1,0 +1,9 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/compute/oasis/histogram_accumulator.v
+hierarchy -check -top histogram_accumulator
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top histogram_accumulator
+techmap; opt
+dfflibmap -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+clean
+stat -top histogram_accumulator -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

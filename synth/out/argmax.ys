@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/sfu/argmax.v
+hierarchy -check -top argmax
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top argmax
+techmap; opt
+clean
+stat -top argmax

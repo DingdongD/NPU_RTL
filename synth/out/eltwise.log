@@ -1,0 +1,1596 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Executing script file `/home/PointAcc/LUT-LLM/synth/out/eltwise.ys' --
+
+1. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/int8_to_fp16.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/int8_to_fp16.v' to AST representation.
+Generating RTLIL representation for module `\int8_to_fp16'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_add.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_add.v' to AST representation.
+Generating RTLIL representation for module `\fp16_add'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_mul.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_mul.v' to AST representation.
+Generating RTLIL representation for module `\fp16_mul'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_mul_f16.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_f16.v' to AST representation.
+Generating RTLIL representation for module `\fp16_mul_f16'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v' to AST representation.
+Generating RTLIL representation for module `\fp16_mul_pipe3'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v' to AST representation.
+Generating RTLIL representation for module `\fp16_to_fp32'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_add.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v' to AST representation.
+Generating RTLIL representation for module `\fp32_add'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v' to AST representation.
+Generating RTLIL representation for module `\fp32_add_pipe4'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_mul.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_mul.v' to AST representation.
+Generating RTLIL representation for module `\fp32_mul'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_mul_pipe3.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_mul_pipe3.v' to AST representation.
+Generating RTLIL representation for module `\fp32_mul_pipe3'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v' to AST representation.
+Generating RTLIL representation for module `\fp32_to_fp16'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32.v' to AST representation.
+Generating RTLIL representation for module `\rsqrt_fp32'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32_pipe.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32_pipe.v' to AST representation.
+Generating RTLIL representation for module `\rsqrt_fp32_pipe'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v' to AST representation.
+Generating RTLIL representation for module `\eltwise'.
+Successfully finished Verilog frontend.
+
+15. Executing HIERARCHY pass (managing design hierarchy).
+
+15.1. Analyzing design hierarchy..
+Top module:  \eltwise
+Used module:     \fp32_to_fp16
+Used module:     \fp32_add_pipe4
+Used module:     \fp16_mul_pipe3
+Used module:     \fp16_to_fp32
+
+15.2. Analyzing design hierarchy..
+Top module:  \eltwise
+Used module:     \fp32_to_fp16
+Used module:     \fp32_add_pipe4
+Used module:     \fp16_mul_pipe3
+Used module:     \fp16_to_fp32
+Removing unused module `\rsqrt_fp32_pipe'.
+Removing unused module `\rsqrt_fp32'.
+Removing unused module `\fp32_mul_pipe3'.
+Removing unused module `\fp32_mul'.
+Removing unused module `\fp32_add'.
+Removing unused module `\fp16_mul_f16'.
+Removing unused module `\fp16_mul'.
+Removing unused module `\fp16_add'.
+Removing unused module `\int8_to_fp16'.
+Removed 9 unused modules.
+
+16. Executing PROC pass (convert processes to netlists).
+
+16.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+16.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184 in module fp16_mul_pipe3.
+Marked 6 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v:28$475 in module fp32_to_fp16.
+Marked 44 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324 in module fp32_add_pipe4.
+Removed 1 dead cases from process $proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490 in module eltwise.
+Marked 4 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490 in module eltwise.
+Marked 2 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v:11$195 in module fp16_to_fp32.
+Removed a total of 1 dead cases.
+
+16.3. Executing PROC_INIT pass (extract init attributes).
+
+16.4. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+Found async reset \rst_n in `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+Found async reset \rst_n in `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+
+16.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+     1/25: $0\s1_prod[21:0]
+     2/25: $0\s1_b_nan[0:0]
+     3/25: $0\s1_a_nan[0:0]
+     4/25: $0\s1_b_inf[0:0]
+     5/25: $0\s1_a_inf[0:0]
+     6/25: $0\s1_b_zero[0:0]
+     7/25: $0\s1_a_zero[0:0]
+     8/25: $0\s1_eb[4:0]
+     9/25: $0\s1_ea[4:0]
+    10/25: $0\s1_sy[0:0]
+    11/25: $0\s0_sigb[10:0]
+    12/25: $0\s0_siga[10:0]
+    13/25: $0\s0_b_nan[0:0]
+    14/25: $0\s0_a_nan[0:0]
+    15/25: $0\s0_b_inf[0:0]
+    16/25: $0\s0_a_inf[0:0]
+    17/25: $0\s0_b_zero[0:0]
+    18/25: $0\s0_a_zero[0:0]
+    19/25: $0\out_valid[0:0]
+    20/25: $0\s0_ea[4:0]
+    21/25: $0\s0_sy[0:0]
+    22/25: $0\v1[0:0]
+    23/25: $0\v0[0:0]
+    24/25: $0\s0_eb[4:0]
+    25/25: $0\y[31:0]
+Creating decoders for process `\fp32_to_fp16.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v:28$475'.
+     1/10: $5\y[15:0]
+     2/10: $4\y[15:0]
+     3/10: $3\y[15:0]
+     4/10: $2\y[15:0]
+     5/10: $1\y[15:0]
+     6/10: $1\frac16[9:0]
+     7/10: $1\e16f[9:0]
+     8/10: $0\y[15:0]
+     9/10: $0\e16f[9:0]
+    10/10: $0\frac16[9:0]
+Creating decoders for process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+     1/126: $3\frac_f[22:0]
+     2/126: $3\exp_tmp[10:0]
+     3/126: $2\exp_tmp[10:0]
+     4/126: $2\frac_f[22:0]
+     5/126: $2\sig25[24:0]
+     6/126: $2\round_up[0:0]
+     7/126: $2\sig24[23:0]
+     8/126: $31\msb[4:0]
+     9/126: $30\msb[4:0]
+    10/126: $29\msb[4:0]
+    11/126: $28\msb[4:0]
+    12/126: $27\msb[4:0]
+    13/126: $26\msb[4:0]
+    14/126: $25\msb[4:0]
+    15/126: $24\msb[4:0]
+    16/126: $23\msb[4:0]
+    17/126: $22\msb[4:0]
+    18/126: $21\msb[4:0]
+    19/126: $20\msb[4:0]
+    20/126: $19\msb[4:0]
+    21/126: $18\msb[4:0]
+    22/126: $17\msb[4:0]
+    23/126: $16\msb[4:0]
+    24/126: $15\msb[4:0]
+    25/126: $14\msb[4:0]
+    26/126: $13\msb[4:0]
+    27/126: $12\msb[4:0]
+    28/126: $11\msb[4:0]
+    29/126: $10\msb[4:0]
+    30/126: $9\msb[4:0]
+    31/126: $8\msb[4:0]
+    32/126: $7\msb[4:0]
+    33/126: $6\msb[4:0]
+    34/126: $5\msb[4:0]
+    35/126: $0\s3_norm[26:0] [26:1]
+    36/126: $4\msb[4:0]
+    37/126: $4\i[31:0]
+    38/126: $0\s3_norm[26:0] [0]
+    39/126: $4\shift[4:0]
+    40/126: $3\msb[4:0]
+    41/126: $3\i[31:0]
+    42/126: $2\shift[4:0]
+    43/126: $2\msb[4:0]
+    44/126: $2\i[31:0]
+    45/126: $2\small_aligned[26:0] [26:1]
+    46/126: $3\small_aligned[26:0]
+    47/126: $3\shifted_mask[26:0]
+    48/126: $3\sticky_lost[0:0]
+    49/126: $2\shifted_mask[26:0]
+    50/126: $2\small_aligned[26:0] [0]
+    51/126: $2\sticky_lost[0:0]
+    52/126: $2\big_ext[26:0]
+    53/126: $1\exp_tmp[10:0]
+    54/126: $1\sig25[24:0]
+    55/126: $1\sig24[23:0]
+    56/126: $1\frac_f[22:0]
+    57/126: $1\round_up[0:0]
+    58/126: $1\shift[4:0]
+    59/126: $1\msb[4:0]
+    60/126: $1\i[31:0]
+    61/126: $1\shifted_mask[26:0]
+    62/126: $1\small_aligned[26:0]
+    63/126: $1\sticky_lost[0:0]
+    64/126: $1\big_ext[26:0]
+    65/126: $0\exp_tmp[10:0]
+    66/126: $0\shifted_mask[26:0]
+    67/126: $0\sig25[24:0]
+    68/126: $0\sig24[23:0]
+    69/126: $0\small_aligned[26:0]
+    70/126: $0\frac_f[22:0]
+    71/126: $0\round_up[0:0]
+    72/126: $0\shift[4:0]
+    73/126: $0\msb[4:0]
+    74/126: $0\sticky_lost[0:0]
+    75/126: $0\big_ext[26:0]
+    76/126: $0\i[31:0]
+    77/126: $0\y_core[31:0]
+    78/126: $0\s3_exp_n[10:0]
+    79/126: $3\shift[4:0]
+    80/126: $0\s3_res_zero[0:0]
+    81/126: $0\s3_b_zero[0:0]
+    82/126: $0\s3_a_zero[0:0]
+    83/126: $0\s3_b_inf[0:0]
+    84/126: $0\s3_a_inf[0:0]
+    85/126: $0\s3_b_nan[0:0]
+    86/126: $0\s3_a_nan[0:0]
+    87/126: $0\s3_big_s[0:0]
+    88/126: $0\s3_sb[0:0]
+    89/126: $0\s3_sa[0:0]
+    90/126: $0\s3_b[31:0]
+    91/126: $0\s3_a[31:0]
+    92/126: $0\s2_raw[27:0]
+    93/126: $0\s2_big_e[7:0]
+    94/126: $0\s2_b_zero[0:0]
+    95/126: $0\s2_a_zero[0:0]
+    96/126: $0\s2_b_inf[0:0]
+    97/126: $0\s2_a_inf[0:0]
+    98/126: $0\s2_b_nan[0:0]
+    99/126: $0\s2_a_nan[0:0]
+   100/126: $0\s2_big_s[0:0]
+   101/126: $0\s2_sb[0:0]
+   102/126: $0\s2_sa[0:0]
+   103/126: $0\s2_b[31:0]
+   104/126: $0\s2_a[31:0]
+   105/126: $0\s1_small_m[23:0]
+   106/126: $0\s1_big_m[23:0]
+   107/126: $0\s1_exp_diff[7:0]
+   108/126: $0\s1_big_e[7:0]
+   109/126: $0\s1_a[31:0]
+   110/126: $0\s1_big_s[0:0]
+   111/126: $0\s1_sb[0:0]
+   112/126: $0\s1_sa[0:0]
+   113/126: $0\s1_b[31:0]
+   114/126: $0\v4[0:0]
+   115/126: $0\v3[0:0]
+   116/126: $0\s1_same_sign[0:0]
+   117/126: $0\v2[0:0]
+   118/126: $0\s1_b_nan[0:0]
+   119/126: $0\s1_a_nan[0:0]
+   120/126: $0\s1_b_inf[0:0]
+   121/126: $0\s1_a_inf[0:0]
+   122/126: $0\s1_b_zero[0:0]
+   123/126: $0\s1_a_zero[0:0]
+   124/126: $0\out_valid[0:0]
+   125/126: $0\v1[0:0]
+   126/126: $0\y[31:0]
+Creating decoders for process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+     1/11: $0\mode_r[0:0]
+     2/11: $0\ki[15:0]
+     3/11: $0\Kr[15:0]
+     4/11: $0\done[0:0]
+     5/11: $0\busy[0:0]
+     6/11: $0\y_we[0:0]
+     7/11: $0\y_data[15:0]
+     8/11: $0\y_addr[31:0]
+     9/11: $0\add_valid[0:0]
+    10/11: $0\mul_valid[0:0]
+    11/11: $0\state[1:0]
+Creating decoders for process `\fp16_to_fp32.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v:11$195'.
+     1/3: $2\y[31:0]
+     2/3: $1\y[31:0]
+     3/3: $0\y[31:0]
+
+16.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fp32_to_fp16.\y' from process `\fp32_to_fp16.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v:28$475'.
+No latch inferred for signal `\fp32_to_fp16.\frac16' from process `\fp32_to_fp16.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v:28$475'.
+No latch inferred for signal `\fp32_to_fp16.\e16f' from process `\fp32_to_fp16.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v:28$475'.
+No latch inferred for signal `\fp16_to_fp32.\y' from process `\fp16_to_fp32.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v:11$195'.
+
+16.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fp16_mul_pipe3.\y' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1294' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_eb' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1295' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\v0' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1296' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\v1' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1297' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_sy' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1298' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_ea' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1299' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\out_valid' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1300' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_a_zero' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1301' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_b_zero' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1302' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_a_inf' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1303' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_b_inf' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1304' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_a_nan' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1305' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_b_nan' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1306' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_siga' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1307' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s0_sigb' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1308' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_sy' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1309' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_ea' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1310' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_eb' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1311' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_a_zero' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1312' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_b_zero' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1313' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_a_inf' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1314' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_b_inf' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1315' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_a_nan' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1316' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_b_nan' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1317' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_mul_pipe3.\s1_prod' using process `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+  created $adff cell `$procdff$1318' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\i' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1319' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\y' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1320' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\big_ext' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1321' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\sticky_lost' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1322' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\msb' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1323' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\shift' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1324' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\round_up' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1325' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\frac_f' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1326' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\v1' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1327' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\out_valid' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1328' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_a_zero' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1329' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_b_zero' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1330' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_a_inf' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1331' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_b_inf' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1332' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_a_nan' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1333' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_b_nan' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1334' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\small_aligned' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1335' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\sig24' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1336' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\sig25' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1337' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\v2' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1338' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_same_sign' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1339' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\v3' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1340' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\v4' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1341' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_b' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1342' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_sa' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1343' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_sb' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1344' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_big_s' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1345' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_a' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1346' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_big_e' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1347' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_exp_diff' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1348' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_big_m' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1349' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s1_small_m' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1350' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_a' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1351' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_b' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1352' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_sa' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1353' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_sb' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1354' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_big_s' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1355' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_a_nan' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1356' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_b_nan' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1357' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_a_inf' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1358' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_b_inf' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1359' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_a_zero' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1360' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_b_zero' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1361' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_big_e' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1362' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s2_raw' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1363' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_a' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1364' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_b' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1365' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_sa' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1366' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_sb' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1367' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_big_s' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1368' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_a_nan' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1369' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_b_nan' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1370' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_a_inf' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1371' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_b_inf' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1372' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_a_zero' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1373' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_b_zero' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1374' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_res_zero' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1375' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_norm' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1376' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\s3_exp_n' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1377' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\y_core' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $adff cell `$procdff$1378' with positive edge clock and negative level reset.
+Creating register for signal `\fp32_add_pipe4.\shifted_mask' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1379' with positive edge clock.
+Creating register for signal `\fp32_add_pipe4.\exp_tmp' using process `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+  created $dff cell `$procdff$1380' with positive edge clock.
+Creating register for signal `\eltwise.\state' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1381' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\mul_valid' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1382' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\add_valid' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1383' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\y_addr' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1384' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\y_data' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1385' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\y_we' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1386' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\busy' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1387' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\done' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1388' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\Kr' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1389' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\ki' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1390' with positive edge clock and negative level reset.
+Creating register for signal `\eltwise.\mode_r' using process `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+  created $adff cell `$procdff$1391' with positive edge clock and negative level reset.
+
+16.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 6 empty switches in `\fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+Removing empty process `fp16_mul_pipe3.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:44$184'.
+Found and cleaned up 6 empty switches in `\fp32_to_fp16.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v:28$475'.
+Removing empty process `fp32_to_fp16.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v:28$475'.
+Found and cleaned up 45 empty switches in `\fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+Removing empty process `fp32_add_pipe4.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:58$324'.
+Found and cleaned up 5 empty switches in `\eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+Removing empty process `eltwise.$proc$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:55$490'.
+Found and cleaned up 2 empty switches in `\fp16_to_fp32.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v:11$195'.
+Removing empty process `fp16_to_fp32.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v:11$195'.
+Cleaned up 64 empty switches.
+
+17. Executing OPT pass (performing simple optimizations).
+
+17.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp16_mul_pipe3.
+<suppressed ~8 debug messages>
+Optimizing module fp32_to_fp16.
+<suppressed ~3 debug messages>
+Optimizing module fp32_add_pipe4.
+<suppressed ~8 debug messages>
+Optimizing module eltwise.
+<suppressed ~5 debug messages>
+Optimizing module fp16_to_fp32.
+<suppressed ~1 debug messages>
+
+17.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp16_mul_pipe3'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\fp32_to_fp16'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\fp32_add_pipe4'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\eltwise'.
+<suppressed ~36 debug messages>
+Finding identical cells in module `\fp16_to_fp32'.
+Removed a total of 17 cells.
+
+17.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp16_mul_pipe3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port A of cell $ternary$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:41$183: $shl$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:41$182_Y -> { 1'0 $shl$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:41$182_Y [23:0] }
+      Replacing known input bits on port B of cell $ternary$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:41$183: $shl$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:40$181_Y -> { $shl$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:40$181_Y [24] 1'1 $shl$/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v:40$181_Y [22:0] }
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp32_to_fp16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$592.
+    dead port 1/2 on $mux $procmux$586.
+    dead port 1/2 on $mux $procmux$583.
+    dead port 1/2 on $mux $procmux$577.
+    dead port 1/2 on $mux $procmux$574.
+    dead port 1/2 on $mux $procmux$571.
+    dead port 1/2 on $mux $procmux$565.
+    dead port 1/2 on $mux $procmux$562.
+    dead port 1/2 on $mux $procmux$559.
+    dead port 1/2 on $mux $procmux$556.
+Running muxtree optimizer on module \fp32_add_pipe4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$958: \s2_raw [27:2] -> { 1'1 \s2_raw [26:2] }
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1095.
+    dead port 2/2 on $mux $procmux$1032.
+    dead port 2/2 on $mux $procmux$1008.
+    dead port 2/2 on $mux $procmux$1002.
+    dead port 2/2 on $mux $procmux$996.
+    dead port 1/2 on $mux $procmux$994.
+    dead port 2/2 on $mux $procmux$978.
+    dead port 1/2 on $mux $procmux$976.
+    dead port 2/2 on $mux $procmux$969.
+    dead port 1/2 on $mux $procmux$967.
+    dead port 2/2 on $mux $procmux$951.
+    dead port 1/2 on $mux $procmux$949.
+    dead port 1/2 on $mux $procmux$946.
+    dead port 2/2 on $mux $procmux$940.
+    dead port 1/2 on $mux $procmux$938.
+    dead port 1/2 on $mux $procmux$935.
+    dead port 2/2 on $mux $procmux$928.
+    dead port 1/2 on $mux $procmux$926.
+    dead port 1/2 on $mux $procmux$923.
+    dead port 2/2 on $mux $procmux$916.
+    dead port 1/2 on $mux $procmux$914.
+    dead port 1/2 on $mux $procmux$911.
+    dead port 2/2 on $mux $procmux$904.
+    dead port 1/2 on $mux $procmux$902.
+    dead port 1/2 on $mux $procmux$899.
+    dead port 2/2 on $mux $procmux$892.
+    dead port 1/2 on $mux $procmux$890.
+    dead port 1/2 on $mux $procmux$887.
+    dead port 2/2 on $mux $procmux$880.
+    dead port 1/2 on $mux $procmux$878.
+    dead port 1/2 on $mux $procmux$875.
+    dead port 2/2 on $mux $procmux$868.
+    dead port 1/2 on $mux $procmux$866.
+    dead port 1/2 on $mux $procmux$863.
+    dead port 2/2 on $mux $procmux$856.
+    dead port 1/2 on $mux $procmux$854.
+    dead port 1/2 on $mux $procmux$851.
+    dead port 2/2 on $mux $procmux$844.
+    dead port 1/2 on $mux $procmux$842.
+    dead port 1/2 on $mux $procmux$839.
+    dead port 2/2 on $mux $procmux$832.
+    dead port 1/2 on $mux $procmux$830.
+    dead port 1/2 on $mux $procmux$827.
+    dead port 2/2 on $mux $procmux$820.
+    dead port 1/2 on $mux $procmux$818.
+    dead port 1/2 on $mux $procmux$815.
+    dead port 2/2 on $mux $procmux$808.
+    dead port 1/2 on $mux $procmux$806.
+    dead port 1/2 on $mux $procmux$803.
+    dead port 2/2 on $mux $procmux$796.
+    dead port 1/2 on $mux $procmux$794.
+    dead port 1/2 on $mux $procmux$791.
+    dead port 2/2 on $mux $procmux$784.
+    dead port 1/2 on $mux $procmux$782.
+    dead port 1/2 on $mux $procmux$779.
+    dead port 2/2 on $mux $procmux$772.
+    dead port 1/2 on $mux $procmux$770.
+    dead port 1/2 on $mux $procmux$767.
+    dead port 2/2 on $mux $procmux$760.
+    dead port 1/2 on $mux $procmux$758.
+    dead port 1/2 on $mux $procmux$755.
+    dead port 2/2 on $mux $procmux$748.
+    dead port 1/2 on $mux $procmux$746.
+    dead port 1/2 on $mux $procmux$743.
+    dead port 2/2 on $mux $procmux$736.
+    dead port 1/2 on $mux $procmux$734.
+    dead port 1/2 on $mux $procmux$731.
+    dead port 2/2 on $mux $procmux$724.
+    dead port 1/2 on $mux $procmux$722.
+    dead port 1/2 on $mux $procmux$719.
+    dead port 2/2 on $mux $procmux$712.
+    dead port 1/2 on $mux $procmux$710.
+    dead port 1/2 on $mux $procmux$707.
+    dead port 2/2 on $mux $procmux$700.
+    dead port 1/2 on $mux $procmux$698.
+    dead port 1/2 on $mux $procmux$695.
+    dead port 2/2 on $mux $procmux$688.
+    dead port 1/2 on $mux $procmux$686.
+    dead port 1/2 on $mux $procmux$683.
+    dead port 2/2 on $mux $procmux$676.
+    dead port 1/2 on $mux $procmux$674.
+    dead port 1/2 on $mux $procmux$671.
+    dead port 2/2 on $mux $procmux$664.
+    dead port 1/2 on $mux $procmux$662.
+    dead port 1/2 on $mux $procmux$659.
+    dead port 2/2 on $mux $procmux$652.
+    dead port 1/2 on $mux $procmux$650.
+    dead port 1/2 on $mux $procmux$647.
+    dead port 2/2 on $mux $procmux$607.
+Running muxtree optimizer on module \eltwise..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_to_fp32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$1289.
+Removed 100 multiplexer ports.
+<suppressed ~108 debug messages>
+
+17.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp16_mul_pipe3.
+  Optimizing cells in module \fp32_to_fp16.
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v:22$470: { \a [0] \a [1] \a [2] \a [3] \a [4] \a [5] \a [6] \a [7] \a [8] \a [9] \a [10] }
+  Optimizing cells in module \fp32_to_fp16.
+  Optimizing cells in module \fp32_add_pipe4.
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$354: { $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [0] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [1] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [2] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [3] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [4] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [5] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [6] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [7] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [8] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [9] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [10] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [11] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [12] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [13] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [14] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [15] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [16] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [17] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [18] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [19] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [20] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [21] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [22] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [23] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [24] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [25] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v:112$353_Y [26] }
+  Optimizing cells in module \fp32_add_pipe4.
+  Optimizing cells in module \eltwise.
+  Optimizing cells in module \fp16_to_fp32.
+Performed a total of 2 changes.
+
+17.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp16_mul_pipe3'.
+Finding identical cells in module `\fp32_to_fp16'.
+Finding identical cells in module `\fp32_add_pipe4'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\eltwise'.
+Finding identical cells in module `\fp16_to_fp32'.
+Removed a total of 2 cells.
+
+17.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+17.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp16_mul_pipe3..
+Finding unused cells or wires in module \fp32_to_fp16..
+Finding unused cells or wires in module \fp32_add_pipe4..
+Finding unused cells or wires in module \eltwise..
+Finding unused cells or wires in module \fp16_to_fp32..
+Removed 35 unused cells and 622 unused wires.
+<suppressed ~52 debug messages>
+
+17.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eltwise.
+Optimizing module fp16_mul_pipe3.
+Optimizing module fp16_to_fp32.
+Optimizing module fp32_add_pipe4.
+Optimizing module fp32_to_fp16.
+
+17.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+17.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eltwise..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_mul_pipe3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_to_fp32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp32_add_pipe4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp32_to_fp16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~94 debug messages>
+
+17.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eltwise.
+  Optimizing cells in module \fp16_mul_pipe3.
+  Optimizing cells in module \fp16_to_fp32.
+  Optimizing cells in module \fp32_add_pipe4.
+  Optimizing cells in module \fp32_to_fp16.
+Performed a total of 0 changes.
+
+17.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eltwise'.
+Finding identical cells in module `\fp16_mul_pipe3'.
+Finding identical cells in module `\fp16_to_fp32'.
+Finding identical cells in module `\fp32_add_pipe4'.
+Finding identical cells in module `\fp32_to_fp16'.
+Removed a total of 0 cells.
+
+17.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+17.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eltwise..
+Finding unused cells or wires in module \fp16_mul_pipe3..
+Finding unused cells or wires in module \fp16_to_fp32..
+Finding unused cells or wires in module \fp32_add_pipe4..
+Finding unused cells or wires in module \fp32_to_fp16..
+
+17.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eltwise.
+Optimizing module fp16_mul_pipe3.
+Optimizing module fp16_to_fp32.
+Optimizing module fp32_add_pipe4.
+Optimizing module fp32_to_fp16.
+
+17.16. Finished OPT passes. (There is nothing left to do.)
+
+18. Executing FSM pass (extract and optimize FSM).
+
+18.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register eltwise.state.
+
+18.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\eltwise'.
+  found $adff cell for state register: $procdff$1381
+  root of input selection tree: $0\state[1:0]
+  found reset state: 2'00 (from async reset)
+  found ctrl input: $procmux$1238_CMP
+  found ctrl input: $procmux$1226_CMP
+  found ctrl input: $procmux$1265_CMP
+  found ctrl input: $procmux$1218_CMP
+  found ctrl input: $logic_or$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:72$495_Y
+  found ctrl input: $eq$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:74$497_Y
+  found state code: 2'01
+  found state code: 2'11
+  found state code: 2'10
+  found ctrl input: \start
+  found ctrl output: $procmux$1238_CMP
+  found ctrl output: $procmux$1226_CMP
+  found ctrl output: $procmux$1265_CMP
+  found ctrl output: $procmux$1218_CMP
+  ctrl inputs: { $eq$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:74$497_Y $logic_or$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:72$495_Y \start }
+  ctrl outputs: { $procmux$1265_CMP $0\state[1:0] $procmux$1238_CMP $procmux$1226_CMP $procmux$1218_CMP }
+  transition:       2'00 3'--0 ->       2'00 6'000001
+  transition:       2'00 3'--1 ->       2'01 6'001001
+  transition:       2'10 3'-0- ->       2'10 6'010010
+  transition:       2'10 3'01- ->       2'01 6'001010
+  transition:       2'10 3'11- ->       2'11 6'011010
+  transition:       2'01 3'--- ->       2'10 6'110000
+  transition:       2'11 3'--- ->       2'00 6'000100
+
+18.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$1392' from module `\eltwise'.
+
+18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eltwise..
+Finding unused cells or wires in module \fp16_mul_pipe3..
+Finding unused cells or wires in module \fp16_to_fp32..
+Finding unused cells or wires in module \fp32_add_pipe4..
+Finding unused cells or wires in module \fp32_to_fp16..
+Removed 9 unused cells and 9 unused wires.
+<suppressed ~10 debug messages>
+
+18.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$1392' from module `\eltwise'.
+  Removing unused output signal $0\state[1:0] [0].
+  Removing unused output signal $0\state[1:0] [1].
+
+18.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$1392' from module `\eltwise' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+18.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$1392' from module `\eltwise':
+-------------------------------------
+
+  Information on FSM $fsm$\state$1392 (\state):
+
+  Number of input signals:    3
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \start
+    1: $logic_or$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:72$495_Y
+    2: $eq$/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v:74$497_Y
+
+  Output signals:
+    0: $procmux$1218_CMP
+    1: $procmux$1226_CMP
+    2: $procmux$1238_CMP
+    3: $procmux$1265_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 3'--0   ->     0 4'0001
+      1:     0 3'--1   ->     2 4'0001
+      2:     1 3'-0-   ->     1 4'0010
+      3:     1 3'01-   ->     2 4'0010
+      4:     1 3'11-   ->     3 4'0010
+      5:     2 3'---   ->     1 4'1000
+      6:     3 3'---   ->     0 4'0100
+
+-------------------------------------
+
+18.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$1392' from module `\eltwise'.
+
+19. Executing OPT pass (performing simple optimizations).
+
+19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eltwise.
+<suppressed ~3 debug messages>
+Optimizing module fp16_mul_pipe3.
+Optimizing module fp16_to_fp32.
+Optimizing module fp32_add_pipe4.
+Optimizing module fp32_to_fp16.
+
+19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eltwise'.
+Finding identical cells in module `\fp16_mul_pipe3'.
+Finding identical cells in module `\fp16_to_fp32'.
+Finding identical cells in module `\fp32_add_pipe4'.
+Finding identical cells in module `\fp32_to_fp16'.
+Removed a total of 0 cells.
+
+19.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eltwise..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_mul_pipe3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_to_fp32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp32_add_pipe4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp32_to_fp16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~93 debug messages>
+
+19.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eltwise.
+  Optimizing cells in module \fp16_mul_pipe3.
+  Optimizing cells in module \fp16_to_fp32.
+  Optimizing cells in module \fp32_add_pipe4.
+  Optimizing cells in module \fp32_to_fp16.
+Performed a total of 0 changes.
+
+19.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eltwise'.
+Finding identical cells in module `\fp16_mul_pipe3'.
+Finding identical cells in module `\fp16_to_fp32'.
+Finding identical cells in module `\fp32_add_pipe4'.
+Finding identical cells in module `\fp32_to_fp16'.
+Removed a total of 0 cells.
+
+19.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+19.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eltwise..
+Finding unused cells or wires in module \fp16_mul_pipe3..
+Finding unused cells or wires in module \fp16_to_fp32..
+Finding unused cells or wires in module \fp32_add_pipe4..
+Finding unused cells or wires in module \fp32_to_fp16..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+19.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eltwise.
+Optimizing module fp16_mul_pipe3.
+Optimizing module fp16_to_fp32.
+Optimizing module fp32_add_pipe4.
+Optimizing module fp32_to_fp16.
+
+19.9. Finished OPT passes. (There is nothing left to do.)
+
+20. Executing MEMORY pass.
+
+20.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+
+20.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eltwise..
+Finding unused cells or wires in module \fp16_mul_pipe3..
+Finding unused cells or wires in module \fp16_to_fp32..
+Finding unused cells or wires in module \fp32_add_pipe4..
+Finding unused cells or wires in module \fp32_to_fp16..
+
+20.3. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+20.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eltwise..
+Finding unused cells or wires in module \fp16_mul_pipe3..
+Finding unused cells or wires in module \fp16_to_fp32..
+Finding unused cells or wires in module \fp32_add_pipe4..
+Finding unused cells or wires in module \fp32_to_fp16..
+
+20.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+21. Executing OPT pass (performing simple optimizations).
+
+21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eltwise.
+Optimizing module fp16_mul_pipe3.
+Optimizing module fp16_to_fp32.
+Optimizing module fp32_add_pipe4.
+Optimizing module fp32_to_fp16.
+
+21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eltwise'.
+Finding identical cells in module `\fp16_mul_pipe3'.
+Finding identical cells in module `\fp16_to_fp32'.
+Finding identical cells in module `\fp32_add_pipe4'.
+Finding identical cells in module `\fp32_to_fp16'.
+Removed a total of 0 cells.
+
+21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eltwise..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_mul_pipe3..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_to_fp32..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp32_add_pipe4..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp32_to_fp16..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~93 debug messages>
+
+21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eltwise.
+  Optimizing cells in module \fp16_mul_pipe3.
+  Optimizing cells in module \fp16_to_fp32.
+  Optimizing cells in module \fp32_add_pipe4.
+  Optimizing cells in module \fp32_to_fp16.
+Performed a total of 0 changes.
+
+21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eltwise'.
+Finding identical cells in module `\fp16_mul_pipe3'.
+Finding identical cells in module `\fp16_to_fp32'.
+Finding identical cells in module `\fp32_add_pipe4'.
+Finding identical cells in module `\fp32_to_fp16'.
+Removed a total of 0 cells.
+
+21.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+21.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eltwise..
+Finding unused cells or wires in module \fp16_mul_pipe3..
+Finding unused cells or wires in module \fp16_to_fp32..
+Finding unused cells or wires in module \fp32_add_pipe4..
+Finding unused cells or wires in module \fp32_to_fp16..
+
+21.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eltwise.
+Optimizing module fp16_mul_pipe3.
+Optimizing module fp16_to_fp32.
+Optimizing module fp32_add_pipe4.
+Optimizing module fp32_to_fp16.
+
+21.9. Finished OPT passes. (There is nothing left to do.)
+
+22. Printing statistics.
+
+=== eltwise ===
+
+   Number of wires:                 66
+   Number of wire bits:            637
+   Number of public wires:          28
+   Number of public wire bits:     384
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 57
+     $add                            1
+     $adff                          11
+     $and                            5
+     $eq                             3
+     $logic_and                      2
+     $logic_not                      1
+     $logic_or                       1
+     $mux                           20
+     $not                            2
+     $pmux                           2
+     $reduce_or                      3
+     $sub                            1
+     fp16_mul_pipe3                  1
+     fp16_to_fp32                    2
+     fp32_add_pipe4                  1
+     fp32_to_fp16                    1
+
+=== fp16_mul_pipe3 ===
+
+   Number of wires:                 83
+   Number of wire bits:            485
+   Number of public wires:          40
+   Number of public wire bits:     213
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 76
+     $add                            3
+     $adff                          25
+     $eq                             2
+     $logic_and                      6
+     $logic_not                      4
+     $logic_or                       5
+     $mul                            1
+     $mux                           27
+     $reduce_bool                    2
+     $xor                            1
+
+=== fp16_to_fp32 ===
+
+   Number of wires:                  9
+   Number of wire bits:            106
+   Number of public wires:           5
+   Number of public wire bits:      64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  5
+     $add                            1
+     $eq                             1
+     $logic_not                      1
+     $mux                            2
+
+=== fp32_add_pipe4 ===
+
+   Number of wires:                217
+   Number of wire bits:           2034
+   Number of public wires:          66
+   Number of public wire bits:     610
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                207
+     $add                            4
+     $adff                          50
+     $and                            3
+     $eq                             4
+     $ge                             3
+     $gt                             1
+     $le                             1
+     $logic_and                      8
+     $logic_not                      5
+     $logic_or                       3
+     $mux                          108
+     $ne                             1
+     $or                             4
+     $reduce_bool                    3
+     $reduce_or                      1
+     $shl                            2
+     $shr                            1
+     $sub                            5
+
+=== fp32_to_fp16 ===
+
+   Number of wires:                 29
+   Number of wire bits:            219
+   Number of public wires:          17
+   Number of public wire bits:     138
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 22
+     $add                            2
+     $and                            1
+     $eq                             1
+     $ge                             1
+     $le                             1
+     $logic_and                      2
+     $logic_not                      2
+     $mux                            7
+     $or                             2
+     $reduce_bool                    1
+     $reduce_or                      1
+     $sub                            1
+
+=== design hierarchy ===
+
+   eltwise                           1
+     fp16_mul_pipe3                  1
+     fp16_to_fp32                    2
+     fp32_add_pipe4                  1
+     fp32_to_fp16                    1
+
+   Number of wires:                413
+   Number of wire bits:           3587
+   Number of public wires:         161
+   Number of public wire bits:    1473
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                367
+     $add                           12
+     $adff                          86
+     $and                            9
+     $eq                            12
+     $ge                             4
+     $gt                             1
+     $le                             2
+     $logic_and                     18
+     $logic_not                     14
+     $logic_or                       9
+     $mul                            1
+     $mux                          166
+     $ne                             1
+     $not                            2
+     $or                             6
+     $pmux                           2
+     $reduce_bool                    6
+     $reduce_or                      5
+     $shl                            2
+     $shr                            1
+     $sub                            7
+     $xor                            1
+
+23. Executing TECHMAP pass (map to technology primitives).
+
+23.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+23.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_bool.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=10:B_SIGNED=0:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=11:Y_WIDTH=22:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=11:Y_WIDTH=22:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=11:Y_WIDTH=22:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=10\B_WIDTH=10\Y_WIDTH=10 for cells of type $alu.
+Using extmapper maccmap for cells of type $macc.
+  add \s0_siga * \s0_sigb (11x11 bits, unsigned)
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=10 for cells of type $lcu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=22 for cells of type $fa.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=22\B_WIDTH=22\Y_WIDTH=22 for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_lcu\WIDTH=22 for cells of type $lcu.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=5\B_WIDTH=8\Y_WIDTH=8 for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=8 for cells of type $lcu.
+Running "alumacc" on wrapper $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=23:B_SIGNED=0:B_WIDTH=23:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=23:B_SIGNED=0:B_WIDTH=23:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=23:B_SIGNED=0:B_WIDTH=23:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:63821fe1682050c9271259d433a2dc1ea380438e$paramod$e4c739afe7e7cf74ef3440652d21ced6535c7878\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Using template $paramod$constmap:545dc8c52cd029026996f3ba379ffa8ebda3f210$paramod$9de0ecd4e857ba23c662d8fd632e550ab947da2c\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=27:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=27:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=27:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:0f4b0cadc926aeb33f3d634b4e6818c8bb0e316e$paramod$5ecb6dfd956bab4bd1180eccb36a86ae5dc8c183\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=25:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=25:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=25:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=25:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=25:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=25:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $ne.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$le:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$le:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$le:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=8\B_WIDTH=8\Y_WIDTH=8 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=23\B_WIDTH=23\Y_WIDTH=23 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=27\B_WIDTH=27\Y_WIDTH=27 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=28\B_WIDTH=28\Y_WIDTH=28 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=1\B_SIGNED=1\A_WIDTH=11\B_WIDTH=11\Y_WIDTH=11 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=5\B_WIDTH=5\Y_WIDTH=5 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=1\B_WIDTH=25\Y_WIDTH=25 for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=23 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=27 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=28 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=11 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=5 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=25 for cells of type $lcu.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=11:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$le:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$le:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$le:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=10:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=10:B_SIGNED=1:B_WIDTH=10:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod\_90_alu\A_SIGNED=1\B_SIGNED=1\A_WIDTH=10\B_WIDTH=10\Y_WIDTH=10 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=1\B_WIDTH=11\Y_WIDTH=11 for cells of type $alu.
+Using template $paramod\_90_pmux\WIDTH=16\S_WIDTH=2 for cells of type $pmux.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=16:B_SIGNED=0:B_WIDTH=16:Y_WIDTH=16:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod\_90_pmux\WIDTH=1\S_WIDTH=2 for cells of type $pmux.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=16\B_WIDTH=16\Y_WIDTH=16 for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=16 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~5140 debug messages>
+
+24. Executing OPT pass (performing simple optimizations).
+
+24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eltwise.
+<suppressed ~178 debug messages>
+Optimizing module fp16_mul_pipe3.
+<suppressed ~867 debug messages>
+Optimizing module fp16_to_fp32.
+<suppressed ~157 debug messages>
+Optimizing module fp32_add_pipe4.
+<suppressed ~837 debug messages>
+Optimizing module fp32_to_fp16.
+<suppressed ~272 debug messages>
+
+24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eltwise'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\fp16_mul_pipe3'.
+<suppressed ~54 debug messages>
+Finding identical cells in module `\fp16_to_fp32'.
+<suppressed ~21 debug messages>
+Finding identical cells in module `\fp32_add_pipe4'.
+<suppressed ~375 debug messages>
+Finding identical cells in module `\fp32_to_fp16'.
+<suppressed ~162 debug messages>
+Removed a total of 206 cells.
+
+24.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eltwise..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp16_mul_pipe3..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp16_to_fp32..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp32_add_pipe4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp32_to_fp16..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+24.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eltwise.
+  Optimizing cells in module \fp16_mul_pipe3.
+  Optimizing cells in module \fp16_to_fp32.
+  Optimizing cells in module \fp32_add_pipe4.
+  Optimizing cells in module \fp32_to_fp16.
+Performed a total of 0 changes.
+
+24.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eltwise'.
+Finding identical cells in module `\fp16_mul_pipe3'.
+Finding identical cells in module `\fp16_to_fp32'.
+Finding identical cells in module `\fp32_add_pipe4'.
+Finding identical cells in module `\fp32_to_fp16'.
+Removed a total of 0 cells.
+
+24.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+24.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eltwise..
+Finding unused cells or wires in module \fp16_mul_pipe3..
+Finding unused cells or wires in module \fp16_to_fp32..
+Finding unused cells or wires in module \fp32_add_pipe4..
+Finding unused cells or wires in module \fp32_to_fp16..
+Removed 267 unused cells and 1444 unused wires.
+<suppressed ~273 debug messages>
+
+24.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eltwise.
+Optimizing module fp16_mul_pipe3.
+Optimizing module fp16_to_fp32.
+Optimizing module fp32_add_pipe4.
+Optimizing module fp32_to_fp16.
+
+24.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+24.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \eltwise..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp16_mul_pipe3..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp16_to_fp32..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp32_add_pipe4..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp32_to_fp16..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+24.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \eltwise.
+  Optimizing cells in module \fp16_mul_pipe3.
+  Optimizing cells in module \fp16_to_fp32.
+  Optimizing cells in module \fp32_add_pipe4.
+  Optimizing cells in module \fp32_to_fp16.
+Performed a total of 0 changes.
+
+24.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\eltwise'.
+Finding identical cells in module `\fp16_mul_pipe3'.
+Finding identical cells in module `\fp16_to_fp32'.
+Finding identical cells in module `\fp32_add_pipe4'.
+Finding identical cells in module `\fp32_to_fp16'.
+Removed a total of 0 cells.
+
+24.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+24.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \eltwise..
+Finding unused cells or wires in module \fp16_mul_pipe3..
+Finding unused cells or wires in module \fp16_to_fp32..
+Finding unused cells or wires in module \fp32_add_pipe4..
+Finding unused cells or wires in module \fp32_to_fp16..
+
+24.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module eltwise.
+Optimizing module fp16_mul_pipe3.
+Optimizing module fp16_to_fp32.
+Optimizing module fp32_add_pipe4.
+Optimizing module fp32_to_fp16.
+
+24.16. Finished OPT passes. (There is nothing left to do.)
+
+25. Printing statistics.
+
+=== eltwise ===
+
+   Number of wires:                124
+   Number of wire bits:            815
+   Number of public wires:          28
+   Number of public wire bits:     384
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                550
+     $_AND_                         92
+     $_DFF_PN0_                     89
+     $_DFF_PN1_                      1
+     $_MUX_                        231
+     $_NOT_                          6
+     $_OR_                          61
+     $_XOR_                         65
+     fp16_mul_pipe3                  1
+     fp16_to_fp32                    2
+     fp32_add_pipe4                  1
+     fp32_to_fp16                    1
+
+=== fp16_mul_pipe3 ===
+
+   Number of wires:                246
+   Number of wire bits:           1963
+   Number of public wires:          40
+   Number of public wire bits:     213
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1200
+     $_AND_                        422
+     $_DFF_PN0_                    113
+     $_MUX_                        218
+     $_NOT_                          6
+     $_OR_                         160
+     $_XOR_                        281
+
+=== fp16_to_fp32 ===
+
+   Number of wires:                 14
+   Number of wire bits:            117
+   Number of public wires:           5
+   Number of public wire bits:      64
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 45
+     $_MUX_                         32
+     $_OR_                           8
+     $_XOR_                          5
+
+=== fp32_add_pipe4 ===
+
+   Number of wires:                717
+   Number of wire bits:           3797
+   Number of public wires:          66
+   Number of public wire bits:     610
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               3242
+     $_AND_                        505
+     $_DFF_PN0_                    428
+     $_MUX_                       1541
+     $_NOT_                         93
+     $_OR_                         364
+     $_XOR_                        311
+
+=== fp32_to_fp16 ===
+
+   Number of wires:                102
+   Number of wire bits:            422
+   Number of public wires:          16
+   Number of public wire bits:     137
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                293
+     $_AND_                         70
+     $_MUX_                         95
+     $_NOT_                          3
+     $_OR_                          72
+     $_XOR_                         53
+
+=== design hierarchy ===
+
+   eltwise                           1
+     fp16_mul_pipe3                  1
+     fp16_to_fp32                    2
+     fp32_add_pipe4                  1
+     fp32_to_fp16                    1
+
+   Number of wires:               1217
+   Number of wire bits:           7231
+   Number of public wires:         160
+   Number of public wire bits:    1472
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               5370
+     $_AND_                       1089
+     $_DFF_PN0_                    630
+     $_DFF_PN1_                      1
+     $_MUX_                       2149
+     $_NOT_                        108
+     $_OR_                         673
+     $_XOR_                        720
+
+End of script. Logfile hash: e6ed090746
+CPU: user 4.26s system 0.05s, MEM: 46.19 MB total, 38.82 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 17% 20x opt_merge (0 sec), 15% 1x techmap (0 sec), ...

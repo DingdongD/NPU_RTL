@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_minmax_cmp.v /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v /home/PointAcc/LUT-LLM/rtl/common/oasis/int_to_fp16.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v
+hierarchy -check -top error_calc_unit
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top error_calc_unit
+techmap; opt
+clean
+stat -top error_calc_unit

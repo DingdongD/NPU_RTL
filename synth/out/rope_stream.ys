@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/common/int8_to_fp16.v /home/PointAcc/LUT-LLM/rtl/common/fp16_add.v /home/PointAcc/LUT-LLM/rtl/common/fp16_mul.v /home/PointAcc/LUT-LLM/rtl/common/fp16_mul_f16.v /home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v /home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v /home/PointAcc/LUT-LLM/rtl/common/fp32_add.v /home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v /home/PointAcc/LUT-LLM/rtl/common/fp32_mul.v /home/PointAcc/LUT-LLM/rtl/common/fp32_mul_pipe3.v /home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v /home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32.v /home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32_pipe.v /home/PointAcc/LUT-LLM/rtl/sfu/rope_stream.v
+hierarchy -check -top rope_stream
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top rope_stream
+techmap; opt
+clean
+stat -top rope_stream

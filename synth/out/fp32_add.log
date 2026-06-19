@@ -1,0 +1,560 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Executing script file `/home/PointAcc/LUT-LLM/synth/out/fp32_add.ys' --
+
+1. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_add.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v' to AST representation.
+Generating RTLIL representation for module `\fp32_add'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \fp32_add
+
+2.2. Analyzing design hierarchy..
+Top module:  \fp32_add
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 40 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58 in module fp32_add.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_INIT pass (extract init attributes).
+
+3.4. Executing PROC_ARST pass (detect async resets in processes).
+
+3.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+     1/68: $9\y[31:0]
+     2/68: $8\y[31:0]
+     3/68: $7\y[31:0]
+     4/68: $6\y[31:0]
+     5/68: $5\y[31:0]
+     6/68: $4\y[31:0]
+     7/68: $3\y[31:0]
+     8/68: $2\y[31:0]
+     9/68: $1\y[31:0]
+    10/68: $1\frac_f[22:0]
+    11/68: $3\exp_n[10:0]
+    12/68: $2\exp_n[10:0]
+    13/68: $2\norm[26:0]
+    14/68: $2\res_zero[0:0]
+    15/68: $2\shift[4:0]
+    16/68: $28\msb[4:0]
+    17/68: $27\msb[4:0]
+    18/68: $26\msb[4:0]
+    19/68: $25\msb[4:0]
+    20/68: $24\msb[4:0]
+    21/68: $23\msb[4:0]
+    22/68: $22\msb[4:0]
+    23/68: $21\msb[4:0]
+    24/68: $20\msb[4:0]
+    25/68: $19\msb[4:0]
+    26/68: $18\msb[4:0]
+    27/68: $17\msb[4:0]
+    28/68: $16\msb[4:0]
+    29/68: $15\msb[4:0]
+    30/68: $14\msb[4:0]
+    31/68: $13\msb[4:0]
+    32/68: $12\msb[4:0]
+    33/68: $11\msb[4:0]
+    34/68: $10\msb[4:0]
+    35/68: $9\msb[4:0]
+    36/68: $8\msb[4:0]
+    37/68: $7\msb[4:0]
+    38/68: $6\msb[4:0]
+    39/68: $5\msb[4:0]
+    40/68: $4\msb[4:0]
+    41/68: $3\msb[4:0]
+    42/68: $2\msb[4:0]
+    43/68: $1\norm[26:0] [26:1]
+    44/68: $1\exp_n[10:0]
+    45/68: $1\norm[26:0] [0]
+    46/68: $1\res_zero[0:0]
+    47/68: $1\shift[4:0]
+    48/68: $1\msb[4:0]
+    49/68: $1\i[31:0]
+    50/68: $1\sticky_lost[0:0]
+    51/68: $1\small_aligned[26:0]
+    52/68: $0\y[31:0]
+    53/68: $0\exp_f[7:0]
+    54/68: $0\frac_f[22:0]
+    55/68: $0\exp_n[10:0]
+    56/68: $0\sig25[24:0]
+    57/68: $0\round_up[0:0]
+    58/68: $0\sig24[23:0]
+    59/68: $0\res_zero[0:0]
+    60/68: $0\shift[4:0]
+    61/68: $0\msb[4:0]
+    62/68: $0\i[31:0]
+    63/68: $0\norm[26:0]
+    64/68: $0\raw[27:0]
+    65/68: $0\small_aligned[26:0] [0]
+    66/68: $0\sticky_lost[0:0]
+    67/68: $0\small_aligned[26:0] [26:1]
+    68/68: $0\big_ext[26:0]
+
+3.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fp32_add.\y' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\big_ext' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\small_aligned' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\norm' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\sticky_lost' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\raw' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\exp_n' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\sig24' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\sig25' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\round_up' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\res_zero' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\exp_f' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+No latch inferred for signal `\fp32_add.\frac_f' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+Latch inferred for signal `\fp32_add.\i' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58': $auto$proc_dlatch.cc:409:proc_dlatch$451
+Latch inferred for signal `\fp32_add.\msb' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58': $auto$proc_dlatch.cc:409:proc_dlatch$454
+Latch inferred for signal `\fp32_add.\shift' from process `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58': $auto$proc_dlatch.cc:409:proc_dlatch$479
+
+3.7. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 40 empty switches in `\fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+Removing empty process `fp32_add.$proc$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:54$58'.
+Cleaned up 40 empty switches.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+<suppressed ~49 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+<suppressed ~15 debug messages>
+Removed a total of 5 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp32_add..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$417: $ternary$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:67$69_Y [27:2] -> { 1'1 $ternary$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:67$69_Y [26:2] }
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$247.
+    dead port 1/2 on $mux $procmux$241.
+    dead port 1/2 on $mux $procmux$235.
+    dead port 1/2 on $mux $procmux$220.
+    dead port 1/2 on $mux $procmux$214.
+    dead port 1/2 on $mux $procmux$211.
+    dead port 1/2 on $mux $procmux$205.
+    dead port 1/2 on $mux $procmux$202.
+    dead port 1/2 on $mux $procmux$199.
+    dead port 1/2 on $mux $procmux$193.
+    dead port 1/2 on $mux $procmux$190.
+    dead port 1/2 on $mux $procmux$187.
+    dead port 1/2 on $mux $procmux$184.
+    dead port 1/2 on $mux $procmux$178.
+    dead port 1/2 on $mux $procmux$175.
+    dead port 1/2 on $mux $procmux$172.
+    dead port 1/2 on $mux $procmux$169.
+    dead port 1/2 on $mux $procmux$166.
+    dead port 1/2 on $mux $procmux$160.
+    dead port 1/2 on $mux $procmux$157.
+    dead port 1/2 on $mux $procmux$154.
+    dead port 1/2 on $mux $procmux$151.
+    dead port 1/2 on $mux $procmux$148.
+    dead port 1/2 on $mux $procmux$145.
+    dead port 1/2 on $mux $procmux$139.
+    dead port 1/2 on $mux $procmux$136.
+    dead port 1/2 on $mux $procmux$133.
+    dead port 1/2 on $mux $procmux$130.
+    dead port 1/2 on $mux $procmux$127.
+    dead port 1/2 on $mux $procmux$124.
+    dead port 1/2 on $mux $procmux$121.
+    dead port 1/2 on $mux $procmux$115.
+    dead port 1/2 on $mux $procmux$112.
+    dead port 1/2 on $mux $procmux$109.
+    dead port 1/2 on $mux $procmux$106.
+    dead port 1/2 on $mux $procmux$103.
+    dead port 1/2 on $mux $procmux$100.
+    dead port 1/2 on $mux $procmux$97.
+    dead port 1/2 on $mux $procmux$94.
+Removed 39 multiplexer ports.
+<suppressed ~20 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp32_add.
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$65: { $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [0] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [1] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [2] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [3] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [4] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [5] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [6] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [7] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [8] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [9] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [10] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [11] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [12] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [13] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [14] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [15] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [16] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [17] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [18] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [19] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [20] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [21] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [22] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [23] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [24] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [25] $and$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:62$64_Y [26] }
+    New input vector for $reduce_or cell $auto$proc_dlatch.cc:247:make_hold$475: { $ternary$/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v:67$69_Y [27] $auto$rtlil.cc:1862:And$474 }
+  Optimizing cells in module \fp32_add.
+Performed a total of 2 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp32_add..
+Removed 8 unused cells and 304 unused wires.
+<suppressed ~12 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp32_add..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp32_add.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp32_add..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing FSM pass (extract and optimize FSM).
+
+5.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp32_add..
+
+5.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp32_add..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp32_add.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp32_add..
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+
+6.9. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing MEMORY pass.
+
+7.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+
+7.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp32_add..
+
+7.3. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp32_add..
+
+7.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp32_add..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~19 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp32_add.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp32_add..
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+
+8.9. Finished OPT passes. (There is nothing left to do.)
+
+9. Printing statistics.
+
+=== fp32_add ===
+
+   Number of wires:                114
+   Number of wire bits:           1211
+   Number of public wires:          37
+   Number of public wire bits:     492
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                104
+     $add                            4
+     $and                            3
+     $eq                             4
+     $ge                             3
+     $gt                             1
+     $le                             1
+     $logic_and                      8
+     $logic_not                      5
+     $logic_or                       3
+     $mux                           55
+     $ne                             1
+     $or                             4
+     $reduce_bool                    3
+     $reduce_or                      1
+     $shl                            2
+     $shr                            1
+     $sub                            5
+
+10. Executing TECHMAP pass (map to technology primitives).
+
+10.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+10.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $logic_or.
+Running "alumacc" on wrapper $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=23:B_SIGNED=0:B_WIDTH=23:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=23:B_SIGNED=0:B_WIDTH=23:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=23:B_SIGNED=0:B_WIDTH=23:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=8:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:63821fe1682050c9271259d433a2dc1ea380438e$paramod$e4c739afe7e7cf74ef3440652d21ced6535c7878\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=8:B_SIGNED=0:B_WIDTH=8:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:545dc8c52cd029026996f3ba379ffa8ebda3f210$paramod$9de0ecd4e857ba23c662d8fd632e550ab947da2c\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=27:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=27:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=27:B_SIGNED=0:B_WIDTH=27:Y_WIDTH=27:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=28:B_SIGNED=0:B_WIDTH=28:Y_WIDTH=28:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:0f4b0cadc926aeb33f3d634b4e6818c8bb0e316e$paramod$5ecb6dfd956bab4bd1180eccb36a86ae5dc8c183\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=11:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=25:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=25:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=25:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=25:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=25:B_SIGNED=0:B_WIDTH=1:Y_WIDTH=25:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $ne.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$le:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$le:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$le:A_SIGNED=1:A_WIDTH=11:B_SIGNED=1:B_WIDTH=11:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=8\B_WIDTH=8\Y_WIDTH=8 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=23\B_WIDTH=23\Y_WIDTH=23 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=27\B_WIDTH=27\Y_WIDTH=27 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=28\B_WIDTH=28\Y_WIDTH=28 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=1\B_SIGNED=1\A_WIDTH=11\B_WIDTH=11\Y_WIDTH=11 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=5\B_WIDTH=5\Y_WIDTH=5 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=1\B_WIDTH=25\Y_WIDTH=25 for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=8 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=23 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=27 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=28 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=11 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=5 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=25 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~3479 debug messages>
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+<suppressed ~924 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+<suppressed ~375 debug messages>
+Removed a total of 125 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp32_add..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp32_add.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp32_add..
+Removed 167 unused cells and 678 unused wires.
+<suppressed ~169 debug messages>
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+
+11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fp32_add..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fp32_add.
+Performed a total of 0 changes.
+
+11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fp32_add'.
+Removed a total of 0 cells.
+
+11.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fp32_add..
+
+11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fp32_add.
+
+11.16. Finished OPT passes. (There is nothing left to do.)
+
+12. Printing statistics.
+
+=== fp32_add ===
+
+   Number of wires:                614
+   Number of wire bits:           2974
+   Number of public wires:          36
+   Number of public wire bits:     491
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2336
+     $_AND_                        505
+     $_MUX_                       1064
+     $_NOT_                         92
+     $_OR_                         364
+     $_XOR_                        311
+
+End of script. Logfile hash: 81e5414355
+CPU: user 2.29s system 0.03s, MEM: 35.90 MB total, 28.82 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 16% 1x techmap (0 sec), 16% 11x proc (0 sec), ...

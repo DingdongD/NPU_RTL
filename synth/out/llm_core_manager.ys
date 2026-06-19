@@ -1,0 +1,9 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/top/llm_core_manager.v
+hierarchy -check -top llm_core_manager
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top llm_core_manager
+techmap; opt
+dfflibmap -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+clean
+stat -top llm_core_manager -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/compute/oasis/concat_unit.v
+hierarchy -check -top concat_unit
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top concat_unit
+techmap; opt
+clean
+stat -top concat_unit

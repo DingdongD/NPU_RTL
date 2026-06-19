@@ -1,0 +1,799 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Executing script file `/home/PointAcc/LUT-LLM/synth/out/oasis_error_calc_unit.ys' --
+
+1. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v' to AST representation.
+Generating RTLIL representation for module `\fp16_adder'.
+Generating RTLIL representation for module `\fp16_adder_pipe4_ftz'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_minmax_cmp.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_minmax_cmp.v' to AST representation.
+Generating RTLIL representation for module `\fp16_minmax_cmp'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v' to AST representation.
+Generating RTLIL representation for module `\fp16_mul_pipe3_ftz'.
+Generating RTLIL representation for module `\fp16_mul'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/oasis/int_to_fp16.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/oasis/int_to_fp16.v' to AST representation.
+Generating RTLIL representation for module `\int_to_fp16'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v' to AST representation.
+Generating RTLIL representation for module `\error_calc_unit'.
+Successfully finished Verilog frontend.
+
+6. Executing HIERARCHY pass (managing design hierarchy).
+
+6.1. Analyzing design hierarchy..
+Top module:  \error_calc_unit
+Used module:     \fp16_adder
+
+6.2. Analyzing design hierarchy..
+Top module:  \error_calc_unit
+Used module:     \fp16_adder
+Removing unused module `\int_to_fp16'.
+Removing unused module `\fp16_mul'.
+Removing unused module `\fp16_mul_pipe3_ftz'.
+Removing unused module `\fp16_minmax_cmp'.
+Removing unused module `\fp16_adder_pipe4_ftz'.
+Removed 5 unused modules.
+
+7. Executing PROC pass (convert processes to netlists).
+
+7.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+7.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v:34$297 in module error_calc_unit.
+Marked 1 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:149$66 in module fp16_adder.
+Marked 6 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:128$61 in module fp16_adder.
+Marked 5 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:99$49 in module fp16_adder.
+Marked 13 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:81$48 in module fp16_adder.
+Removed a total of 0 dead cases.
+
+7.3. Executing PROC_INIT pass (extract init attributes).
+
+7.4. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\error_calc_unit.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v:34$297'.
+Found async reset \rst_n in `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:149$66'.
+
+7.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\error_calc_unit.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v:34$297'.
+     1/3: $0\residual_o[15:0]
+     2/3: $0\outlier_ch_o[15:0]
+     3/3: $0\out_valid[0:0]
+Creating decoders for process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:149$66'.
+     1/2: $0\valid[0:0]
+     2/2: $0\s[15:0]
+Creating decoders for process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:128$61'.
+     1/7: $6\result[15:0]
+     2/7: $5\result[15:0]
+     3/7: $4\result[15:0]
+     4/7: $3\result[15:0]
+     5/7: $2\result[15:0]
+     6/7: $1\result[15:0]
+     7/7: $0\result[15:0]
+Creating decoders for process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:99$49'.
+     1/11: $5\norm_frac[9:0]
+     2/11: $4\norm_frac[9:0]
+     3/11: $4\norm_exp[4:0]
+     4/11: $3\norm_frac[9:0]
+     5/11: $3\norm_exp[4:0]
+     6/11: $2\norm_frac[9:0]
+     7/11: $2\norm_exp[4:0]
+     8/11: $1\norm_frac[9:0]
+     9/11: $1\norm_exp[4:0]
+    10/11: $0\norm_frac[9:0]
+    11/11: $0\norm_exp[4:0]
+Creating decoders for process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:81$48'.
+     1/15: $13\lzc[3:0]
+     2/15: $12\lzc[3:0]
+     3/15: $11\lzc[3:0]
+     4/15: $10\lzc[3:0]
+     5/15: $9\lzc[3:0]
+     6/15: $8\lzc[3:0]
+     7/15: $7\lzc[3:0]
+     8/15: $6\lzc[3:0]
+     9/15: $5\lzc[3:0]
+    10/15: $4\lzc[3:0]
+    11/15: $3\lzc[3:0]
+    12/15: $2\lzc[3:0]
+    13/15: $1\lzc[3:0]
+    14/15: $0\lzc[3:0]
+    15/15: $0\lz_in[12:0]
+
+7.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\fp16_adder.\result' from process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:128$61'.
+No latch inferred for signal `\fp16_adder.\norm_exp' from process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:99$49'.
+No latch inferred for signal `\fp16_adder.\norm_frac' from process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:99$49'.
+No latch inferred for signal `\fp16_adder.\lzc' from process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:81$48'.
+No latch inferred for signal `\fp16_adder.\lz_in' from process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:81$48'.
+
+7.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\error_calc_unit.\out_valid' using process `\error_calc_unit.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v:34$297'.
+  created $adff cell `$procdff$709' with positive edge clock and negative level reset.
+Creating register for signal `\error_calc_unit.\outlier_ch_o' using process `\error_calc_unit.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v:34$297'.
+  created $adff cell `$procdff$710' with positive edge clock and negative level reset.
+Creating register for signal `\error_calc_unit.\residual_o' using process `\error_calc_unit.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v:34$297'.
+  created $adff cell `$procdff$711' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_adder.\s' using process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:149$66'.
+  created $adff cell `$procdff$712' with positive edge clock and negative level reset.
+Creating register for signal `\fp16_adder.\valid' using process `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:149$66'.
+  created $adff cell `$procdff$713' with positive edge clock and negative level reset.
+
+7.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\error_calc_unit.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v:34$297'.
+Removing empty process `error_calc_unit.$proc$/home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v:34$297'.
+Found and cleaned up 1 empty switch in `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:149$66'.
+Removing empty process `fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:149$66'.
+Found and cleaned up 6 empty switches in `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:128$61'.
+Removing empty process `fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:128$61'.
+Found and cleaned up 5 empty switches in `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:99$49'.
+Removing empty process `fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:99$49'.
+Found and cleaned up 13 empty switches in `\fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:81$48'.
+Removing empty process `fp16_adder.$proc$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:81$48'.
+Cleaned up 26 empty switches.
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+<suppressed ~4 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+<suppressed ~30 debug messages>
+Removed a total of 10 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \error_calc_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$677.
+    dead port 1/2 on $mux $procmux$674.
+    dead port 1/2 on $mux $procmux$671.
+    dead port 1/2 on $mux $procmux$668.
+    dead port 1/2 on $mux $procmux$662.
+    dead port 1/2 on $mux $procmux$659.
+    dead port 1/2 on $mux $procmux$656.
+    dead port 1/2 on $mux $procmux$653.
+    dead port 1/2 on $mux $procmux$650.
+    dead port 1/2 on $mux $procmux$644.
+    dead port 1/2 on $mux $procmux$641.
+    dead port 1/2 on $mux $procmux$638.
+    dead port 1/2 on $mux $procmux$635.
+    dead port 1/2 on $mux $procmux$632.
+    dead port 1/2 on $mux $procmux$629.
+    dead port 1/2 on $mux $procmux$623.
+    dead port 1/2 on $mux $procmux$620.
+    dead port 1/2 on $mux $procmux$617.
+    dead port 1/2 on $mux $procmux$614.
+    dead port 1/2 on $mux $procmux$611.
+    dead port 1/2 on $mux $procmux$608.
+    dead port 1/2 on $mux $procmux$605.
+    dead port 1/2 on $mux $procmux$599.
+    dead port 1/2 on $mux $procmux$596.
+    dead port 1/2 on $mux $procmux$593.
+    dead port 1/2 on $mux $procmux$590.
+    dead port 1/2 on $mux $procmux$587.
+    dead port 1/2 on $mux $procmux$584.
+    dead port 1/2 on $mux $procmux$581.
+    dead port 1/2 on $mux $procmux$578.
+    dead port 1/2 on $mux $procmux$572.
+    dead port 1/2 on $mux $procmux$569.
+    dead port 1/2 on $mux $procmux$566.
+    dead port 1/2 on $mux $procmux$563.
+    dead port 1/2 on $mux $procmux$560.
+    dead port 1/2 on $mux $procmux$557.
+    dead port 1/2 on $mux $procmux$554.
+    dead port 1/2 on $mux $procmux$551.
+    dead port 1/2 on $mux $procmux$548.
+    dead port 1/2 on $mux $procmux$542.
+    dead port 1/2 on $mux $procmux$539.
+    dead port 1/2 on $mux $procmux$536.
+    dead port 1/2 on $mux $procmux$533.
+    dead port 1/2 on $mux $procmux$530.
+    dead port 1/2 on $mux $procmux$527.
+    dead port 1/2 on $mux $procmux$524.
+    dead port 1/2 on $mux $procmux$521.
+    dead port 1/2 on $mux $procmux$518.
+    dead port 1/2 on $mux $procmux$515.
+    dead port 1/2 on $mux $procmux$509.
+    dead port 1/2 on $mux $procmux$506.
+    dead port 1/2 on $mux $procmux$503.
+    dead port 1/2 on $mux $procmux$500.
+    dead port 1/2 on $mux $procmux$497.
+    dead port 1/2 on $mux $procmux$494.
+    dead port 1/2 on $mux $procmux$491.
+    dead port 1/2 on $mux $procmux$488.
+    dead port 1/2 on $mux $procmux$485.
+    dead port 1/2 on $mux $procmux$482.
+    dead port 1/2 on $mux $procmux$479.
+    dead port 1/2 on $mux $procmux$473.
+    dead port 1/2 on $mux $procmux$470.
+    dead port 1/2 on $mux $procmux$467.
+    dead port 1/2 on $mux $procmux$464.
+    dead port 1/2 on $mux $procmux$461.
+    dead port 1/2 on $mux $procmux$458.
+    dead port 1/2 on $mux $procmux$455.
+    dead port 1/2 on $mux $procmux$452.
+    dead port 1/2 on $mux $procmux$449.
+    dead port 1/2 on $mux $procmux$446.
+    dead port 1/2 on $mux $procmux$443.
+    dead port 1/2 on $mux $procmux$440.
+    dead port 1/2 on $mux $procmux$428.
+    dead port 1/2 on $mux $procmux$422.
+    dead port 1/2 on $mux $procmux$416.
+    dead port 1/2 on $mux $procmux$413.
+    dead port 1/2 on $mux $procmux$407.
+    dead port 1/2 on $mux $procmux$404.
+    dead port 1/2 on $mux $procmux$398.
+    dead port 1/2 on $mux $procmux$395.
+    dead port 1/2 on $mux $procmux$392.
+    dead port 1/2 on $mux $procmux$386.
+    dead port 1/2 on $mux $procmux$383.
+    dead port 1/2 on $mux $procmux$380.
+    dead port 1/2 on $mux $procmux$374.
+    dead port 1/2 on $mux $procmux$371.
+    dead port 1/2 on $mux $procmux$368.
+    dead port 1/2 on $mux $procmux$365.
+    dead port 1/2 on $mux $procmux$356.
+    dead port 1/2 on $mux $procmux$350.
+    dead port 2/2 on $mux $procmux$347.
+    dead port 1/2 on $mux $procmux$341.
+    dead port 1/2 on $mux $procmux$338.
+    dead port 1/2 on $mux $procmux$332.
+    dead port 1/2 on $mux $procmux$329.
+    dead port 1/2 on $mux $procmux$326.
+    dead port 1/2 on $mux $procmux$320.
+    dead port 1/2 on $mux $procmux$317.
+    dead port 1/2 on $mux $procmux$314.
+    dead port 1/2 on $mux $procmux$311.
+    dead port 1/2 on $mux $procmux$704.
+    dead port 1/2 on $mux $procmux$698.
+    dead port 1/2 on $mux $procmux$683.
+    dead port 1/2 on $mux $procmux$695.
+    dead port 1/2 on $mux $procmux$689.
+    dead port 1/2 on $mux $procmux$686.
+Removed 106 multiplexer ports.
+<suppressed ~14 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \error_calc_unit.
+  Optimizing cells in module \fp16_adder.
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:32$21: { \a [0] \a [1] \a [2] \a [3] \a [4] \a [5] \a [6] \a [7] \a [8] \a [9] }
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:33$24: { \b [0] \b [1] \b [2] \b [3] \b [4] \b [5] \b [6] \b [7] \b [8] \b [9] }
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:36$26: { \a [10] \a [11] \a [12] \a [13] \a [14] }
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:37$27: { \b [10] \b [11] \b [12] \b [13] \b [14] }
+    New input vector for $reduce_or cell $reduce_or$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:61$42: { $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [0] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [1] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [2] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [3] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [4] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [5] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [6] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [7] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [8] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [9] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [10] $shr$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:59$41_Y [11] }
+    New input vector for $reduce_and cell $reduce_and$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:32$20: { \a [10] \a [11] \a [12] \a [13] \a [14] }
+    New input vector for $reduce_and cell $reduce_and$/home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v:33$23: { \b [10] \b [11] \b [12] \b [13] \b [14] }
+  Optimizing cells in module \fp16_adder.
+Performed a total of 7 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+Removed 6 unused cells and 328 unused wires.
+<suppressed ~10 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \error_calc_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \error_calc_unit.
+  Optimizing cells in module \fp16_adder.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+
+8.16. Finished OPT passes. (There is nothing left to do.)
+
+9. Executing FSM pass (extract and optimize FSM).
+
+9.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+9.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+9.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+
+9.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+9.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+9.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+Removed a total of 0 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \error_calc_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \error_calc_unit.
+  Optimizing cells in module \fp16_adder.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+
+10.9. Finished OPT passes. (There is nothing left to do.)
+
+11. Executing MEMORY pass.
+
+11.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+
+11.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+
+11.3. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+11.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+
+11.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+Removed a total of 0 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \error_calc_unit..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fp16_adder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \error_calc_unit.
+  Optimizing cells in module \fp16_adder.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+12.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+
+12.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+
+12.9. Finished OPT passes. (There is nothing left to do.)
+
+13. Printing statistics.
+
+=== error_calc_unit ===
+
+   Number of wires:                 16
+   Number of wire bits:            136
+   Number of public wires:          12
+   Number of public wire bits:     102
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  9
+     $adff                           3
+     $logic_not                      1
+     $mux                            3
+     $or                             1
+     fp16_adder                      1
+
+=== fp16_adder ===
+
+   Number of wires:                 94
+   Number of wire bits:            600
+   Number of public wires:          44
+   Number of public wire bits:     301
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 77
+     $add                            2
+     $adff                           2
+     $and                            7
+     $eq                             2
+     $ge                             1
+     $gt                             3
+     $logic_not                      6
+     $mux                           36
+     $or                             1
+     $reduce_and                     2
+     $reduce_or                      5
+     $shl                            2
+     $shr                            1
+     $sub                            5
+     $xor                            2
+
+=== design hierarchy ===
+
+   error_calc_unit                   1
+     fp16_adder                      1
+
+   Number of wires:                110
+   Number of wire bits:            736
+   Number of public wires:          56
+   Number of public wire bits:     403
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 85
+     $add                            2
+     $adff                           5
+     $and                            7
+     $eq                             2
+     $ge                             1
+     $gt                             3
+     $logic_not                      7
+     $mux                           39
+     $or                             2
+     $reduce_and                     2
+     $reduce_or                      5
+     $shl                            2
+     $shr                            1
+     $sub                            5
+     $xor                            2
+
+14. Executing TECHMAP pass (map to technology primitives).
+
+14.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+14.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $reduce_or.
+Running "alumacc" on wrapper $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=15:B_SIGNED=0:B_WIDTH=15:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=15:B_SIGNED=0:B_WIDTH=15:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=15:B_SIGNED=0:B_WIDTH=15:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $mux.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:92bc3dfe83d0a64333f5a85131d99dc9c16a05df$paramod$1da859021ac5e01bdc797859b6459725440f0be5\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shr.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=14:B_SIGNED=0:B_WIDTH=14:Y_WIDTH=14:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=14:B_SIGNED=0:B_WIDTH=14:Y_WIDTH=14:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=14:B_SIGNED=0:B_WIDTH=14:Y_WIDTH=14:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=14:B_SIGNED=0:B_WIDTH=14:Y_WIDTH=14:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=14:B_SIGNED=0:B_WIDTH=14:Y_WIDTH=14:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=14:B_SIGNED=0:B_WIDTH=14:Y_WIDTH=14:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=5:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:0e19743afb1c24e0262279350790c79120a636d3$paramod$612704d4814b7806ebd81941763299ac2581ea00\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Running "alumacc" on wrapper $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$gt:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:dc63c3dbf38383e540297c1844d5d1bdf0109716$paramod$254b309cbeb487d7e20ffd57d1cc1e3b5122e5e3\_90_shift_ops_shr_shl_sshl_sshr for cells of type $shl.
+Using extmapper simplemap for cells of type $or.
+Running "alumacc" on wrapper $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$ge:A_SIGNED=0:A_WIDTH=5:B_SIGNED=0:B_WIDTH=5:Y_WIDTH=1:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=5\B_WIDTH=5\Y_WIDTH=5 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=14\B_WIDTH=14\Y_WIDTH=14 for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=15\B_WIDTH=15\Y_WIDTH=15 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=5\B_WIDTH=32\Y_WIDTH=32 for cells of type $alu.
+Using template $paramod\_90_lcu\WIDTH=5 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=14 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=15 for cells of type $lcu.
+Using template $paramod\_90_lcu\WIDTH=32 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2127 debug messages>
+
+15. Executing OPT pass (performing simple optimizations).
+
+15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+<suppressed ~602 debug messages>
+
+15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+<suppressed ~297 debug messages>
+Removed a total of 99 cells.
+
+15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \error_calc_unit..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp16_adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \error_calc_unit.
+  Optimizing cells in module \fp16_adder.
+Performed a total of 0 changes.
+
+15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+Removed a total of 0 cells.
+
+15.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+Removed 79 unused cells and 523 unused wires.
+<suppressed ~82 debug messages>
+
+15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+<suppressed ~3 debug messages>
+
+15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \error_calc_unit..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp16_adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \error_calc_unit.
+  Optimizing cells in module \fp16_adder.
+Performed a total of 0 changes.
+
+15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+Removed a total of 0 cells.
+
+15.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+Removed 1 unused cells and 4 unused wires.
+<suppressed ~2 debug messages>
+
+15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+
+15.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+15.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \error_calc_unit..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \fp16_adder..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+15.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \error_calc_unit.
+  Optimizing cells in module \fp16_adder.
+Performed a total of 0 changes.
+
+15.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\error_calc_unit'.
+Finding identical cells in module `\fp16_adder'.
+Removed a total of 0 cells.
+
+15.20. Executing OPT_RMDFF pass (remove dff with constant values).
+
+15.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \error_calc_unit..
+Finding unused cells or wires in module \fp16_adder..
+
+15.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module error_calc_unit.
+Optimizing module fp16_adder.
+
+15.23. Finished OPT passes. (There is nothing left to do.)
+
+16. Printing statistics.
+
+=== error_calc_unit ===
+
+   Number of wires:                 16
+   Number of wire bits:            136
+   Number of public wires:          12
+   Number of public wire bits:     102
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 69
+     $_DFF_PN0_                     33
+     $_MUX_                         33
+     $_NOT_                          1
+     $_OR_                           1
+     fp16_adder                      1
+
+=== fp16_adder ===
+
+   Number of wires:                310
+   Number of wire bits:           1448
+   Number of public wires:          42
+   Number of public wire bits:     299
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1008
+     $_AND_                        196
+     $_DFF_PN0_                     17
+     $_MUX_                        451
+     $_NOT_                         46
+     $_OR_                         159
+     $_XOR_                        139
+
+=== design hierarchy ===
+
+   error_calc_unit                   1
+     fp16_adder                      1
+
+   Number of wires:                326
+   Number of wire bits:           1584
+   Number of public wires:          54
+   Number of public wire bits:     401
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1076
+     $_AND_                        196
+     $_DFF_PN0_                     50
+     $_MUX_                        484
+     $_NOT_                         47
+     $_OR_                         160
+     $_XOR_                        139
+
+End of script. Logfile hash: 0f11bab8ec
+CPU: user 1.31s system 0.02s, MEM: 29.49 MB total, 22.35 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 19% 15x opt_merge (0 sec), 15% 1x techmap (0 sec), ...

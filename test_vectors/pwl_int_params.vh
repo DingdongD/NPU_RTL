@@ -1,0 +1,5 @@
+`define PWL_INT_K 257
+`define PWL_INT_ACT 2
+`define PWL_INT_SEGMENTS 16
+`define PWL_INT_POWER_BIT_TEST 5
+`define PWL_INT_SLOPE_FRAC_TEST 6

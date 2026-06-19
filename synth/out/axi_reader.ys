@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/mem/axi_reader.v
+hierarchy -check -top axi_reader
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top axi_reader
+techmap; opt
+clean
+stat -top axi_reader

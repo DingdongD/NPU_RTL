@@ -1,0 +1,1846 @@
+#! /usr/local/bin/vvp
+:ivl_version "12.0 (stable)" "(v12_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/usr/local/lib/ivl/system.vpi";
+:vpi_module "/usr/local/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/usr/local/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/usr/local/lib/ivl/v2005_math.vpi";
+:vpi_module "/usr/local/lib/ivl/va_math.vpi";
+:vpi_module "/usr/local/lib/ivl/v2009.vpi";
+S_0x5593d15c14b0 .scope package, "$unit" "$unit" 2 1;
+ .timescale 0 0;
+S_0x5593d159d460 .scope module, "pwl_activation_int_tb" "pwl_activation_int_tb" 3 5;
+ .timescale -9 -12;
+P_0x5593d159d5f0 .param/l "K" 1 3 6, +C4<00000000000000000000000100000001>;
+L_0x7f4e8374d018 .functor BUFT 1, C4<10>, C4<0>, C4<0>, C4<0>;
+v0x5593d15e51d0_0 .net "act_sel", 1 0, L_0x7f4e8374d018;  1 drivers
+v0x5593d15e52b0_0 .net "busy", 0 0, v0x5593d15e3700_0;  1 drivers
+v0x5593d15e5380_0 .var "clk", 0 0;
+v0x5593d15e5480_0 .net "done", 0 0, v0x5593d15e3880_0;  1 drivers
+v0x5593d15e5550_0 .var/i "errors", 31 0;
+v0x5593d15e55f0_0 .var/i "i", 31 0;
+v0x5593d15e5690_0 .var "rst_n", 0 0;
+v0x5593d15e5730_0 .var "start", 0 0;
+v0x5593d15e5800_0 .var/i "writes", 31 0;
+v0x5593d15e58a0_0 .net "x_addr", 31 0, L_0x5593d15f5e30;  1 drivers
+v0x5593d15e5970 .array "xmem", 256 0, 7 0;
+v0x5593d15e5a10_0 .net "y_addr", 31 0, v0x5593d15e4dd0_0;  1 drivers
+v0x5593d15e5b00_0 .net/s "y_data", 31 0, v0x5593d15e4eb0_0;  1 drivers
+v0x5593d15e5bd0_0 .net "y_we", 0 0, v0x5593d15e4f90_0;  1 drivers
+v0x5593d15e5ca0 .array "ymem", 256 0, 31 0;
+v0x5593d15e5d40 .array "yref", 256 0, 31 0;
+E_0x5593d157daf0 .event posedge, v0x5593d15e37c0_0;
+E_0x5593d1588af0 .event anyedge, v0x5593d15e3880_0;
+E_0x5593d1573760 .event negedge, v0x5593d15e37c0_0;
+L_0x5593d15f6780 .array/port v0x5593d15e5970, L_0x5593d15f5e30;
+S_0x5593d159d690 .scope module, "dut" "pwl_activation_int" 3 22, 4 14 0, S_0x5593d159d460;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 1 "clk";
+    .port_info 1 /INPUT 1 "rst_n";
+    .port_info 2 /INPUT 1 "start";
+    .port_info 3 /INPUT 16 "K";
+    .port_info 4 /INPUT 2 "act";
+    .port_info 5 /OUTPUT 32 "x_addr";
+    .port_info 6 /INPUT 8 "x_data";
+    .port_info 7 /OUTPUT 1 "y_we";
+    .port_info 8 /OUTPUT 32 "y_addr";
+    .port_info 9 /OUTPUT 32 "y_data";
+    .port_info 10 /OUTPUT 1 "busy";
+    .port_info 11 /OUTPUT 1 "done";
+P_0x5593d152dcf0 .param/l "AW" 0 4 15, +C4<00000000000000000000000000100000>;
+P_0x5593d152dd30 .param/l "PWL_INT_ACT_GELU" 1 5 8, +C4<00000000000000000000000000000001>;
+P_0x5593d152dd70 .param/l "PWL_INT_ACT_HSWISH" 1 5 9, +C4<00000000000000000000000000000010>;
+P_0x5593d152ddb0 .param/l "PWL_INT_ACT_SILU" 1 5 7, +C4<00000000000000000000000000000000>;
+P_0x5593d152ddf0 .param/l "PWL_INT_MAX_SEG" 1 5 4, +C4<00000000000000000000000000010000>;
+P_0x5593d152de30 .param/l "PWL_INT_POWER_BIT" 1 5 5, +C4<00000000000000000000000000000101>;
+P_0x5593d152de70 .param/l "PWL_INT_SLOPE_FRAC" 1 5 6, +C4<00000000000000000000000000000110>;
+P_0x5593d152deb0 .param/l "S_DONE" 1 4 35, C4<11>;
+P_0x5593d152def0 .param/l "S_DRAIN" 1 4 34, C4<10>;
+P_0x5593d152df30 .param/l "S_IDLE" 1 4 32, C4<00>;
+P_0x5593d152df70 .param/l "S_RUN" 1 4 33, C4<01>;
+L_0x5593d155d820 .functor AND 1, L_0x5593d15f6130, L_0x5593d15f6280, C4<1>, C4<1>;
+L_0x5593d15bdda0 .functor AND 1, v0x5593d15e45e0_0, L_0x5593d15f65b0, C4<1>, C4<1>;
+L_0x7f4e8374d138 .functor BUFT 1, C4<0000000100000001>, C4<0>, C4<0>, C4<0>;
+v0x5593d15e2cb0_0 .net "K", 15 0, L_0x7f4e8374d138;  1 drivers
+v0x5593d15e2db0_0 .var "Kr", 15 0;
+L_0x7f4e8374d060 .functor BUFT 1, C4<0000000000000000>, C4<0>, C4<0>, C4<0>;
+v0x5593d15e2e90_0 .net/2u *"_ivl_0", 15 0, L_0x7f4e8374d060;  1 drivers
+v0x5593d15e2f50_0 .net *"_ivl_10", 0 0, L_0x5593d15f6280;  1 drivers
+L_0x7f4e8374d0f0 .functor BUFT 1, C4<0000000000000001>, C4<0>, C4<0>, C4<0>;
+v0x5593d15e3010_0 .net/2u *"_ivl_14", 15 0, L_0x7f4e8374d0f0;  1 drivers
+v0x5593d15e3140_0 .net *"_ivl_16", 15 0, L_0x5593d15f6470;  1 drivers
+v0x5593d15e3220_0 .net *"_ivl_18", 0 0, L_0x5593d15f65b0;  1 drivers
+L_0x7f4e8374d0a8 .functor BUFT 1, C4<01>, C4<0>, C4<0>, C4<0>;
+v0x5593d15e32e0_0 .net/2u *"_ivl_6", 1 0, L_0x7f4e8374d0a8;  1 drivers
+v0x5593d15e33c0_0 .net *"_ivl_8", 0 0, L_0x5593d15f6130;  1 drivers
+v0x5593d15e3480_0 .net "accept_input", 0 0, L_0x5593d155d820;  1 drivers
+v0x5593d15e3540_0 .net "act", 1 0, L_0x7f4e8374d018;  alias, 1 drivers
+v0x5593d15e3620_0 .var "act_r", 1 0;
+v0x5593d15e3700_0 .var "busy", 0 0;
+v0x5593d15e37c0_0 .net "clk", 0 0, v0x5593d15e5380_0;  1 drivers
+v0x5593d15e3880_0 .var "done", 0 0;
+v0x5593d15e3940_0 .var "issue_idx", 15 0;
+v0x5593d15e3a20_0 .net "last_output", 0 0, L_0x5593d15bdda0;  1 drivers
+v0x5593d15e3ae0_0 .var "out_count", 15 0;
+v0x5593d15e3bc0_0 .net "rst_n", 0 0, v0x5593d15e5690_0;  1 drivers
+v0x5593d15e3c80_0 .var "s0_addr", 15 0;
+v0x5593d15e3d60_0 .var/s "s0_intercept", 31 0;
+v0x5593d15e3e40_0 .var/s "s0_slope", 15 0;
+v0x5593d15e3f20_0 .var "s0_valid", 0 0;
+v0x5593d15e3fe0_0 .var/s "s0_x", 7 0;
+v0x5593d15e40c0_0 .var "s1_addr", 15 0;
+v0x5593d15e41a0_0 .var/s "s1_intercept", 31 0;
+v0x5593d15e4280_0 .var/s "s1_product", 31 0;
+v0x5593d15e4360_0 .var "s1_valid", 0 0;
+v0x5593d15e4420_0 .var "s2_addr", 15 0;
+v0x5593d15e4500_0 .var/s "s2_sum", 31 0;
+v0x5593d15e45e0_0 .var "s2_valid", 0 0;
+v0x5593d15e46a0_0 .net "seg_sel", 4 0, L_0x5593d15f5f70;  1 drivers
+v0x5593d15e4780_0 .var "segs_r", 4 0;
+v0x5593d15e4a70_0 .net "start", 0 0, v0x5593d15e5730_0;  1 drivers
+v0x5593d15e4b30_0 .var "state", 1 0;
+v0x5593d15e4c10_0 .net "x_addr", 31 0, L_0x5593d15f5e30;  alias, 1 drivers
+v0x5593d15e4cf0_0 .net/s "x_data", 7 0, L_0x5593d15f6780;  1 drivers
+v0x5593d15e4dd0_0 .var "y_addr", 31 0;
+v0x5593d15e4eb0_0 .var/s "y_data", 31 0;
+v0x5593d15e4f90_0 .var "y_we", 0 0;
+E_0x5593d158e450/0 .event negedge, v0x5593d15e3bc0_0;
+E_0x5593d158e450/1 .event posedge, v0x5593d15e37c0_0;
+E_0x5593d158e450 .event/or E_0x5593d158e450/0, E_0x5593d158e450/1;
+L_0x5593d15f5e30 .concat [ 16 16 0 0], v0x5593d15e3940_0, L_0x7f4e8374d060;
+L_0x5593d15f5f70 .ufunc/vec4 TD_pwl_activation_int_tb.dut.select_segment, 5, v0x5593d15e3620_0, L_0x5593d15f6780, v0x5593d15e4780_0 (v0x5593d15e2740_0, v0x5593d15e2bd0_0, v0x5593d15e2900_0) S_0x5593d15e2510;
+L_0x5593d15f6130 .cmp/eq 2, v0x5593d15e4b30_0, L_0x7f4e8374d0a8;
+L_0x5593d15f6280 .cmp/gt 16, v0x5593d15e2db0_0, v0x5593d15e3940_0;
+L_0x5593d15f6470 .arith/sub 16, v0x5593d15e2db0_0, L_0x7f4e8374d0f0;
+L_0x5593d15f65b0 .cmp/eq 16, v0x5593d15e3ae0_0, L_0x5593d15f6470;
+S_0x5593d15c37a0 .scope function.vec4.u16, "pwl_int_break_const" "pwl_int_break_const" 5 11, 5 11 0, S_0x5593d159d690;
+ .timescale -9 -12;
+v0x5593d15bca10_0 .var "act", 1 0;
+v0x5593d15bdbc0_0 .var "bp", 4 0;
+; Variable pwl_int_break_const is vec4 return value of scope S_0x5593d15c37a0
+TD_pwl_activation_int_tb.dut.pwl_int_break_const ;
+    %pushi/vec4 32767, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %load/vec4 v0x5593d15bca10_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_0.0, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_0.1, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 2;
+    %cmp/u;
+    %jmp/1 T_0.2, 6;
+    %jmp T_0.3;
+T_0.0 ;
+    %load/vec4 v0x5593d15bdbc0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.4, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.5, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.6, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.7, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.8, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.9, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.10, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.11, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.12, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.13, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.14, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.15, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.16, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.17, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.18, 6;
+    %pushi/vec4 32767, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.4 ;
+    %pushi/vec4 65424, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.5 ;
+    %pushi/vec4 65440, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.6 ;
+    %pushi/vec4 65456, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.7 ;
+    %pushi/vec4 65472, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.8 ;
+    %pushi/vec4 65488, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.9 ;
+    %pushi/vec4 65504, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.10 ;
+    %pushi/vec4 65520, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.11 ;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.12 ;
+    %pushi/vec4 16, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.13 ;
+    %pushi/vec4 32, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.14 ;
+    %pushi/vec4 48, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.15 ;
+    %pushi/vec4 64, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.16 ;
+    %pushi/vec4 80, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.17 ;
+    %pushi/vec4 96, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.18 ;
+    %pushi/vec4 112, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.20;
+T_0.20 ;
+    %pop/vec4 1;
+    %jmp T_0.3;
+T_0.1 ;
+    %load/vec4 v0x5593d15bdbc0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.21, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.22, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.23, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.24, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.25, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.26, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.27, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.28, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.29, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.30, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.31, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.32, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.33, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.34, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.35, 6;
+    %pushi/vec4 32767, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.21 ;
+    %pushi/vec4 65408, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.22 ;
+    %pushi/vec4 65429, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.23 ;
+    %pushi/vec4 65430, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.24 ;
+    %pushi/vec4 65467, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.25 ;
+    %pushi/vec4 65507, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.26 ;
+    %pushi/vec4 65520, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.27 ;
+    %pushi/vec4 65532, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.28 ;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.29 ;
+    %pushi/vec4 7, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.30 ;
+    %pushi/vec4 17, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.31 ;
+    %pushi/vec4 31, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.32 ;
+    %pushi/vec4 58, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.33 ;
+    %pushi/vec4 78, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.34 ;
+    %pushi/vec4 78, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.35 ;
+    %pushi/vec4 118, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.37;
+T_0.37 ;
+    %pop/vec4 1;
+    %jmp T_0.3;
+T_0.2 ;
+    %load/vec4 v0x5593d15bdbc0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.38, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.39, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.40, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.41, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.42, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.43, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.44, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.45, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.46, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.47, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.48, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.49, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.50, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.51, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 5;
+    %cmp/u;
+    %jmp/1 T_0.52, 6;
+    %pushi/vec4 32767, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.38 ;
+    %pushi/vec4 65430, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.39 ;
+    %pushi/vec4 65440, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.40 ;
+    %pushi/vec4 65457, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.41 ;
+    %pushi/vec4 65470, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.42 ;
+    %pushi/vec4 65482, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.43 ;
+    %pushi/vec4 65493, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.44 ;
+    %pushi/vec4 65512, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.45 ;
+    %pushi/vec4 65529, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.46 ;
+    %pushi/vec4 4, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.47 ;
+    %pushi/vec4 19, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.48 ;
+    %pushi/vec4 33, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.49 ;
+    %pushi/vec4 49, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.50 ;
+    %pushi/vec4 60, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.51 ;
+    %pushi/vec4 76, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.52 ;
+    %pushi/vec4 96, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_break_const (store_vec4_to_lval)
+    %jmp T_0.54;
+T_0.54 ;
+    %pop/vec4 1;
+    %jmp T_0.3;
+T_0.3 ;
+    %pop/vec4 1;
+    %end;
+S_0x5593d15e1920 .scope function.vec4.u32, "pwl_int_intercept_const" "pwl_int_intercept_const" 5 142, 5 142 0, S_0x5593d159d690;
+ .timescale -9 -12;
+v0x5593d15be920_0 .var "act", 1 0;
+; Variable pwl_int_intercept_const is vec4 return value of scope S_0x5593d15e1920
+v0x5593d15e1ba0_0 .var "seg", 4 0;
+TD_pwl_activation_int_tb.dut.pwl_int_intercept_const ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %load/vec4 v0x5593d15be920_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_1.55, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_1.56, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 2;
+    %cmp/u;
+    %jmp/1 T_1.57, 6;
+    %jmp T_1.58;
+T_1.55 ;
+    %load/vec4 v0x5593d15e1ba0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.59, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.60, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.61, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.62, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.63, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.64, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.65, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.66, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.67, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.68, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.69, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.70, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.71, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.72, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.73, 6;
+    %dup/vec4;
+    %pushi/vec4 15, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.74, 6;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.59 ;
+    %pushi/vec4 4294967008, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.60 ;
+    %pushi/vec4 4294966518, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.61 ;
+    %pushi/vec4 4294966422, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.62 ;
+    %pushi/vec4 4294966405, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.63 ;
+    %pushi/vec4 4294966512, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.64 ;
+    %pushi/vec4 4294966752, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.65 ;
+    %pushi/vec4 4294967056, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.66 ;
+    %pushi/vec4 4294967275, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.67 ;
+    %pushi/vec4 4294967275, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.68 ;
+    %pushi/vec4 4294967056, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.69 ;
+    %pushi/vec4 4294966752, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.70 ;
+    %pushi/vec4 4294966512, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.71 ;
+    %pushi/vec4 4294966405, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.72 ;
+    %pushi/vec4 4294966422, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.73 ;
+    %pushi/vec4 4294966518, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.74 ;
+    %pushi/vec4 4294967008, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.76;
+T_1.76 ;
+    %pop/vec4 1;
+    %jmp T_1.58;
+T_1.56 ;
+    %load/vec4 v0x5593d15e1ba0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.77, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.78, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.79, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.80, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.81, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.82, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.83, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.84, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.85, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.86, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.87, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.88, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.89, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.90, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.91, 6;
+    %dup/vec4;
+    %pushi/vec4 15, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.92, 6;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.77 ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.78 ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.79 ;
+    %pushi/vec4 4294967264, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.80 ;
+    %pushi/vec4 4294967104, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.81 ;
+    %pushi/vec4 4294966752, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.82 ;
+    %pushi/vec4 4294967008, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.83 ;
+    %pushi/vec4 4294967232, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.84 ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.85 ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.86 ;
+    %pushi/vec4 4294967200, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.87 ;
+    %pushi/vec4 4294966976, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.88 ;
+    %pushi/vec4 4294966752, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.89 ;
+    %pushi/vec4 4294966880, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.90 ;
+    %pushi/vec4 4294967040, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.91 ;
+    %pushi/vec4 4294967200, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.92 ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.94;
+T_1.94 ;
+    %pop/vec4 1;
+    %jmp T_1.58;
+T_1.57 ;
+    %load/vec4 v0x5593d15e1ba0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.95, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.96, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.97, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.98, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.99, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.100, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.101, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.102, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.103, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.104, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.105, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.106, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.107, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.108, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.109, 6;
+    %dup/vec4;
+    %pushi/vec4 15, 0, 5;
+    %cmp/u;
+    %jmp/1 T_1.110, 6;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.95 ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.96 ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.97 ;
+    %pushi/vec4 4294964768, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.98 ;
+    %pushi/vec4 4294965568, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.99 ;
+    %pushi/vec4 4294966112, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.100 ;
+    %pushi/vec4 4294966528, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.101 ;
+    %pushi/vec4 4294966944, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.102 ;
+    %pushi/vec4 4294967232, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.103 ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.104 ;
+    %pushi/vec4 4294967264, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.105 ;
+    %pushi/vec4 4294967072, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.106 ;
+    %pushi/vec4 4294966752, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.107 ;
+    %pushi/vec4 4294966336, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.108 ;
+    %pushi/vec4 4294965792, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.109 ;
+    %pushi/vec4 4294964864, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.110 ;
+    %pushi/vec4 0, 0, 32;
+    %ret/vec4 0, 0, 32;  Assign to pwl_int_intercept_const (store_vec4_to_lval)
+    %jmp T_1.112;
+T_1.112 ;
+    %pop/vec4 1;
+    %jmp T_1.58;
+T_1.58 ;
+    %pop/vec4 1;
+    %end;
+S_0x5593d15e1c90 .scope function.vec4.s5, "pwl_int_segments_const" "pwl_int_segments_const" 5 209, 5 209 0, S_0x5593d159d690;
+ .timescale -9 -12;
+v0x5593d15e1ea0_0 .var "act", 1 0;
+; Variable pwl_int_segments_const is vec4 return value of scope S_0x5593d15e1c90
+TD_pwl_activation_int_tb.dut.pwl_int_segments_const ;
+    %load/vec4 v0x5593d15e1ea0_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_2.113, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_2.114, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 2;
+    %cmp/u;
+    %jmp/1 T_2.115, 6;
+    %pushi/vec4 16, 0, 5;
+    %ret/vec4 0, 0, 5;  Assign to pwl_int_segments_const (store_vec4_to_lval)
+    %jmp T_2.117;
+T_2.113 ;
+    %pushi/vec4 16, 0, 5;
+    %ret/vec4 0, 0, 5;  Assign to pwl_int_segments_const (store_vec4_to_lval)
+    %jmp T_2.117;
+T_2.114 ;
+    %pushi/vec4 16, 0, 5;
+    %ret/vec4 0, 0, 5;  Assign to pwl_int_segments_const (store_vec4_to_lval)
+    %jmp T_2.117;
+T_2.115 ;
+    %pushi/vec4 16, 0, 5;
+    %ret/vec4 0, 0, 5;  Assign to pwl_int_segments_const (store_vec4_to_lval)
+    %jmp T_2.117;
+T_2.117 ;
+    %pop/vec4 1;
+    %end;
+S_0x5593d15e2060 .scope function.vec4.u16, "pwl_int_slope_const" "pwl_int_slope_const" 5 75, 5 75 0, S_0x5593d159d690;
+ .timescale -9 -12;
+v0x5593d15e2240_0 .var "act", 1 0;
+; Variable pwl_int_slope_const is vec4 return value of scope S_0x5593d15e2060
+v0x5593d15e2420_0 .var "seg", 4 0;
+TD_pwl_activation_int_tb.dut.pwl_int_slope_const ;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %load/vec4 v0x5593d15e2240_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_3.118, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_3.119, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 2;
+    %cmp/u;
+    %jmp/1 T_3.120, 6;
+    %jmp T_3.121;
+T_3.118 ;
+    %load/vec4 v0x5593d15e2420_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.122, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.123, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.124, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.125, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.126, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.127, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.128, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.129, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.130, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.131, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.132, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.133, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.134, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.135, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.136, 6;
+    %dup/vec4;
+    %pushi/vec4 15, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.137, 6;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.122 ;
+    %pushi/vec4 65535, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.123 ;
+    %pushi/vec4 65531, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.124 ;
+    %pushi/vec4 65530, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.125 ;
+    %pushi/vec4 65530, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.126 ;
+    %pushi/vec4 65531, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.127 ;
+    %pushi/vec4 1, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.128 ;
+    %pushi/vec4 10, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.129 ;
+    %pushi/vec4 24, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.130 ;
+    %pushi/vec4 40, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.131 ;
+    %pushi/vec4 54, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.132 ;
+    %pushi/vec4 63, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.133 ;
+    %pushi/vec4 69, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.134 ;
+    %pushi/vec4 70, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.135 ;
+    %pushi/vec4 70, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.136 ;
+    %pushi/vec4 69, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.137 ;
+    %pushi/vec4 65, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.139;
+T_3.139 ;
+    %pop/vec4 1;
+    %jmp T_3.121;
+T_3.119 ;
+    %load/vec4 v0x5593d15e2420_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.140, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.141, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.142, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.143, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.144, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.145, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.146, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.147, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.148, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.149, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.150, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.151, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.152, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.153, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.154, 6;
+    %dup/vec4;
+    %pushi/vec4 15, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.155, 6;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.140 ;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.141 ;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.142 ;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.143 ;
+    %pushi/vec4 65534, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.144 ;
+    %pushi/vec4 65529, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.145 ;
+    %pushi/vec4 2, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.146 ;
+    %pushi/vec4 17, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.147 ;
+    %pushi/vec4 29, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.148 ;
+    %pushi/vec4 37, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.149 ;
+    %pushi/vec4 50, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.150 ;
+    %pushi/vec4 63, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.151 ;
+    %pushi/vec4 71, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.152 ;
+    %pushi/vec4 69, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.153 ;
+    %pushi/vec4 67, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.154 ;
+    %pushi/vec4 65, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.155 ;
+    %pushi/vec4 64, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.157;
+T_3.157 ;
+    %pop/vec4 1;
+    %jmp T_3.121;
+T_3.120 ;
+    %load/vec4 v0x5593d15e2420_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.158, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.159, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.160, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.161, 6;
+    %dup/vec4;
+    %pushi/vec4 4, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.162, 6;
+    %dup/vec4;
+    %pushi/vec4 5, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.163, 6;
+    %dup/vec4;
+    %pushi/vec4 6, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.164, 6;
+    %dup/vec4;
+    %pushi/vec4 7, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.165, 6;
+    %dup/vec4;
+    %pushi/vec4 8, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.166, 6;
+    %dup/vec4;
+    %pushi/vec4 9, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.167, 6;
+    %dup/vec4;
+    %pushi/vec4 10, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.168, 6;
+    %dup/vec4;
+    %pushi/vec4 11, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.169, 6;
+    %dup/vec4;
+    %pushi/vec4 12, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.170, 6;
+    %dup/vec4;
+    %pushi/vec4 13, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.171, 6;
+    %dup/vec4;
+    %pushi/vec4 14, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.172, 6;
+    %dup/vec4;
+    %pushi/vec4 15, 0, 5;
+    %cmp/u;
+    %jmp/1 T_3.173, 6;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.158 ;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.159 ;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.160 ;
+    %pushi/vec4 65510, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.161 ;
+    %pushi/vec4 65520, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.162 ;
+    %pushi/vec4 65528, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.163 ;
+    %pushi/vec4 0, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.164 ;
+    %pushi/vec4 10, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.165 ;
+    %pushi/vec4 22, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.166 ;
+    %pushi/vec4 31, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.167 ;
+    %pushi/vec4 40, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.168 ;
+    %pushi/vec4 49, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.169 ;
+    %pushi/vec4 59, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.170 ;
+    %pushi/vec4 68, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.171 ;
+    %pushi/vec4 77, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.172 ;
+    %pushi/vec4 89, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.173 ;
+    %pushi/vec4 64, 0, 16;
+    %ret/vec4 0, 0, 16;  Assign to pwl_int_slope_const (store_vec4_to_lval)
+    %jmp T_3.175;
+T_3.175 ;
+    %pop/vec4 1;
+    %jmp T_3.121;
+T_3.121 ;
+    %pop/vec4 1;
+    %end;
+S_0x5593d15e2510 .scope function.vec4.s5, "select_segment" "select_segment" 4 61, 4 61 0, S_0x5593d159d690;
+ .timescale -9 -12;
+v0x5593d15e2740_0 .var "act_i", 1 0;
+v0x5593d15e2840_0 .var "found", 0 0;
+v0x5593d15e2900_0 .var "segs_i", 4 0;
+; Variable select_segment is vec4 return value of scope S_0x5593d15e2510
+v0x5593d15e2aa0_0 .var/i "si", 31 0;
+v0x5593d15e2bd0_0 .var/s "x_i", 7 0;
+TD_pwl_activation_int_tb.dut.select_segment ;
+    %load/vec4 v0x5593d15e2900_0;
+    %subi 1, 0, 5;
+    %ret/vec4 0, 0, 5;  Assign to select_segment (store_vec4_to_lval)
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5593d15e2840_0, 0, 1;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5593d15e2aa0_0, 0, 32;
+T_4.176 ;
+    %load/vec4 v0x5593d15e2aa0_0;
+    %cmpi/s 15, 0, 32;
+    %jmp/0xz T_4.177, 5;
+    %load/vec4 v0x5593d15e2840_0;
+    %nor/r;
+    %flag_set/vec4 10;
+    %flag_get/vec4 10;
+    %jmp/0 T_4.181, 10;
+    %load/vec4 v0x5593d15e2aa0_0;
+    %load/vec4 v0x5593d15e2900_0;
+    %pad/u 32;
+    %subi 1, 0, 32;
+    %cmp/u;
+    %flag_get/vec4 5;
+    %and;
+T_4.181;
+    %flag_set/vec4 9;
+    %flag_get/vec4 9;
+    %jmp/0 T_4.180, 9;
+    %load/vec4 v0x5593d15e2bd0_0;
+    %parti/s 1, 7, 4;
+    %replicate 8;
+    %load/vec4 v0x5593d15e2bd0_0;
+    %concat/vec4; draw_concat_vec4
+    %load/vec4 v0x5593d15e2740_0;
+    %load/vec4 v0x5593d15e2aa0_0;
+    %parti/s 5, 0, 2;
+    %store/vec4 v0x5593d15bdbc0_0, 0, 5;
+    %store/vec4 v0x5593d15bca10_0, 0, 2;
+    %callf/vec4 TD_pwl_activation_int_tb.dut.pwl_int_break_const, S_0x5593d15c37a0;
+    %cmp/s;
+    %flag_get/vec4 4;
+    %flag_get/vec4 5;
+    %or;
+    %and;
+T_4.180;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_4.178, 8;
+    %load/vec4 v0x5593d15e2aa0_0;
+    %parti/s 5, 0, 2;
+    %ret/vec4 0, 0, 5;  Assign to select_segment (store_vec4_to_lval)
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5593d15e2840_0, 0, 1;
+T_4.178 ;
+    %load/vec4 v0x5593d15e2aa0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5593d15e2aa0_0, 0, 32;
+    %jmp T_4.176;
+T_4.177 ;
+    %end;
+    .scope S_0x5593d159d690;
+T_5 ;
+    %wait E_0x5593d158e450;
+    %load/vec4 v0x5593d15e3bc0_0;
+    %nor/r;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_5.0, 8;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x5593d15e4b30_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5593d15e2db0_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5593d15e3940_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5593d15e3ae0_0, 0;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x5593d15e3620_0, 0;
+    %pushi/vec4 0, 0, 5;
+    %assign/vec4 v0x5593d15e4780_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e3f20_0, 0;
+    %pushi/vec4 0, 0, 8;
+    %assign/vec4 v0x5593d15e3fe0_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5593d15e3e40_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x5593d15e3d60_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5593d15e3c80_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e4360_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x5593d15e4280_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x5593d15e41a0_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5593d15e40c0_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e45e0_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x5593d15e4500_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5593d15e4420_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e4f90_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x5593d15e4dd0_0, 0;
+    %pushi/vec4 0, 0, 32;
+    %assign/vec4 v0x5593d15e4eb0_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e3700_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e3880_0, 0;
+    %jmp T_5.1;
+T_5.0 ;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e3880_0, 0;
+    %load/vec4 v0x5593d15e45e0_0;
+    %assign/vec4 v0x5593d15e4f90_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %load/vec4 v0x5593d15e4420_0;
+    %concat/vec4; draw_concat_vec4
+    %assign/vec4 v0x5593d15e4dd0_0, 0;
+    %load/vec4 v0x5593d15e4500_0;
+    %assign/vec4 v0x5593d15e4eb0_0, 0;
+    %load/vec4 v0x5593d15e4360_0;
+    %assign/vec4 v0x5593d15e45e0_0, 0;
+    %load/vec4 v0x5593d15e4280_0;
+    %load/vec4 v0x5593d15e41a0_0;
+    %add;
+    %assign/vec4 v0x5593d15e4500_0, 0;
+    %load/vec4 v0x5593d15e40c0_0;
+    %assign/vec4 v0x5593d15e4420_0, 0;
+    %load/vec4 v0x5593d15e3f20_0;
+    %assign/vec4 v0x5593d15e4360_0, 0;
+    %load/vec4 v0x5593d15e3e40_0;
+    %pad/s 32;
+    %load/vec4 v0x5593d15e3fe0_0;
+    %pad/s 32;
+    %mul;
+    %assign/vec4 v0x5593d15e4280_0, 0;
+    %load/vec4 v0x5593d15e3d60_0;
+    %assign/vec4 v0x5593d15e41a0_0, 0;
+    %load/vec4 v0x5593d15e3c80_0;
+    %assign/vec4 v0x5593d15e40c0_0, 0;
+    %load/vec4 v0x5593d15e3480_0;
+    %assign/vec4 v0x5593d15e3f20_0, 0;
+    %load/vec4 v0x5593d15e4cf0_0;
+    %assign/vec4 v0x5593d15e3fe0_0, 0;
+    %load/vec4 v0x5593d15e3620_0;
+    %load/vec4 v0x5593d15e46a0_0;
+    %store/vec4 v0x5593d15e2420_0, 0, 5;
+    %store/vec4 v0x5593d15e2240_0, 0, 2;
+    %callf/vec4 TD_pwl_activation_int_tb.dut.pwl_int_slope_const, S_0x5593d15e2060;
+    %assign/vec4 v0x5593d15e3e40_0, 0;
+    %load/vec4 v0x5593d15e3620_0;
+    %load/vec4 v0x5593d15e46a0_0;
+    %store/vec4 v0x5593d15e1ba0_0, 0, 5;
+    %store/vec4 v0x5593d15be920_0, 0, 2;
+    %callf/vec4 TD_pwl_activation_int_tb.dut.pwl_int_intercept_const, S_0x5593d15e1920;
+    %assign/vec4 v0x5593d15e3d60_0, 0;
+    %load/vec4 v0x5593d15e3940_0;
+    %assign/vec4 v0x5593d15e3c80_0, 0;
+    %load/vec4 v0x5593d15e45e0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_5.2, 8;
+    %load/vec4 v0x5593d15e3ae0_0;
+    %addi 1, 0, 16;
+    %assign/vec4 v0x5593d15e3ae0_0, 0;
+T_5.2 ;
+    %load/vec4 v0x5593d15e4b30_0;
+    %dup/vec4;
+    %pushi/vec4 0, 0, 2;
+    %cmp/u;
+    %jmp/1 T_5.4, 6;
+    %dup/vec4;
+    %pushi/vec4 1, 0, 2;
+    %cmp/u;
+    %jmp/1 T_5.5, 6;
+    %dup/vec4;
+    %pushi/vec4 2, 0, 2;
+    %cmp/u;
+    %jmp/1 T_5.6, 6;
+    %dup/vec4;
+    %pushi/vec4 3, 0, 2;
+    %cmp/u;
+    %jmp/1 T_5.7, 6;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x5593d15e4b30_0, 0;
+    %jmp T_5.9;
+T_5.4 ;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e3f20_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e4360_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e45e0_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e4f90_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e3700_0, 0;
+    %load/vec4 v0x5593d15e4a70_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_5.10, 8;
+    %load/vec4 v0x5593d15e2cb0_0;
+    %assign/vec4 v0x5593d15e2db0_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5593d15e3940_0, 0;
+    %pushi/vec4 0, 0, 16;
+    %assign/vec4 v0x5593d15e3ae0_0, 0;
+    %load/vec4 v0x5593d15e3540_0;
+    %assign/vec4 v0x5593d15e3620_0, 0;
+    %load/vec4 v0x5593d15e3540_0;
+    %store/vec4 v0x5593d15e1ea0_0, 0, 2;
+    %callf/vec4 TD_pwl_activation_int_tb.dut.pwl_int_segments_const, S_0x5593d15e1c90;
+    %assign/vec4 v0x5593d15e4780_0, 0;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0x5593d15e3700_0, 0;
+    %load/vec4 v0x5593d15e2cb0_0;
+    %cmpi/e 0, 0, 16;
+    %jmp/0xz  T_5.12, 4;
+    %pushi/vec4 3, 0, 2;
+    %assign/vec4 v0x5593d15e4b30_0, 0;
+    %jmp T_5.13;
+T_5.12 ;
+    %pushi/vec4 1, 0, 2;
+    %assign/vec4 v0x5593d15e4b30_0, 0;
+T_5.13 ;
+T_5.10 ;
+    %jmp T_5.9;
+T_5.5 ;
+    %load/vec4 v0x5593d15e3480_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_5.14, 8;
+    %load/vec4 v0x5593d15e3940_0;
+    %load/vec4 v0x5593d15e2db0_0;
+    %subi 1, 0, 16;
+    %cmp/e;
+    %jmp/0xz  T_5.16, 4;
+    %pushi/vec4 2, 0, 2;
+    %assign/vec4 v0x5593d15e4b30_0, 0;
+T_5.16 ;
+    %load/vec4 v0x5593d15e3940_0;
+    %addi 1, 0, 16;
+    %assign/vec4 v0x5593d15e3940_0, 0;
+T_5.14 ;
+    %jmp T_5.9;
+T_5.6 ;
+    %load/vec4 v0x5593d15e3a20_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_5.18, 8;
+    %pushi/vec4 3, 0, 2;
+    %assign/vec4 v0x5593d15e4b30_0, 0;
+T_5.18 ;
+    %jmp T_5.9;
+T_5.7 ;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e3700_0, 0;
+    %pushi/vec4 1, 0, 1;
+    %assign/vec4 v0x5593d15e3880_0, 0;
+    %pushi/vec4 0, 0, 1;
+    %assign/vec4 v0x5593d15e4f90_0, 0;
+    %pushi/vec4 0, 0, 2;
+    %assign/vec4 v0x5593d15e4b30_0, 0;
+    %jmp T_5.9;
+T_5.9 ;
+    %pop/vec4 1;
+T_5.1 ;
+    %jmp T_5;
+    .thread T_5;
+    .scope S_0x5593d159d460;
+T_6 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5593d15e5380_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5593d15e5690_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5593d15e5730_0, 0, 1;
+    %end;
+    .thread T_6, $init;
+    .scope S_0x5593d159d460;
+T_7 ;
+    %delay 5000, 0;
+    %load/vec4 v0x5593d15e5380_0;
+    %inv;
+    %store/vec4 v0x5593d15e5380_0, 0, 1;
+    %jmp T_7;
+    .thread T_7;
+    .scope S_0x5593d159d460;
+T_8 ;
+    %wait E_0x5593d157daf0;
+    %delay 1000, 0;
+    %load/vec4 v0x5593d15e5bd0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_8.0, 8;
+    %load/vec4 v0x5593d15e5b00_0;
+    %ix/getv 4, v0x5593d15e5a10_0;
+    %store/vec4a v0x5593d15e5ca0, 4, 0;
+T_8.0 ;
+    %jmp T_8;
+    .thread T_8;
+    .scope S_0x5593d159d460;
+T_9 ;
+    %vpi_call/w 3 37 "$readmemh", "../test_vectors/pwl_int_x.hex", v0x5593d15e5970 {0 0 0};
+    %vpi_call/w 3 38 "$readmemh", "../test_vectors/pwl_int_y.hex", v0x5593d15e5d40 {0 0 0};
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5593d15e5550_0, 0, 32;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5593d15e5800_0, 0, 32;
+    %pushi/vec4 4, 0, 32;
+T_9.0 %dup/vec4;
+    %pushi/vec4 0, 0, 32;
+    %cmp/s;
+    %jmp/1xz T_9.1, 5;
+    %jmp/1 T_9.1, 4;
+    %pushi/vec4 1, 0, 32;
+    %sub;
+    %wait E_0x5593d157daf0;
+    %jmp T_9.0;
+T_9.1 ;
+    %pop/vec4 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5593d15e5690_0, 0, 1;
+    %wait E_0x5593d1573760;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x5593d15e5730_0, 0, 1;
+    %wait E_0x5593d1573760;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x5593d15e5730_0, 0, 1;
+T_9.2 ;
+    %load/vec4 v0x5593d15e5480_0;
+    %cmpi/ne 1, 0, 1;
+    %jmp/0xz T_9.3, 6;
+    %wait E_0x5593d1588af0;
+    %jmp T_9.2;
+T_9.3 ;
+    %wait E_0x5593d157daf0;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v0x5593d15e55f0_0, 0, 32;
+T_9.4 ;
+    %load/vec4 v0x5593d15e55f0_0;
+    %cmpi/s 257, 0, 32;
+    %jmp/0xz T_9.5, 5;
+    %ix/getv/s 4, v0x5593d15e55f0_0;
+    %load/vec4a v0x5593d15e5ca0, 4;
+    %ix/getv/s 4, v0x5593d15e55f0_0;
+    %load/vec4a v0x5593d15e5d40, 4;
+    %cmp/ne;
+    %jmp/0xz  T_9.6, 6;
+    %load/vec4 v0x5593d15e5550_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5593d15e5550_0, 0, 32;
+    %load/vec4 v0x5593d15e5550_0;
+    %cmpi/s 20, 0, 32;
+    %flag_or 5, 4;
+    %jmp/0xz  T_9.8, 5;
+    %vpi_call/w 3 51 "$display", "MISMATCH y[%0d] got=%h exp=%h x=%h", v0x5593d15e55f0_0, &A<v0x5593d15e5ca0, v0x5593d15e55f0_0 >, &A<v0x5593d15e5d40, v0x5593d15e55f0_0 >, &A<v0x5593d15e5970, v0x5593d15e55f0_0 > {0 0 0};
+T_9.8 ;
+T_9.6 ;
+    %load/vec4 v0x5593d15e55f0_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5593d15e55f0_0, 0, 32;
+    %jmp T_9.4;
+T_9.5 ;
+    %load/vec4 v0x5593d15e5800_0;
+    %cmpi/ne 257, 0, 32;
+    %jmp/0xz  T_9.10, 4;
+    %load/vec4 v0x5593d15e5550_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5593d15e5550_0, 0, 32;
+    %vpi_call/w 3 56 "$display", "WRITE_COUNT_MISMATCH got=%0d exp=%0d", v0x5593d15e5800_0, P_0x5593d159d5f0 {0 0 0};
+T_9.10 ;
+    %vpi_call/w 3 58 "$display", "pwl_activation_int: act=%0d K=%0d segments=%0d power_bit=%0d slope_frac=%0d, %0d errors", 32'sb00000000000000000000000000000010, P_0x5593d159d5f0, 32'sb00000000000000000000000000010000, 32'sb00000000000000000000000000000101, 32'sb00000000000000000000000000000110, v0x5593d15e5550_0 {0 0 0};
+    %load/vec4 v0x5593d15e5550_0;
+    %cmpi/e 0, 0, 32;
+    %jmp/0xz  T_9.12, 4;
+    %vpi_call/w 3 61 "$display", "RESULT: PASS" {0 0 0};
+    %jmp T_9.13;
+T_9.12 ;
+    %vpi_call/w 3 61 "$display", "RESULT: FAIL" {0 0 0};
+T_9.13 ;
+    %vpi_call/w 3 62 "$finish" {0 0 0};
+    %end;
+    .thread T_9;
+    .scope S_0x5593d159d460;
+T_10 ;
+    %wait E_0x5593d157daf0;
+    %delay 1000, 0;
+    %load/vec4 v0x5593d15e5bd0_0;
+    %flag_set/vec4 8;
+    %jmp/0xz  T_10.0, 8;
+    %load/vec4 v0x5593d15e5800_0;
+    %addi 1, 0, 32;
+    %store/vec4 v0x5593d15e5800_0, 0, 32;
+T_10.0 ;
+    %jmp T_10;
+    .thread T_10;
+    .scope S_0x5593d159d460;
+T_11 ;
+    %delay 2820130816, 4;
+    %vpi_call/w 3 73 "$display", "TIMEOUT" {0 0 0};
+    %vpi_call/w 3 74 "$finish" {0 0 0};
+    %end;
+    .thread T_11;
+# The file index is used to find the file name in the following table.
+:file_names 6;
+    "N/A";
+    "<interactive>";
+    "-";
+    "../tb/pwl_activation_int_tb.v";
+    "../rtl/sfu/pwl_activation_int.v";
+    "../test_vectors/pwl_int_coeffs.vh";

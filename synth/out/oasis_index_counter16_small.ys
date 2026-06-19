@@ -1,0 +1,11 @@
+read_verilog -sv /home/PointAcc/LUT-LLM/rtl/compute/oasis/index_counter_16.v
+chparam -set CP_IDX_W 4 index_counter_16
+chparam -set CP_ENTRIES 16 index_counter_16
+chparam -set INPUTS 4 index_counter_16
+chparam -set LOCAL_CNT_W 3 index_counter_16
+hierarchy -check -top index_counter_16
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top index_counter_16
+techmap; opt
+clean
+stat -top index_counter_16

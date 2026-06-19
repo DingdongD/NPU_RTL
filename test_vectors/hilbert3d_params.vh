@@ -1,0 +1,2 @@
+`define HILBERT3D_BITS 10
+`define HILBERT3D_N 520

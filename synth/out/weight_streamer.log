@@ -1,0 +1,528 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Executing script file `/home/PointAcc/LUT-LLM/synth/out/weight_streamer.ys' --
+
+1. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v' to AST representation.
+Generating RTLIL representation for module `\weight_streamer'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \weight_streamer
+
+2.2. Analyzing design hierarchy..
+Top module:  \weight_streamer
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 4 switch rules as full_case in process $proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1 in module weight_streamer.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_INIT pass (extract init attributes).
+
+3.4. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+
+3.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+     1/13: $0\bi[3:0]
+     2/13: $0\beatdata[63:0]
+     3/13: $0\base_r[31:0]
+     4/13: $0\nbeats_r[31:0]
+     5/13: $0\beat[31:0]
+     6/13: $0\state[2:0]
+     7/13: $0\done[0:0]
+     8/13: $0\busy[0:0]
+     9/13: $0\buf_data[7:0]
+    10/13: $0\buf_addr[31:0]
+    11/13: $0\buf_we[0:0]
+    12/13: $0\dram_addr[31:0]
+    13/13: $0\dram_req[0:0]
+
+3.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\weight_streamer.\dram_req' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$113' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\dram_addr' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$114' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\buf_we' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$115' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\buf_addr' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$116' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\buf_data' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$117' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\busy' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$118' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\done' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$119' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\state' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$120' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\beat' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$121' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\nbeats_r' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$122' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\base_r' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$123' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\beatdata' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$124' with positive edge clock and negative level reset.
+Creating register for signal `\weight_streamer.\bi' using process `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+  created $adff cell `$procdff$125' with positive edge clock and negative level reset.
+
+3.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 5 empty switches in `\weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+Removing empty process `weight_streamer.$proc$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:36$1'.
+Cleaned up 5 empty switches.
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+<suppressed ~12 debug messages>
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+<suppressed ~42 debug messages>
+Removed a total of 14 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \weight_streamer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \weight_streamer.
+Performed a total of 0 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+Removed a total of 0 cells.
+
+4.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \weight_streamer..
+Removed 1 unused cells and 45 unused wires.
+<suppressed ~3 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \weight_streamer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~13 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \weight_streamer.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \weight_streamer..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing FSM pass (extract and optimize FSM).
+
+5.1. Executing FSM_DETECT pass (finding FSMs in design).
+Found FSM state register weight_streamer.state.
+
+5.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\state' from module `\weight_streamer'.
+  found $adff cell for state register: $procdff$120
+  root of input selection tree: $0\state[2:0]
+  found reset state: 3'000 (from async reset)
+  found ctrl input: $procmux$100_CMP
+  found ctrl input: $procmux$24_CMP
+  found ctrl input: $procmux$106_CMP
+  found ctrl input: $procmux$40_CMP
+  found ctrl input: $eq$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:59$10_Y
+  found ctrl input: $eq$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:60$12_Y
+  found state code: 3'001
+  found state code: 3'100
+  found ctrl input: \dram_ack
+  found state code: 3'011
+  found state code: 3'010
+  found ctrl input: \start
+  found ctrl output: $procmux$24_CMP
+  found ctrl output: $procmux$82_CMP
+  found ctrl output: $procmux$40_CMP
+  found ctrl output: $procmux$100_CMP
+  found ctrl output: $procmux$106_CMP
+  ctrl inputs: { $eq$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:60$12_Y $eq$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:59$10_Y \start \dram_ack }
+  ctrl outputs: { $procmux$106_CMP $procmux$100_CMP $procmux$82_CMP $procmux$40_CMP $procmux$24_CMP $0\state[2:0] }
+  transition:      3'000 4'--0- ->      3'000 8'00010000
+  transition:      3'000 4'--1- ->      3'001 8'00010001
+  transition:      3'100 4'---- ->      3'000 8'00100000
+  transition:      3'010 4'---0 ->      3'010 8'00001010
+  transition:      3'010 4'---1 ->      3'011 8'00001011
+  transition:      3'001 4'---- ->      3'010 8'10000010
+  transition:      3'011 4'-0-- ->      3'011 8'01000011
+  transition:      3'011 4'01-- ->      3'001 8'01000001
+  transition:      3'011 4'11-- ->      3'100 8'01000100
+
+5.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$126' from module `\weight_streamer'.
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \weight_streamer..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+5.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\state$126' from module `\weight_streamer'.
+  Removing unused output signal $0\state[2:0] [0].
+  Removing unused output signal $0\state[2:0] [1].
+  Removing unused output signal $0\state[2:0] [2].
+
+5.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\state$126' from module `\weight_streamer' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  000 -> ----1
+  100 -> ---1-
+  010 -> --1--
+  001 -> -1---
+  011 -> 1----
+
+5.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\state$126' from module `\weight_streamer':
+-------------------------------------
+
+  Information on FSM $fsm$\state$126 (\state):
+
+  Number of input signals:    4
+  Number of output signals:   5
+  Number of state bits:       5
+
+  Input signals:
+    0: \dram_ack
+    1: \start
+    2: $eq$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:59$10_Y
+    3: $eq$/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v:60$12_Y
+
+  Output signals:
+    0: $procmux$24_CMP
+    1: $procmux$40_CMP
+    2: $procmux$82_CMP
+    3: $procmux$100_CMP
+    4: $procmux$106_CMP
+
+  State encoding:
+    0:    5'----1  <RESET STATE>
+    1:    5'---1-
+    2:    5'--1--
+    3:    5'-1---
+    4:    5'1----
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 4'--0-   ->     0 5'00010
+      1:     0 4'--1-   ->     3 5'00010
+      2:     1 4'----   ->     0 5'00100
+      3:     2 4'---0   ->     2 5'00001
+      4:     2 4'---1   ->     4 5'00001
+      5:     3 4'----   ->     2 5'10000
+      6:     4 4'11--   ->     1 5'01000
+      7:     4 4'01--   ->     3 5'01000
+      8:     4 4'-0--   ->     4 5'01000
+
+-------------------------------------
+
+5.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\state$126' from module `\weight_streamer'.
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+<suppressed ~5 debug messages>
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \weight_streamer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \weight_streamer.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \weight_streamer..
+Removed 0 unused cells and 10 unused wires.
+<suppressed ~1 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+
+6.9. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing MEMORY pass.
+
+7.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+
+7.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \weight_streamer..
+
+7.3. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \weight_streamer..
+
+7.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \weight_streamer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~12 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \weight_streamer.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \weight_streamer..
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+
+8.9. Finished OPT passes. (There is nothing left to do.)
+
+9. Printing statistics.
+
+=== weight_streamer ===
+
+   Number of wires:                 62
+   Number of wire bits:           1037
+   Number of public wires:          20
+   Number of public wire bits:     377
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 58
+     $add                            4
+     $adff                          13
+     $and                            7
+     $eq                             4
+     $mux                           18
+     $not                            3
+     $pmux                           3
+     $reduce_or                      4
+     $shiftx                         1
+     $sub                            1
+
+10. Executing TECHMAP pass (map to technology primitives).
+
+10.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+10.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod$constmap:ddbc3574229302ebb260b6280c949c4025c4d24a$paramod$4ca14266a6e7c8641a210a73dd0a03c3bbf4bc84\_90_shift_shiftx for cells of type $shiftx.
+Using extmapper simplemap for cells of type $eq.
+Running "alumacc" on wrapper $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$sub:A_SIGNED=0:A_WIDTH=32:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=32:Y_WIDTH=32:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $paramod\_90_pmux\WIDTH=4\S_WIDTH=2 for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_pmux\WIDTH=32\S_WIDTH=2 for cells of type $pmux.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_pmux\WIDTH=1\S_WIDTH=2 for cells of type $pmux.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=32\B_WIDTH=32\Y_WIDTH=32 for cells of type $alu.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=4\B_WIDTH=32\Y_WIDTH=32 for cells of type $alu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_lcu\WIDTH=32 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~1427 debug messages>
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+<suppressed ~1443 debug messages>
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \weight_streamer..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \weight_streamer.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \weight_streamer..
+Removed 208 unused cells and 618 unused wires.
+<suppressed ~209 debug messages>
+
+11.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+
+11.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \weight_streamer..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \weight_streamer.
+Performed a total of 0 changes.
+
+11.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\weight_streamer'.
+Removed a total of 0 cells.
+
+11.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \weight_streamer..
+
+11.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module weight_streamer.
+
+11.16. Finished OPT passes. (There is nothing left to do.)
+
+12. Printing statistics.
+
+=== weight_streamer ===
+
+   Number of wires:                320
+   Number of wire bits:           2850
+   Number of public wires:          20
+   Number of public wire bits:     377
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1595
+     $_AND_                        354
+     $_DFF_PN0_                    244
+     $_DFF_PN1_                      1
+     $_MUX_                        590
+     $_NOT_                          6
+     $_OR_                         179
+     $_XOR_                        221
+
+End of script. Logfile hash: 510291fe08
+CPU: user 0.91s system 0.01s, MEM: 28.28 MB total, 21.79 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 18% 1x techmap (0 sec), 17% 12x opt_expr (0 sec), ...

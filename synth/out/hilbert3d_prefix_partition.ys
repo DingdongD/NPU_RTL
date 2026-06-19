@@ -1,0 +1,13 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/compute/hilbert3d_pipe.v /home/PointAcc/LUT-LLM/rtl/compute/hilbert3d_prefix_partition.v
+chparam -set BITS 10 hilbert3d_prefix_partition_top
+chparam -set PREFIX 6 hilbert3d_prefix_partition_top
+chparam -set PAYLOAD_W 16 hilbert3d_prefix_partition_top
+chparam -set ADDR_W 8 hilbert3d_prefix_partition_top
+hierarchy -check -top hilbert3d_prefix_partition_top
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top hilbert3d_prefix_partition_top
+techmap; opt
+dfflibmap -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+clean
+stat -top hilbert3d_prefix_partition_top -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

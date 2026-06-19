@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v
+hierarchy -check -top fp16_to_fp32
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top fp16_to_fp32
+techmap; opt
+clean
+stat -top fp16_to_fp32

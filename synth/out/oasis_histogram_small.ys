@@ -1,0 +1,11 @@
+read_verilog -sv /home/PointAcc/LUT-LLM/rtl/compute/oasis/histogram_accumulator.v
+chparam -set CP_ENTRIES 16 histogram_accumulator
+chparam -set LOCAL_CNT_W 3 histogram_accumulator
+chparam -set NUM_COUNTERS 16 histogram_accumulator
+chparam -set HIST_W 8 histogram_accumulator
+hierarchy -check -top histogram_accumulator
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top histogram_accumulator
+techmap; opt
+clean
+stat -top histogram_accumulator

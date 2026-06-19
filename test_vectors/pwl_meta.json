@@ -1,0 +1,11 @@
+{
+  "act": "gelu",
+  "K": 257,
+  "segments": 16,
+  "decimal_bit": 6,
+  "sources": {
+    "silu": "local_fit",
+    "gelu": "gqa:/home/GQA-LUT/pretrained/gelu_pwl_15.json",
+    "hswish": "gqa:/home/GQA-LUT/pretrained/hswish_pwl_15.json"
+  }
+}

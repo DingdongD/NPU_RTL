@@ -1,0 +1,497 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Executing script file `/home/PointAcc/LUT-LLM/synth/out/npu_top_tiny.ys' --
+
+1. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/int8_to_fp16.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/int8_to_fp16.v' to AST representation.
+Generating RTLIL representation for module `\int8_to_fp16'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_add.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_add.v' to AST representation.
+Generating RTLIL representation for module `\fp16_add'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_mul.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_mul.v' to AST representation.
+Generating RTLIL representation for module `\fp16_mul'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_mul_f16.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_f16.v' to AST representation.
+Generating RTLIL representation for module `\fp16_mul_f16'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_mul_pipe3.v' to AST representation.
+Generating RTLIL representation for module `\fp16_mul_pipe3'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp16_to_fp32.v' to AST representation.
+Generating RTLIL representation for module `\fp16_to_fp32'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_add.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_add.v' to AST representation.
+Generating RTLIL representation for module `\fp32_add'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_add_pipe4.v' to AST representation.
+Generating RTLIL representation for module `\fp32_add_pipe4'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_mul.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_mul.v' to AST representation.
+Generating RTLIL representation for module `\fp32_mul'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_mul_pipe3.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_mul_pipe3.v' to AST representation.
+Generating RTLIL representation for module `\fp32_mul_pipe3'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/fp32_to_fp16.v' to AST representation.
+Generating RTLIL representation for module `\fp32_to_fp16'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32.v' to AST representation.
+Generating RTLIL representation for module `\rsqrt_fp32'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32_pipe.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/common/rsqrt_fp32_pipe.v' to AST representation.
+Generating RTLIL representation for module `\rsqrt_fp32_pipe'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/argmax.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/argmax.v' to AST representation.
+Generating RTLIL representation for module `\argmax'.
+Successfully finished Verilog frontend.
+
+15. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/attention.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/attention.v' to AST representation.
+Generating RTLIL representation for module `\attention'.
+Warning: Replacing memory \scores with list of registers. See /home/PointAcc/LUT-LLM/rtl/sfu/attention.v:140
+Warning: Replacing memory \numer with list of registers. See /home/PointAcc/LUT-LLM/rtl/sfu/attention.v:122
+Successfully finished Verilog frontend.
+
+16. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/eltwise.v' to AST representation.
+Generating RTLIL representation for module `\eltwise'.
+Successfully finished Verilog frontend.
+
+17. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/embed.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/embed.v' to AST representation.
+Generating RTLIL representation for module `\embed'.
+Successfully finished Verilog frontend.
+
+18. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/layernorm.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/layernorm.v' to AST representation.
+Generating RTLIL representation for module `\layernorm'.
+Successfully finished Verilog frontend.
+
+19. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/rmsnorm.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/rmsnorm.v' to AST representation.
+Generating RTLIL representation for module `\rmsnorm'.
+Successfully finished Verilog frontend.
+
+20. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/rope.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/rope.v' to AST representation.
+Generating RTLIL representation for module `\rope'.
+Successfully finished Verilog frontend.
+
+21. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/silu.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/silu.v' to AST representation.
+Generating RTLIL representation for module `\silu'.
+Successfully finished Verilog frontend.
+
+22. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/sfu/softmax.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/sfu/softmax.v' to AST representation.
+Generating RTLIL representation for module `\softmax'.
+Successfully finished Verilog frontend.
+
+23. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/compute/pe.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/compute/pe.v' to AST representation.
+Generating RTLIL representation for module `\pe'.
+Successfully finished Verilog frontend.
+
+24. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/compute/systolic_array.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/compute/systolic_array.v' to AST representation.
+Generating RTLIL representation for module `\systolic_array'.
+Successfully finished Verilog frontend.
+
+25. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/compute/systolic_matmul.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/compute/systolic_matmul.v' to AST representation.
+Generating RTLIL representation for module `\systolic_matmul'.
+Warning: Replacing memory \wbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/compute/systolic_matmul.v:163
+Warning: Replacing memory \xbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/compute/systolic_matmul.v:154
+Warning: Replacing memory \wbeat with list of registers. See /home/PointAcc/LUT-LLM/rtl/compute/systolic_matmul.v:143
+Successfully finished Verilog frontend.
+
+26. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/compute/matmul_engine.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/compute/matmul_engine.v' to AST representation.
+Generating RTLIL representation for module `\matmul_engine'.
+Successfully finished Verilog frontend.
+
+27. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/mem/axi_dram.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/mem/axi_dram.v' to AST representation.
+Generating RTLIL representation for module `\axi_dram'.
+Warning: Replacing memory \mem with list of registers. See /home/PointAcc/LUT-LLM/rtl/mem/axi_dram.v:84
+Successfully finished Verilog frontend.
+
+28. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/mem/axi_reader.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/mem/axi_reader.v' to AST representation.
+Generating RTLIL representation for module `\axi_reader'.
+Successfully finished Verilog frontend.
+
+29. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/mem/axi_wmem.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/mem/axi_wmem.v' to AST representation.
+Generating RTLIL representation for module `\axi_wmem'.
+Successfully finished Verilog frontend.
+
+30. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/mem/axi_writer.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/mem/axi_writer.v' to AST representation.
+Generating RTLIL representation for module `\axi_writer'.
+Successfully finished Verilog frontend.
+
+31. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/mem/dram_model.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/mem/dram_model.v' to AST representation.
+Generating RTLIL representation for module `\dram_model'.
+Warning: Replacing memory \apipe with list of registers. See /home/PointAcc/LUT-LLM/rtl/mem/dram_model.v:25
+Successfully finished Verilog frontend.
+
+32. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/mem/weight_streamer.v' to AST representation.
+Generating RTLIL representation for module `\weight_streamer'.
+Successfully finished Verilog frontend.
+
+33. Executing Verilog-2005 frontend: /home/PointAcc/LUT-LLM/rtl/top/npu_top.v
+Parsing SystemVerilog input from `/home/PointAcc/LUT-LLM/rtl/top/npu_top.v' to AST representation.
+Generating RTLIL representation for module `\npu_top'.
+Warning: Replacing memory \evbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:277
+Warning: Replacing memory \vbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:272
+Warning: Replacing memory \kbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:268
+Successfully finished Verilog frontend.
+
+34. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_top'.
+Parameter \ACTSZ = 64
+Generating RTLIL representation for module `$paramod\npu_top\ACTSZ=64'.
+Warning: Replacing memory \evbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:277
+Warning: Replacing memory \vbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:272
+Warning: Replacing memory \kbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:268
+
+35. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_top'.
+Parameter \WSZ = 256
+Generating RTLIL representation for module `$paramod\npu_top\WSZ=256'.
+Warning: Replacing memory \evbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:277
+Warning: Replacing memory \vbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:272
+Warning: Replacing memory \kbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:268
+
+36. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_top'.
+Parameter \EMSZ = 64
+Generating RTLIL representation for module `$paramod\npu_top\EMSZ=64'.
+Warning: Replacing memory \evbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:277
+Warning: Replacing memory \vbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:272
+Warning: Replacing memory \kbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:268
+
+37. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_top'.
+Parameter \PSZ = 64
+Generating RTLIL representation for module `$paramod\npu_top\PSZ=64'.
+Warning: Replacing memory \evbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:277
+Warning: Replacing memory \vbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:272
+Warning: Replacing memory \kbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:268
+
+38. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_top'.
+Parameter \NINST = 16
+Generating RTLIL representation for module `$paramod\npu_top\NINST=16'.
+Warning: Replacing memory \evbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:277
+Warning: Replacing memory \vbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:272
+Warning: Replacing memory \kbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:268
+
+39. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_top'.
+Parameter \KVSZ = 16
+Generating RTLIL representation for module `$paramod\npu_top\KVSZ=16'.
+Warning: Replacing memory \evbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:277
+Warning: Replacing memory \vbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:272
+Warning: Replacing memory \kbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:268
+
+40. Executing AST frontend in derive mode using pre-parsed AST for module `\npu_top'.
+Parameter \KVHEAD = 16
+Generating RTLIL representation for module `$paramod\npu_top\KVHEAD=16'.
+Warning: Replacing memory \evbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:277
+Warning: Replacing memory \vbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:272
+Warning: Replacing memory \kbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/top/npu_top.v:268
+
+41. Executing HIERARCHY pass (managing design hierarchy).
+
+41.1. Analyzing design hierarchy..
+Top module:  \npu_top
+Used module:     \axi_dram
+Used module:     \axi_reader
+Used module:     \axi_writer
+Used module:     \axi_wmem
+Used module:     \systolic_matmul
+Used module:         \fp16_add
+Used module:         \systolic_array
+Used module:             \pe
+Used module:                 \fp16_mul_f16
+Used module:         \int8_to_fp16
+Used module:     \rmsnorm
+Used module:         \fp32_to_fp16
+Used module:         \fp16_mul
+Used module:         \fp16_to_fp32
+Used module:         \rsqrt_fp32_pipe
+Used module:             \fp32_add_pipe4
+Used module:             \fp32_mul_pipe3
+Used module:     \layernorm
+Used module:     \rope
+Used module:         \fp16_mul_pipe3
+Used module:     \attention
+Used module:     \silu
+Used module:     \eltwise
+Used module:     \embed
+Used module:     \argmax
+
+41.2. Executing AST frontend in derive mode using pre-parsed AST for module `\systolic_array'.
+Parameter \R = 4
+Parameter \C = 4
+Generating RTLIL representation for module `$paramod\systolic_array\R=4\C=4'.
+
+41.3. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_reader'.
+Parameter \AW = 32
+Parameter \DW = 64
+Generating RTLIL representation for module `$paramod\axi_reader\AW=32\DW=64'.
+
+41.4. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_dram'.
+Parameter \AW = 32
+Parameter \DW = 64
+Parameter \DEPTH = 64
+Parameter \LAT = 4
+Generating RTLIL representation for module `$paramod\axi_dram\AW=32\DW=64\DEPTH=64\LAT=4'.
+Warning: Replacing memory \mem with list of registers. See /home/PointAcc/LUT-LLM/rtl/mem/axi_dram.v:84
+
+41.5. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_reader'.
+Parameter \AW = 32
+Parameter \DW = 64
+Found cached RTLIL representation for module `$paramod\axi_reader\AW=32\DW=64'.
+
+41.6. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_dram'.
+Parameter \AW = 32
+Parameter \DW = 16
+Parameter \DEPTH = 32
+Parameter \LAT = 6
+Generating RTLIL representation for module `$paramod\axi_dram\AW=32\DW=16\DEPTH=32\LAT=6'.
+Warning: Replacing memory \mem with list of registers. See /home/PointAcc/LUT-LLM/rtl/mem/axi_dram.v:84
+
+41.7. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_reader'.
+Parameter \AW = 32
+Parameter \DW = 16
+Generating RTLIL representation for module `$paramod\axi_reader\AW=32\DW=16'.
+
+41.8. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_writer'.
+Parameter \AW = 32
+Parameter \DW = 16
+Generating RTLIL representation for module `$paramod\axi_writer\AW=32\DW=16'.
+
+41.9. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_wmem'.
+Parameter \AW = 32
+Parameter \WSZ = 256
+Parameter \LAT = 8
+Generating RTLIL representation for module `$paramod\axi_wmem\AW=32\WSZ=256\LAT=8'.
+
+41.10. Executing AST frontend in derive mode using pre-parsed AST for module `\systolic_matmul'.
+Parameter \AW = 32
+Generating RTLIL representation for module `$paramod\systolic_matmul\AW=32'.
+Warning: Replacing memory \wbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/compute/systolic_matmul.v:163
+Warning: Replacing memory \xbuf with list of registers. See /home/PointAcc/LUT-LLM/rtl/compute/systolic_matmul.v:154
+Warning: Replacing memory \wbeat with list of registers. See /home/PointAcc/LUT-LLM/rtl/compute/systolic_matmul.v:143
+
+41.11. Executing AST frontend in derive mode using pre-parsed AST for module `\rmsnorm'.
+Parameter \AW = 32
+Generating RTLIL representation for module `$paramod\rmsnorm\AW=32'.
+
+41.12. Executing AST frontend in derive mode using pre-parsed AST for module `\layernorm'.
+Parameter \AW = 32
+Generating RTLIL representation for module `$paramod\layernorm\AW=32'.
+
+41.13. Executing AST frontend in derive mode using pre-parsed AST for module `\rope'.
+Parameter \AW = 32
+Generating RTLIL representation for module `$paramod\rope\AW=32'.
+
+41.14. Executing AST frontend in derive mode using pre-parsed AST for module `\attention'.
+Parameter \AW = 32
+Generating RTLIL representation for module `$paramod\attention\AW=32'.
+Warning: Replacing memory \scores with list of registers. See /home/PointAcc/LUT-LLM/rtl/sfu/attention.v:140
+Warning: Replacing memory \numer with list of registers. See /home/PointAcc/LUT-LLM/rtl/sfu/attention.v:122
+
+41.15. Executing AST frontend in derive mode using pre-parsed AST for module `\silu'.
+Parameter \AW = 32
+Generating RTLIL representation for module `$paramod\silu\AW=32'.
+
+41.16. Executing AST frontend in derive mode using pre-parsed AST for module `\eltwise'.
+Parameter \AW = 32
+Generating RTLIL representation for module `$paramod\eltwise\AW=32'.
+
+41.17. Executing AST frontend in derive mode using pre-parsed AST for module `\embed'.
+Parameter \AW = 32
+Generating RTLIL representation for module `$paramod\embed\AW=32'.
+
+41.18. Executing AST frontend in derive mode using pre-parsed AST for module `\argmax'.
+Parameter \AW = 32
+Generating RTLIL representation for module `$paramod\argmax\AW=32'.
+
+41.19. Analyzing design hierarchy..
+Top module:  \npu_top
+Used module:     $paramod\axi_dram\AW=32\DW=64\DEPTH=64\LAT=4
+Used module:     $paramod\axi_reader\AW=32\DW=64
+Used module:     $paramod\axi_dram\AW=32\DW=16\DEPTH=32\LAT=6
+Used module:     $paramod\axi_reader\AW=32\DW=16
+Used module:     $paramod\axi_writer\AW=32\DW=16
+Used module:     $paramod\axi_wmem\AW=32\WSZ=256\LAT=8
+Used module:     $paramod\systolic_matmul\AW=32
+Used module:         \fp16_add
+Used module:         \systolic_array
+Used module:             \pe
+Used module:                 \fp16_mul_f16
+Used module:         \int8_to_fp16
+Used module:         \axi_reader
+Used module:     $paramod\rmsnorm\AW=32
+Used module:         \fp32_to_fp16
+Used module:         \fp16_mul
+Used module:         \fp16_to_fp32
+Used module:         \rsqrt_fp32_pipe
+Used module:             \fp32_add_pipe4
+Used module:             \fp32_mul_pipe3
+Used module:     $paramod\layernorm\AW=32
+Used module:     $paramod\rope\AW=32
+Used module:         \fp16_mul_pipe3
+Used module:     $paramod\attention\AW=32
+Used module:     $paramod\silu\AW=32
+Used module:     $paramod\eltwise\AW=32
+Used module:     $paramod\embed\AW=32
+Used module:     $paramod\argmax\AW=32
+
+41.20. Executing AST frontend in derive mode using pre-parsed AST for module `\systolic_array'.
+Parameter \R = 4
+Parameter \C = 4
+Found cached RTLIL representation for module `$paramod\systolic_array\R=4\C=4'.
+
+41.21. Executing AST frontend in derive mode using pre-parsed AST for module `\axi_reader'.
+Parameter \AW = 32
+Parameter \DW = 64
+Found cached RTLIL representation for module `$paramod\axi_reader\AW=32\DW=64'.
+
+41.22. Analyzing design hierarchy..
+Top module:  \npu_top
+Used module:     $paramod\axi_dram\AW=32\DW=64\DEPTH=64\LAT=4
+Used module:     $paramod\axi_reader\AW=32\DW=64
+Used module:     $paramod\axi_dram\AW=32\DW=16\DEPTH=32\LAT=6
+Used module:     $paramod\axi_reader\AW=32\DW=16
+Used module:     $paramod\axi_writer\AW=32\DW=16
+Used module:     $paramod\axi_wmem\AW=32\WSZ=256\LAT=8
+Used module:     $paramod\systolic_matmul\AW=32
+Used module:         \fp16_add
+Used module:         $paramod\systolic_array\R=4\C=4
+Used module:             \pe
+Used module:                 \fp16_mul_f16
+Used module:         \int8_to_fp16
+Used module:     $paramod\rmsnorm\AW=32
+Used module:         \fp32_to_fp16
+Used module:         \fp16_mul
+Used module:         \fp16_to_fp32
+Used module:         \rsqrt_fp32_pipe
+Used module:             \fp32_add_pipe4
+Used module:             \fp32_mul_pipe3
+Used module:     $paramod\layernorm\AW=32
+Used module:     $paramod\rope\AW=32
+Used module:         \fp16_mul_pipe3
+Used module:     $paramod\attention\AW=32
+Used module:     $paramod\silu\AW=32
+Used module:     $paramod\eltwise\AW=32
+Used module:     $paramod\embed\AW=32
+Used module:     $paramod\argmax\AW=32
+
+41.23. Analyzing design hierarchy..
+Top module:  \npu_top
+Used module:     $paramod\axi_dram\AW=32\DW=64\DEPTH=64\LAT=4
+Used module:     $paramod\axi_reader\AW=32\DW=64
+Used module:     $paramod\axi_dram\AW=32\DW=16\DEPTH=32\LAT=6
+Used module:     $paramod\axi_reader\AW=32\DW=16
+Used module:     $paramod\axi_writer\AW=32\DW=16
+Used module:     $paramod\axi_wmem\AW=32\WSZ=256\LAT=8
+Used module:     $paramod\systolic_matmul\AW=32
+Used module:         \fp16_add
+Used module:         $paramod\systolic_array\R=4\C=4
+Used module:             \pe
+Used module:                 \fp16_mul_f16
+Used module:         \int8_to_fp16
+Used module:     $paramod\rmsnorm\AW=32
+Used module:         \fp32_to_fp16
+Used module:         \fp16_mul
+Used module:         \fp16_to_fp32
+Used module:         \rsqrt_fp32_pipe
+Used module:             \fp32_add_pipe4
+Used module:             \fp32_mul_pipe3
+Used module:     $paramod\layernorm\AW=32
+Used module:     $paramod\rope\AW=32
+Used module:         \fp16_mul_pipe3
+Used module:     $paramod\attention\AW=32
+Used module:     $paramod\silu\AW=32
+Used module:     $paramod\eltwise\AW=32
+Used module:     $paramod\embed\AW=32
+Used module:     $paramod\argmax\AW=32
+Removing unused module `\weight_streamer'.
+Removing unused module `\dram_model'.
+Removing unused module `\axi_writer'.
+Removing unused module `\axi_wmem'.
+Removing unused module `\axi_reader'.
+Removing unused module `\axi_dram'.
+Removing unused module `\matmul_engine'.
+Removing unused module `\systolic_matmul'.
+Removing unused module `\systolic_array'.
+Removing unused module `\softmax'.
+Removing unused module `\silu'.
+Removing unused module `\rope'.
+Removing unused module `\rmsnorm'.
+Removing unused module `\layernorm'.
+Removing unused module `\embed'.
+Removing unused module `\eltwise'.
+Removing unused module `\attention'.
+Removing unused module `\argmax'.
+Removing unused module `\rsqrt_fp32'.
+Removing unused module `\fp32_mul'.
+Removing unused module `\fp32_add'.
+Removed 21 unused modules.
+
+42. Executing PROC pass (convert processes to netlists).
+
+42.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+42.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).

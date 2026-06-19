@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/compute/oasis/cartesian_product_lut.v
+hierarchy -check -top cartesian_product_lut
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top cartesian_product_lut
+techmap; opt
+clean
+stat -top cartesian_product_lut

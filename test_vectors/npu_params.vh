@@ -1,0 +1,16 @@
+`define NPU_ACTSZ 128
+`define NPU_WSZ 1280
+`define NPU_PSZ 220
+`define NPU_EMSZ 16
+`define NPU_NINST 43
+`define NPU_CHK_BASE 112
+`define NPU_CHK_LEN 16
+`define NPU_HAS_TOK 1
+`define NPU_EXP_TOK 8
+`define NPU_KC 128
+`define NPU_VC 136
+`define NPU_KVSZ 8
+`define NPU_KVHEAD 4
+`define NPU_INVK 32'h3e000000
+`define NPU_EPS 32'h358637bd
+`define NPU_INVSQRT 32'h3f000000

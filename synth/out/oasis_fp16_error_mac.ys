@@ -1,0 +1,9 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_minmax_cmp.v /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v /home/PointAcc/LUT-LLM/rtl/common/oasis/int_to_fp16.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/fp16_error_mac.v
+hierarchy -check -top fp16_error_mac
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top fp16_error_mac
+techmap; opt
+dfflibmap -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+abc -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+clean
+stat -top fp16_error_mac -liberty /home/PointAcc/LUT-LLM/synth/lib/sky130_fd_sc_hd__tt_025C_1v80.lib

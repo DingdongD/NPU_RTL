@@ -1,0 +1,8 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/mem/axi_dram.v
+chparam -set DEPTH 64 axi_dram
+hierarchy -check -top axi_dram
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top axi_dram
+techmap; opt
+clean
+stat -top axi_dram

@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_adder.v /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_minmax_cmp.v /home/PointAcc/LUT-LLM/rtl/common/oasis/fp16_mul.v /home/PointAcc/LUT-LLM/rtl/common/oasis/int_to_fp16.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/cartesian_product_lut.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/clustering_unit.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/concat_unit.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/dequant_unit.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/error_calc_unit.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/fp16_error_mac.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/fp16_systolic_array.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/fp16_ws_pe.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/gemm_ctrl.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/histogram_accumulator.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/index_counter_16.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/mac_tree32.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/merge_unit.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/orizuru16.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/orizuru_forest.v /home/PointAcc/LUT-LLM/rtl/compute/oasis/pe_line.v
+hierarchy -check -top pe_line
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top pe_line
+techmap; opt
+clean
+stat -top pe_line

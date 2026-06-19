@@ -1,0 +1,13 @@
+{
+  "act": "hswish",
+  "K": 257,
+  "segments": 16,
+  "power_bit": 5,
+  "slope_frac": 6,
+  "sources": {
+    "silu": "local_fit",
+    "gelu": "gqa:/home/GQA-LUT/pretrained/gelu_pwl_15.json",
+    "hswish": "gqa:/home/GQA-LUT/pretrained/hswish_pwl_15.json"
+  },
+  "format": "y_q = slope_q*x_int + intercept_q; real_y ~= y_q*2^-slope_frac*2^-power_bit"
+}

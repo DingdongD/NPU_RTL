@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/sfu/embed.v
+hierarchy -check -top embed
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top embed
+techmap; opt
+clean
+stat -top embed

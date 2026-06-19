@@ -1,0 +1,8 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/mem/axi_wmem.v
+chparam -set WSZ 256 axi_wmem
+hierarchy -check -top axi_wmem
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top axi_wmem
+techmap; opt
+clean
+stat -top axi_wmem

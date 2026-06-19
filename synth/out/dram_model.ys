@@ -1,0 +1,8 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/mem/dram_model.v
+chparam -set MEM_BYTES 64 dram_model
+hierarchy -check -top dram_model
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top dram_model
+techmap; opt
+clean
+stat -top dram_model

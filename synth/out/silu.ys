@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/sfu/silu.v
+hierarchy -check -top silu
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top silu
+techmap; opt
+clean
+stat -top silu

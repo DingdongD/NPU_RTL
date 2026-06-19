@@ -1,0 +1,7 @@
+read_verilog -sv -I/home/PointAcc/LUT-LLM/rtl/common /home/PointAcc/LUT-LLM/rtl/common/oasis/int_to_fp16.v
+hierarchy -check -top int_to_fp16
+proc; opt; fsm; opt; memory -nomap; opt
+stat -top int_to_fp16
+techmap; opt
+clean
+stat -top int_to_fp16
